@@ -59,7 +59,7 @@ tailwind.config = {
       Dashboard
     </a>
 
-    <a href="#" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
+    <a href="{{ route('admin.approvalMitra') }}" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.5 3-6 7-6M16 19l2 2 4-4"/></svg>
       Approval Mitra
       @if($totalMitraNonAktif > 0)
@@ -168,9 +168,9 @@ tailwind.config = {
         <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
             <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
         </span>
-        @if($totalMitra - $totalMitraAktif > 0)
+        @if($totalMitraNonAktif > 0)
         <span class="flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-1.5 text-[10px] font-semibold leading-tight text-red-700">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-600"></span>{{ $totalMitra - $totalMitraAktif }} Butuh Tindakan
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-600"></span>{{ $totalMitraNonAktif }} Butuh Tindakan
         </span>
             @endif
         </div>

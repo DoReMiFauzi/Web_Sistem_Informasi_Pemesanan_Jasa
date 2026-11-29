@@ -23,9 +23,15 @@ Route::post('/register/user', [RegisterUserController::class, 'register'])->name
 
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/approval-mitra', [AdminController::class, 'ApprovalMitra'])->name('admin.approvalMitra');
+    Route::post('/admin/approve-mitra/{id}', [AdminController::class, 'approveMitra'])->name('admin.approveMitra');
+    Route::get('/admin/approval-mira', [AdminController::class, 'SearchMitra'])->name('admin.searchData');
+    Route::post('/admin/reject-mitra/{id}', [AdminController::class, 'rejectMitra'])->name('admin.rejectMitra');
+    Route::get('/admin/detail-mitra/{id}', [AdminController::class, 'DetailMitra'])->name('admin.detailMitra');
+
     Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.logout');
 });
-    
+
 Route::middleware(['auth', 'role:costomer'])->group(function () {
     Route::get('/costumer/dashboard', [CostumerController::class, 'index'])->name('costumer.dashboard');
     Route::post('/costumer/logout', [CostumerController::class, 'logout'])->name('costumer.logout');
