@@ -25,8 +25,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.logout');
 });
-
-Route::middleware(['auth', 'role:customer'])->group(function () {
+    
+Route::middleware(['auth', 'role:costomer'])->group(function () {
     Route::get('/costumer/dashboard', [CostumerController::class, 'index'])->name('costumer.dashboard');
     Route::post('/costumer/logout', [CostumerController::class, 'logout'])->name('costumer.logout');
 

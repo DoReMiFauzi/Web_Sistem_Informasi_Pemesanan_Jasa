@@ -32,7 +32,7 @@ class RegisterUserController extends Controller
             'email' => $request->email,
             'no_telp' => $request->no_telp,
             'password' => Hash::make($request->password),
-            'role' => 'customer', // Otomatis set sebagai customer
+            'role' => 'costumer', // Otomatis set sebagai customer
         ]);
 
         

@@ -50,7 +50,7 @@ class RegisterMitraController extends Controller
             'status' => 'pending', // Set status awal sebagai pending
             'nama_usaha' => $request->nama_usaha,
             'no_telp' => $request->no_telp,
-            'alamat' => 'null',
+            'alamat' => $request->alamat,
             'NIK' => $request->NIK,
             'foto_ktp' => $request->file('foto_ktp')->store('foto_ktp', 'public'),
             'deskripsi' => $request->deskripsi,
