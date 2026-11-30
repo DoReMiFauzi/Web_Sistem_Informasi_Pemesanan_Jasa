@@ -77,7 +77,7 @@ tailwind.config = {
 
     <ul id="users-menu" class="relative ml-[17px] mt-2 space-y-1 border-l-2 border-brand-500 pl-[17px]">
       <li>
-        <a href="#" aria-current="page" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+        <a href="{{ route('admin.dataPelanggan') }}" aria-current="page" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600""></span>
           Data Pelanggan
           <span class="ml-auto text-xs text-slate-500">{{ $totalPelanggan }}</span>
@@ -178,7 +178,7 @@ tailwind.config = {
         <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Permintaan Verifikasi</p>
         <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight xl:text-[26px]">{{ $totalMitraNonAktif }}</span><span class="text-xs text-ink-500">Berkas</span></p>
         @if($totalMitraNonAktif > 0)
-        <a href="#" class="mt-3 flex items-center justify-between gap-2 rounded-lg bg-brand-50/70 px-2.5 py-2 text-[11px] text-ink-500 hover:bg-brand-50">
+        <a href="{{ route('admin.approvalMitra') }}" class="mt-3 flex items-center justify-between gap-2 rounded-lg bg-brand-50/70 px-2.5 py-2 text-[11px] text-ink-500 hover:bg-brand-50">
             <span class="truncate">KTP, Jasa ...</span>
             <span class="flex shrink-0 items-center gap-1 font-bold text-brand-500">Proses
             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>

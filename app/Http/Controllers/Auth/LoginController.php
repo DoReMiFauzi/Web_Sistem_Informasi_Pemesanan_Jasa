@@ -39,14 +39,42 @@ class LoginController extends Controller
                 // Ambil status dari relasi mitraProfile
                 $statusMitra = $user->mitraProfile->status ?? 'pending';
 
-                if ($statusMitra !== 'approved') {
+                if ($statusMitra === 'pending') {
                     // Jika belum disetujui (masih pending atau rejected), logout-kan kembali
                     Auth::logout();
                     $request->session()->invalidate();
                     $request->session()->regenerateToken();
 
                     return back()->withErrors([
-                        'email' => 'Akun mitra Anda masih dalam proses verifikasi oleh Admin atau ditolak.',
+                        'email' => 'Akun mitra Anda masih dalam proses verifikasi oleh Admin.',
+                    ]);
+                }
+
+                if ($statusMitra === 'rejected') {
+                    // Jika belum disetujui (masih pending atau rejected), logout-kan kembali
+                    Auth::logout();
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+
+                    return back()->withErrors([
+                        'email' => 'Akun mitra Anda ditolak, hubungin admin untuk informasi lebih lanjut',
+                    ]);
+                }
+            }
+
+            // 4. KHUSUS Pelanggan: Cek apakah statusnya di set aktif oleh Admin
+            if ($user->role === 'costumer') {
+                // Ambil status dari relasi mitraProfile
+                $statusPelanggan = $user->pelangganProfile->status;
+
+                if ($statusPelanggan !== 'aktif') {
+                    // Jika akun diblokir, logout-kan kembali
+                    Auth::logout();
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+
+                    return back()->withErrors([
+                        'email' => 'Akun anda diblokir admin, silakan aju banding hubungi admin.',
                     ]);
                 }
             }

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data Pelanggan - SIP Jasa Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+    ::-webkit-scrollbar{
+        display: none;
+    }
+</style>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+      },
+      colors: {
+        navy: { 900: '#0b1224', 800: '#121b30', 700: '#1a2540' },
+        brand: { 50: '#eef3fd', 100: '#dbe6fe', 500: '#2563eb', 600: '#1d5be0', 700: '#0b4bc9' },
+        ink: { 900: '#0f172a', 600: '#475569', 500: '#64748b', 400: '#94a3b8' }
+      }
+    }
+  }
+}
+</script>
+</head>
+<body class="min-h-screen bg-[#f6f8fd] font-sans text-ink-900 antialiased">
+
+<!-- Menu mobile tanpa JavaScript. Urutan input, label, aside harus tetap berurutan agar "peer" bekerja. -->
+<input type="checkbox" id="menu-toggle" class="peer sr-only">
+<label for="menu-toggle" aria-hidden="true" class="fixed inset-0 z-30 hidden bg-black/50 peer-checked:block lg:hidden"></label>
+
+<div id="overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col overflow-y-auto bg-navy-900 text-slate-400 transition-transform duration-200 peer-checked:translate-x-0 lg:translate-x-0" aria-label="Navigasi admin">
+  <div class="flex items-center gap-3 px-8 pb-6 pt-6">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white shadow-lg shadow-brand-500/40">
+        <img src="{{ asset('assets/icon-sipjasa-solid.svg') }}" alt="Logo SIP Jasa" class="h-10 w-10">
+    </span>
+    <div class="leading-tight">
+      <span class="block font-display text-[15px] font-bold text-white">SIP Jasa</span>
+      <span class="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">Admin</span>
+    </div>
+  </div>
+
+  <nav class="flex-1 px-3 pb-6 text-[13px]">
+    <p class="mb-3 mt-5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300">Operasional Utama</p>
+
+    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/><path d="M3.3 17h17.4"/></svg>
+      Dashboard
+    </a>
+
+    <a href="{{ route('admin.approvalMitra') }}" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.5 3-6 7-6M16 19l2 2 4-4"/></svg>
+      Approval Mitra
+      @if($totalMitraNonAktif > 0)
+      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-500 px-1.5 text-[11px] font-bold text-white">{{ $totalMitraNonAktif }}</span>
+      @endif
+    </a>
+
+    <!-- Kelola Pengguna (aktif) + submenu: details/summary, tanpa JavaScript -->
+    <details open class="group mt-2">
+      <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl bg-brand-500 px-3 py-3 font-semibold text-white shadow-lg shadow-brand-500/30 [&::-webkit-details-marker]:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M7 20c0-3 2.2-5 5-5s5 2 5 5M1 19c0-2 1.5-3.5 4-3.5M23 19c0-2-1.5-3.5-4-3.5"/></svg>
+        Kelola Pengguna
+        <svg class="ml-auto h-4 w-4 rotate-180 transition-transform group-open:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+
+      <ul class="relative ml-[17px] mt-2 space-y-1 border-l-2 border-brand-500 pl-[17px]">
+        <li>
+          <a href="{{ route('admin.dataPelanggan') }}" aria-current="page" class="flex items-center gap-3 rounded-lg bg-navy-800 px-3 py-2.5 font-medium text-white">
+            <span class="h-2 w-2 rounded-full bg-brand-500 ring-4 ring-brand-500/25"></span>
+            Data Pelanggan
+            <span class="ml-auto rounded bg-brand-700/60 px-1.5 py-0.5 text-[11px] font-semibold text-brand-100">{{ $totalPelanggan }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+            <span class="leading-tight">Data<br>Mitra</span>
+            <span class="ml-auto text-xs text-slate-500">{{ $totalMitra }}</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
+            <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
+            Kategori Layanan
+            <span class="ml-auto text-xs text-slate-500">6</span>
+          </a>
+        </li>
+      </ul>
+    </details>
+
+    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
+    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
+      Profil Admin
+    </a>
+
+    <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
+    <form action="{{ route('admin.logout') }}" method="POST">
+        @csrf
+      <button type="submit" class="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 font-medium text-red-500 hover:bg-red-500/10">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Keluar / Logout
+      </button>
+    </form>
+  </nav>
+</aside>
+
+<!-- ============ KONTEN ============ -->
+<div class="lg:pl-[260px]">
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-100 bg-white px-4 shadow-sm shadow-slate-200/70 sm:px-8">
+    <div class="flex items-center gap-3">
+      <label for="menu-toggle" aria-label="Buka menu" class="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 lg:hidden">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </label>
+      <nav aria-label="Breadcrumb" class="hidden items-center gap-2 text-[13px] text-ink-500 sm:flex">
+        <span>Kelola Pengguna</span>
+        <span class="text-slate-300">/</span>
+        <span aria-current="page" class="rounded-md border border-brand-100 bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">Data Pelanggan</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="space-y-5 px-4 pb-12 pt-8 sm:px-8">
+
+    <!-- Judul -->
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="font-display text-[28px] font-bold leading-tight tracking-tight">Manajemen Data Pelanggan</h1>
+      </div>
+      <p class="mt-1 max-w-3xl text-sm text-ink-600">Pusat kendali database konsumen, pemantauan riwayat belanja jasa, verifikasi identitas, dan tata kelola hak akses akun.</p>
+    </div>
+
+    <!-- Kartu ringkasan -->
+    <section class="grid gap-5 sm:grid-cols-3" aria-label="Ringkasan pelanggan">
+      <article class="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">Total Pelanggan</p>
+          <p class="mt-1 font-display text-[34px] font-bold leading-tight">{{ $totalPelanggan }}</p>
+        </div>
+        <span class="grid h-12 w-12 place-items-center rounded-xl border border-brand-100 bg-brand-50 text-brand-500">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.2"/><circle cx="4.8" cy="9" r="2.4"/><circle cx="19.2" cy="9" r="2.4"/><path d="M6.5 19c0-3 2.4-5 5.5-5s5.5 2 5.5 5z"/><path d="M1 18c0-2.2 1.6-3.8 3.8-3.8.6 0 1.2.1 1.7.4-.9 1-1.4 2.2-1.5 3.4zM23 18c0-2.2-1.6-3.8-3.8-3.8-.6 0-1.2.1-1.7.4.9 1 1.4 2.2 1.5 3.4z"/></svg>
+        </span>
+        <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-brand-500 to-violet-500" aria-hidden="true"></span>
+      </article>
+
+      <article class="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">Pelanggan Aktif</p>
+          <p class="mt-1 font-display text-[34px] font-bold leading-tight">{{ $totalPelangganAktif }}</p>
+        </div>
+        <span class="grid h-12 w-12 place-items-center rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-600">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4" fill="currentColor"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6z" fill="currentColor"/><path d="m16 11 2 2 4-4"/></svg>
+        </span>
+        <span class="absolute inset-x-0 bottom-0 h-1 bg-emerald-500" aria-hidden="true"></span>
+      </article>
+
+      <article class="relative flex min-h-[120px] items-center justify-between overflow-hidden rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-500">Akun Diblokir</p>
+          <p class="mt-1 font-display text-[34px] font-bold leading-tight text-red-600">{{ $totalPelangganNonaktif }}</p>
+        </div>
+        <span class="grid h-12 w-12 place-items-center rounded-xl border border-red-100 bg-red-50 text-red-500">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4" fill="currentColor"/><path d="M2 21c0-3.5 3-6 7-6s7 2.5 7 6z" fill="currentColor"/><path d="m3 3 18 18"/></svg>
+        </span>
+        <span class="absolute inset-x-0 bottom-0 h-1 bg-red-500" aria-hidden="true"></span>
+      </article>
+    </section>
+
+<!-- Pencarian + filter -->
+        <section class="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm shadow-slate-200/80 lg:flex-row lg:items-center lg:justify-between" aria-label="Pencarian dan filter">
+
+        <form action="{{ route('admin.searchDataPelanggan') }}" method="GET" role="search" class="flex w-full items-center gap-2 lg:max-w-[580px]">
+            @csrf
+            <label for="search" class="sr-only">Cari pelanggan</label>
+            <div class="relative flex-1">
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari nama pelanggan, nomor WhatsApp, email..."
+                    class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[13px] placeholder:text-ink-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+            </div>
+
+            <button type="submit" aria-label="Cari"
+                    class="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-brand-500 px-4 text-sm font-semibold text-white shadow-sm shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 sm:px-5">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+        </form>
+
+        <nav class="flex gap-1 self-start overflow-x-auto rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs font-semibold text-ink-600 lg:ml-auto" aria-label="Filter status">     
+            <!-- Tombol SEMUA -->
+            <a href="{{ route('admin.dataPelanggan') }}" 
+            class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == null ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
+                Semua <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-ink-600">{{ $totalPelanggan }}</span>
+            </a>
+
+            <!-- Tombol AKTIF -->
+            <a href="{{ route('admin.filterData', ['status' => 'aktif']) }}" 
+            class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == 'aktif' ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Aktif 
+                <span class="font-mono text-[11px] text-ink-500">{{ $totalPelangganAktif }}</span>
+            </a>
+
+            <!-- Tombol DIBLOKIR / NONAKTIF -->
+            <a href="{{ route('admin.filterData', ['status' => 'nonaktif']) }}" 
+            class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == 'nonaktif' ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
+                <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Diblokir 
+                <span class="font-mono text-[11px] text-ink-500">{{ $totalPelangganNonaktif }}</span>
+            </a>
+
+        </nav>
+        </section>
+
+    <!-- Tabel -->
+    <section class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm shadow-slate-200/80" aria-labelledby="daftar">
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-5">
+        <div class="flex items-center gap-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-brand-500" aria-hidden="true"></span>
+          <div class="leading-tight">
+            <h2 id="daftar" class="font-display text-[15px] font-bold">Daftar Akun Pelanggan</h2>
+            <p class="mt-0.5 text-xs text-ink-500">Menampilkan 1 - 5 dari {{ $totalPelanggan }} total akun terdaftar</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[860px] text-left">
+          <thead>
+            <tr class="border-y border-slate-100 bg-slate-50 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-500">
+              <th scope="col" class="w-20 py-4 pl-6 pr-2">No</th>
+              <th scope="col" class="px-3 py-4">Nama Pelanggan</th>
+              <th scope="col" class="px-3 py-4">Email / Kontak</th>
+              <th scope="col" class="px-3 py-4 text-center">Status</th>
+              <th scope="col" class="py-4 pl-3 pr-6 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="text-[13px]">
+            @forelse ($pelangganProfile as $item)
+             <tr class="border-b border-slate-100 @if($item->status === 'aktif') hover:bg-amber-50/40 @else hover:bg-red-50/60 @endif">
+                <td class="py-4 pl-6 pr-2 text-ink-500">{{ $loop->iteration }}</td>
+               <td class="px-3 text-sm font-bold">{{ $item->nama_pelanggan }}</td>
+               <td class="px-3">
+                 <p class="flex items-center gap-2 text-xs"><svg class="h-3.5 w-3.5 shrink-0 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>{{ $item->user->email }}</p>
+                 <p class="mt-1 flex items-center gap-2 text-xs text-ink-600"><svg class="h-3.5 w-3.5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>{{ $item->no_telp }}</p>
+               </td>
+               @if($item->status === 'aktif')
+               <td class="px-3"><span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Aktif</span></td>
+               @else
+              <td class="px-3"><span class="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-xs font-semibold text-red-600"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Diblokir</span></td>
+               @endif
+               @if ($item->status === 'aktif')                   
+               <td class="py-3 pl-3 pr-6">
+                 <div class="flex justify-end gap-2">
+                     <a href="{{ route('admin.detailDataPelanggan', $item->id) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium hover:border-brand-500 hover:text-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Detail</a>
+                    <form action="{{ route('admin.blokirAkun', $item->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Blokir</button>
+                    </form>
+                 </div>
+               </td>
+               @else
+                <td class="py-3 pl-3 pr-6">
+                <div class="flex justify-end gap-2">
+                  <a href="{{ route('admin.detailDataPelanggan', $item->id) }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium hover:border-brand-500 hover:text-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Detail</a>
+                  <form action="{{ route('admin.pulihkanAkun', $item->id) }}" method="POST">
+                    @csrf
+                      <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" fill="currentColor"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>Pulihkan</button>
+                  </form>
+                  <form action="{{ route('admin.hapusAkun', $item->id) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-medium text-red-600 hover:bg-red-50"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg>Hapus</button>
+                  </form>
+                </div>
+              </td>
+               @endif
+             </tr>
+            @empty
+                <tr>
+                <td colspan="5" class="px-6 py-10 text-center text-sm text-ink-500">Tidak ada data yang cocok.</td>
+              </tr>
+            @endforelse
+            </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Sidebar mobile (aman walau tombol #menu-open tidak ada)
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  const menuOpen = document.getElementById('menu-open');
+
+  function openMenu(open) {
+    sidebar.classList.toggle('-translate-x-full', !open);
+    overlay.classList.toggle('hidden', !open);
+  }
+  menuOpen?.addEventListener('click', () => openMenu(true));
+  overlay.addEventListener('click', () => openMenu(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
+
+  // Submenu Kelola Pengguna
+  const usersToggle = document.getElementById('users-toggle');
+  const usersMenu = document.getElementById('users-menu');
+  const usersChevron = document.getElementById('users-chevron');
+
+  usersToggle.addEventListener('click', () => {
+    const open = usersToggle.getAttribute('aria-expanded') !== 'true';
+    usersToggle.setAttribute('aria-expanded', String(open));
+    usersMenu.classList.toggle('hidden', !open);
+    usersChevron.classList.toggle('rotate-180', !open);
+  });
+</script>
+</body>
+</html>

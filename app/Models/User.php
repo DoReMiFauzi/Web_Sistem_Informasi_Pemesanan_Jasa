@@ -26,6 +26,12 @@ class User extends Authenticatable
         return $this->hasOne(MitraProfile::class);
     }
 
+    // Relasi ke profil pelanggan (jika user adalah pelanggan)
+    public function pelangganProfile()
+    {
+        return $this->hasOne(Pelanggan::class);
+    }    
+
     // Helper untuk cek role dengan cepat
     public function isAdmin()
     {

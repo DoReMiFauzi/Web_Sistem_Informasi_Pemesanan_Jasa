@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Pelanggan;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -35,7 +36,15 @@ class RegisterUserController extends Controller
             'role' => 'costumer', // Otomatis set sebagai customer
         ]);
 
-        
+        $pelanggan = Pelanggan::create([
+            'user_id' => $user->id,
+            'nama_pelanggan' => $request->name,
+            'no_telp' => $request->no_telp,
+            'status' => 'aktif'
+        ]);
+
+        $pelanggan->save();
+    
         return redirect()->route('login')->with('success', 'Registrasi berhasil. Silakan login.');
     }
 

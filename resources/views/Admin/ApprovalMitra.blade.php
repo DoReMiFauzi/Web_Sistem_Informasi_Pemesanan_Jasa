@@ -73,7 +73,7 @@ tailwind.config = {
 
     <ul id="users-menu" class="relative ml-[17px] mt-2 space-y-1 border-l-2 border-brand-500 pl-[17px]">
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+        <a href="{{ route('admin.dataPelanggan') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
           Data Pelanggan
           <span class="ml-auto text-xs text-slate-500">{{ $totalPelanggan }}</span>
@@ -158,7 +158,7 @@ tailwind.config = {
 </section>
 
     <!-- Pencarian -->
-    <form action="{{ route('admin.searchData') }}" id="search-form" role="search" class="mt-5 flex items-center gap-2">
+    <form action="{{ route('admin.searchDataMitra') }}" id="search-form" role="search" class="mt-5 flex items-center gap-2">
       <label for="search" class="sr-only">Cari mitra</label>
       <div class="relative w-full max-w-[395px]">
         <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -187,7 +187,7 @@ tailwind.config = {
           <tbody id="rows" class="text-[13px]">
         @forelse($mitraProfiles as $item)
             <tr data-status="review" class="border-b border-slate-100">
-              <td class="py-7 pl-6 pr-2 text-ink-600">1</td>
+              <td class="py-7 pl-6 pr-2 text-ink-600">{{ $loop->iteration }}</td>
               <td class="px-3 font-bold">{{$item->nama_mitra}}<br> <p class="text-sm text-ink-500">{{$item->nama_usaha}}</p></td>
               <td class="px-3">{{$item->NIK}}</td>
               <td class="px-3 font-mono text-xs text-ink-600">{{$item->no_telp}}</td>

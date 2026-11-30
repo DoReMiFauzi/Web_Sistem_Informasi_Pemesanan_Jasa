@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\MitraProfile;
+use App\Models\Pelanggan;
 use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
@@ -79,6 +80,93 @@ class AdminController extends Controller
         $totalMitra = MitraProfile::count();
         $mitraProfile = MitraProfile::with('user')->findOrFail($id);
         return view('admin.DetailApprovalMitra', compact('mitraProfile','totalMitra','totalMitraNonAktif','totalMitraAktif','totalPelanggan'));
+    }
+
+    public function DataPelanggan()
+    {
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
+        $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
+        $pelangganProfile = Pelanggan::with('user')->get();
+        return view('admin.DataPelanggan',compact('totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
+    }
+
+    public function searchDataPelanggan(Request $request)
+    {
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
+        $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
+        
+        $q = $request->q;
+        
+        $pelangganProfile = Pelanggan::with('user')->where('nama_pelanggan', 'like', "%$q%")
+                ->orWhereHas('user', fn($u) => $u->where('email', 'like', "%$q%") )
+                ->orWhere('no_telp', 'like', "%$q%")
+                ->get();
+
+
+        return view('admin.DataPelanggan', compact('totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
+    }
+
+    public function filterData(Request $request)
+    {
+        $query = Pelanggan::with('user');
+
+        if ($request->has('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
+        $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
+        $pelangganProfile = $query->get();
+
+        return view('admin.DataPelanggan', compact('totalMitra','totalMitraNonAktif','totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','pelangganProfile'));
+    }
+
+    public function detailDataPelanggan($id)
+    {
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
+        $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
+        $pelangganProfile = Pelanggan::with('user')->findOrFail($id);
+
+        return view('admin.DetailDataPelanggan', compact('totalMitra','totalMitraNonAktif','totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','pelangganProfile'));
+    }
+
+
+    public function blokirAkunPelanggan($id)
+    {
+        $pelangganProfile = Pelanggan::findOrFail($id);
+        $pelangganProfile->status = 'nonaktif';
+        $pelangganProfile->save();
+
+        return redirect()->back()->with('success', 'Akun Pelanggan Telah Diblokir.');
+    }
+
+    public function pulihkanAkunPelanggan($id)
+    {
+        $pelangganProfile = Pelanggan::findOrFail($id);
+        $pelangganProfile->status = 'aktif';
+        $pelangganProfile->save();
+
+        return redirect()->back()->with('success', 'Akun Pelanggan Telah Dipulihkan.');
+    }
+
+    public function hapusAkunPelanggan($id)
+    {
+        $pelangganProfile = User::findOrFail($id);
+        $pelangganProfile->delete();
+
+        return redirect()->back()->with('succsess', 'Akun Pelanggan Berhasil Di Hapus');
     }
 
 

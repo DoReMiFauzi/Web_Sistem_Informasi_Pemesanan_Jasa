@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('nama_mitra');
             $table->string('nama_usaha');
             $table->string('no_telp');
-            $table->string('alamat');
+            $table->string('alamat')->nullable();
             $table->string('NIK')->unique();
             $table->string('foto_ktp');
             $table->string('deskripsi')->nullable();
