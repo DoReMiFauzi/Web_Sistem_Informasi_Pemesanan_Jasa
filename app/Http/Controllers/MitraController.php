@@ -102,7 +102,6 @@ class MitraController extends Controller
         $layananJasa = LayananJasa::findOrFail($id);
 
         $request->validate([
-            'status' => 'required|in:approved,rejected,pending',
             'nama_layanan' => 'required|string|max:255',
             'kategori' => 'required|exists:kategori,id',
             'satuan' => 'required|exists:satuan,id',
@@ -120,7 +119,6 @@ class MitraController extends Controller
         $tarifClean = str_replace('.', '', $request->harga);
 
         $layananJasa->update([
-            'status' => 'pending',
             'nama_layanan' => $request->nama_layanan,
             'kategori_id' => $request->kategori,
             'satuan_id' => $request->satuan,
