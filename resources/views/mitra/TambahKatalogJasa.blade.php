@@ -48,7 +48,7 @@ tailwind.config = {
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
       Dashboard
     </a>
-    <a href="katalog-jasa.html" aria-current="page" class="mt-2 flex items-center gap-3 rounded-lg bg-mitra-500 px-3 py-2.5 font-semibold text-white">
+    <a href="{{ route('mitra.katalogJasaMitra') }}" aria-current="page" class="mt-2 flex items-center gap-3 rounded-lg bg-mitra-500 px-3 py-2.5 font-semibold text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20M10 13v2h4v-2"/></svg>
       Katalog Jasa Saya
     </a>
@@ -202,7 +202,7 @@ tailwind.config = {
             <label for="tarif_dasar" class="mb-2 block text-[13px] font-bold">Tarif Dasar <span class="text-red-600" aria-hidden="true">*</span></label>
             <div class="relative">
               <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-ink-500" aria-hidden="true">Rp</span>
-              <input id="tarif" name="tarif" type="text" inputmode="numeric" required  placeholder="0" aria-describedby="tarif-hint"
+              <input id="tarif" name="harga" type="text" inputmode="numeric" required  placeholder="0" aria-describedby="tarif-hint"
                      class="h-12 pl-12 text-base font-bold w-full rounded-xl border border-slate-200 bg-white px-4 text-sm placeholder:text-ink-400 focus:border-mitra-500 focus:outline-none focus:ring-2 focus:ring-mitra-500/20">
             </div>
             <p id="tarif-hint" class="mt-2 flex items-center gap-1.5 text-[11px] text-ink-500">
@@ -216,12 +216,9 @@ tailwind.config = {
             <div class="relative">
               <select id="satuan" name="satuan" required aria-describedby="satuan-hint" class="h-12 appearance-none pr-10 w-full rounded-xl border border-slate-200 bg-white px-4 text-sm placeholder:text-ink-400 focus:border-mitra-500 focus:outline-none focus:ring-2 focus:ring-mitra-500/20">
                 <option value="" selected disabled>Pilih Satuan</option>    
-                <option value="per_unit">per Unit (AC / Alat)</option>
-                <option value="per_jam">per Jam</option>
-                <option value="per_hari">per Hari</option>
-                <option value="per_bulan">per Bulan</option>
-                <option value="per_paket">per Paket</option>
-                <option value="per_sesi/kunjungan">Paket Sesi/Kunjungan</option>
+                    @foreach($satuan as $item)
+                        <option value="{{ $item->id }}">{{ $item->nama_satuan }}</option>
+                    @endforeach
               </select>
               <svg class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </div>
@@ -253,15 +250,16 @@ tailwind.config = {
     update();
   }
 
-  // Format tarif: hanya angka, dengan titik pemisah ribuan
-  const tarif = document.getElementById('tarif_dasar');
+// Format tarif: hanya angka, dengan titik pemisah ribuan
+  const tarif = document.getElementById('tarif');
   if (tarif) {
     tarif.addEventListener('input', () => {
+      // Hapus semua karakter yang bukan angka
       const digits = tarif.value.replace(/\D/g, '');
+      // Format angka dengan pemisah ribuan (Format Indonesia)
       tarif.value = digits ? Number(digits).toLocaleString('id-ID') : '';
     });
-  }
-
+  } 
   // Pratinjau dan validasi foto
   const foto = document.getElementById('foto');
   const preview = document.getElementById('foto-preview');

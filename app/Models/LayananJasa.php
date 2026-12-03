@@ -16,6 +16,7 @@ class LayananJasa extends Model
         'satuan',
         'foto_layanan',
         'mitra_id',
+        'satuan_id'
     ];
 
     public function kategori()
@@ -26,5 +27,10 @@ class LayananJasa extends Model
     public function mitra()
     {
         return $this->belongsTo(MitraProfile::class, 'mitra_id');
+    }
+
+    public function satuan()
+    {
+        return $this->belongsTo(Satuan::class, 'satuan_id');
     }
 }

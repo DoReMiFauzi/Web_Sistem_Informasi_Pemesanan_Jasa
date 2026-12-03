@@ -117,7 +117,7 @@ tailwind.config = {
       <article class="flex w-full max-w-[385px] items-center justify-between rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
         <div>
           <p class="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-600">Total Layanan</p>
-          <p class="mt-1 font-display text-[32px] font-bold leading-tight">{{ $layananJasa->count() }} Jasa</p>
+          <p class="mt-1 font-display text-[32px] font-bold leading-tight">{{ $totalLayananJasa }} Jasa</p>
           <p class="mt-1 max-w-[7rem] text-xs leading-snug text-ink-600">Semua kategori terdaftar</p>
         </div>
         <span class="grid h-12 w-12 place-items-center rounded-xl bg-indigo-100 text-brand-700">
@@ -134,30 +134,38 @@ tailwind.config = {
     <!-- Daftar layanan -->
     <section class="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm shadow-slate-200/80" aria-label="Daftar layanan jasa">
 
-      <!-- Pencarian + filter -->
-      <div class="flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:justify-between">
-        <form action="#" method="GET" role="search" class="flex w-full flex-col gap-3 sm:flex-row lg:w-auto">
-          <label for="search" class="sr-only">Cari nama layanan jasa</label>
-          <div class="relative sm:w-[320px]">
-            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search" name="q" type="search" placeholder="Cari nama layanan jasa..."
-                   class="h-10 w-full rounded-lg border border-transparent bg-brand-50 pl-10 pr-3 text-sm placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-          </div>
+<!-- Pencarian + filter -->
+<div class="flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:justify-between">
+  <form action="{{ route('mitra.searchKatalogJasa') }}" method="GET" role="search" class="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
+    <!-- Input Pencarian -->
+    <label for="search" class="sr-only">Cari nama layanan jasa</label>
+    <div class="relative sm:w-[320px]">
+      <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari nama layanan jasa..."
+             class="h-10 w-full rounded-lg border border-transparent bg-brand-50 pl-10 pr-3 text-sm placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+    </div>
 
-          <label for="kategori" class="sr-only">Filter kategori</label>
-          <div class="relative sm:w-[190px]">
-            <select id="kategori" name="kategori" class="h-10 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-4 pr-9 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-              <option value="">Semua Kategori</option>
-                @foreach ($kategori as $kat)
-                    <option value="{{ $kat->id }}">{{ $kat->nama_kategori }}</option>
-                @endforeach
-            </select>
-            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-          </div>
+    <!-- Tombol Cari / Submit -->
+    <button type="submit" class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    </button>
+  </form>
 
-          <button type="submit" class="sr-only">Terapkan</button>
-        </form>
-      </div>
+    <!-- Filter Kategori -->
+    <label for="kategori" class="sr-only">Filter kategori</label>
+    <div class="relative sm:w-[190px]">
+      <select id="kategori" name="kategori" class="h-10 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-4 pr-9 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+        <option value="">Semua Kategori</option>
+        @foreach ($kategori as $kat)
+            <option value="{{ $kat->id }}" {{ request('kategori') == $kat->id ? 'selected' : '' }}>
+                {{ $kat->nama_kategori }}
+            </option>
+        @endforeach
+      </select>
+      <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+
+</div>
 
       <div class="overflow-x-auto">
         <table class="w-full min-w-[780px] text-left">
@@ -183,12 +191,12 @@ tailwind.config = {
               <td class="px-3"><span class="inline-block whitespace-nowrap rounded-md bg-indigo-100 px-2.5 py-1 text-[11px] font-bold text-slate-700">{{ $jasa->kategori->nama_kategori }}</span></td>
               <td class="px-3">
                 <p class="text-base font-bold leading-snug text-ink-900">Rp {{ number_format($jasa->harga, 0, ',', '.') }}</p>
-                <p class="mt-0.5 text-[13px] text-ink-500">{{ $jasa->satuan }}</p>
+                <p class="mt-0.5 text-[13px] text-ink-500">{{ $jasa->satuan->nama_satuan }}</p>
               </td>
               <td class="py-3 pl-3 pr-6">
                     <div class="flex items-center justify-center gap-1.5">
                     <!-- Tombol Edit -->
-                    <a href="#" aria-label="Edit" title="Edit" 
+                    <a href="{{ route('mitra.editKatalogJasaView', $jasa->id) }}" aria-label="Edit" title="Edit" 
                         class="grid h-9 w-9 place-items-center rounded-xl text-brand-600 transition-colors hover:bg-brand-50 hover:text-brand-700">
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>

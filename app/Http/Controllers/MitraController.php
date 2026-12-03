@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\MitraProfile;
 use App\Models\Kategori;
 use App\Models\LayananJasa;
+use App\Models\Satuan;
 use Illuminate\Support\Facades\Auth;
 
 class MitraController extends Controller
@@ -27,7 +28,23 @@ class MitraController extends Controller
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $layananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->get();
         $kategori = Kategori::get();
-        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori'));
+        $totalLayananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->count();
+        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa'));
+    }
+
+    public function SearchKatalogJasa(Request $request)
+    {
+        $nama = Auth::user()->name;
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $kategori = Kategori::get();
+        $q = $request->input('q');
+        $totalLayananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->count();
+        $layananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where(function ($query) use ($q) {
+                $query->where('nama_layanan', 'like', '%' . $q . '%');
+            })->get();
+
+        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa'));
     }
 
     public function TambahKatalogJasaView()
@@ -35,31 +52,79 @@ class MitraController extends Controller
         $nama = Auth::user()->name;
         $kategori = Kategori::all();
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
-        return view('mitra.TambahKatalogJasa', compact('nama', 'namaUsaha', 'kategori'));
+        $satuan = Satuan::all();
+        return view('mitra.TambahKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan'));
     }
 
     public function TambahKatalogJasa(Request $request)
     {
+        
         $request->validate([
             'nama_layanan' => 'required|string|max:255',
             'kategori' => 'required|exists:kategori,id',
-            'tarif' => 'required|numeric|min:0',
+            'harga' => 'required|numeric|min:0',
             'deskripsi' => 'nullable|string',
-            'satuan' => 'required|string|max:255',
+            'satuan' => 'required|exists:satuan,id',
             'foto_layanan' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
+            ]);
+            
+        $tarifClean = str_replace('.', '', $request->harga);
 
         LayananJasa::create([
             'nama_layanan' => $request->nama_layanan,
             'kategori_id' => $request->kategori,
-            'harga' => $request->tarif,
+            'harga' => $tarifClean,
             'deskripsi' => $request->deskripsi,
-            'satuan' => $request->satuan,
+            'satuan_id' => $request->satuan,
             'foto_layanan' => $request->file('foto_layanan') ? $request->file('foto_layanan')->store('foto_layanan', 'public') : null,
             'mitra_id' => MitraProfile::where('user_id', Auth::id())->value('id'),
         ]);
 
         return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil ditambahkan.');
+    }
+
+    public function EditKatalogJasaView($id)
+    {
+        $nama = Auth::user()->name;
+        $kategori = Kategori::all();
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $satuan = Satuan::all();
+        $layananJasa = LayananJasa::findOrFail($id);
+        $kategori = Kategori::all();
+        return view('mitra.EditKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan', 'layananJasa'));
+    }
+
+    public function EditKatalogJasa(Request $request, $id)
+    {
+        $layananJasa = LayananJasa::findOrFail($id);
+
+        $request->validate([
+            'nama_layanan' => 'required|string|max:255',
+            'kategori' => 'required|exists:kategori,id',
+            'satuan' => 'required|exists:satuan,id',
+            'harga' => 'required|numeric|min:0',
+            'deskripsi' => 'nullable|string',
+            'foto_layanan' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        if ($request->hasFile('foto_layanan')) {
+            // Hapus foto lama jika perlu, lalu simpan foto baru
+            $path = $request->file('foto_layanan')->store('foto_layanan', 'public');
+            $layananJasa->foto_layanan = $path;
+        }
+
+        $tarifClean = str_replace('.', '', $request->harga);
+
+        $layananJasa->update([
+            'nama_layanan' => $request->nama_layanan,
+            'kategori_id' => $request->kategori,
+            'satuan_id' => $request->satuan,
+            'harga' => $tarifClean,
+            'deskripsi' => $request->deskripsi,
+            'foto_layanan' => $request->file('foto_layanan') ? $request->file('foto_layanan')->store('foto_layanan', 'public') : $layananJasa->foto_layanan,
+        ]);
+
+        return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil diperbarui.');
     }
     
     public function HapusKatalogJasa($id)

@@ -63,7 +63,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::middleware(['auth', 'role:mitra', 'mitra.approved'])->group(function () {
             Route::get('/mitra/dashboard', [MitraController::class, 'index'])->name('mitra.dashboard');
             Route::get('/mitra/katalog-jasa', [MitraController::class, 'katalogJasa'])->name('mitra.katalogJasaMitra');
+            Route::get('/mitra/katalog-jasa/search', [MitraController::class, 'SearchKatalogJasa'])->name('mitra.searchKatalogJasa');
             Route::get('/mitra/tambah-katalog-jasa', [MitraController::class, 'TambahKatalogJasaView'])->name('mitra.tambahKatalogJasaView');
+            Route::get('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasaView'])->name('mitra.editKatalogJasaView');
+            Route::put('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasa'])->name('mitra.editKatalogJasa');
             Route::post('/mitra/tambah-katalog-jasa/post', [MitraController::class, 'TambahKatalogJasa'])->name('mitra.tambahKatalogJasa');
             Route::delete('/mitra/katalog-jasa/hapus/{id}', [MitraController::class, 'HapusKatalogJasa'])->name('mitra.hapusKatalogJasa');
     Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
