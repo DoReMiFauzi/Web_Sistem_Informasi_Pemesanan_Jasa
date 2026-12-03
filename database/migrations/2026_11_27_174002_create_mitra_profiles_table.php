@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('mitra_profiles', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'rejected', 'blokir'])->default('pending');
             $table->string('nama_mitra');
             $table->string('nama_usaha');
             $table->string('no_telp');

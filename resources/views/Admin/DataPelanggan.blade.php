@@ -84,27 +84,21 @@ tailwind.config = {
           </a>
         </li>
         <li>
-          <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+          <a href="{{ route('admin.dataMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
-            <span class="leading-tight">Data<br>Mitra</span>
+            <span class="leading-tight">Data Mitra</span>
             <span class="ml-auto text-xs text-slate-500">{{ $totalMitra }}</span>
           </a>
         </li>
         <li>
-          <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
+          <a href="{{ route('admin.kategoriMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
             <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
             Kategori Layanan
-            <span class="ml-auto text-xs text-slate-500">6</span>
+            <span class="ml-auto text-xs text-slate-500">{{ $totalKategori }}</span>
           </a>
         </li>
       </ul>
     </details>
-
-    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
-    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-      Profil Admin
-    </a>
 
     <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
     <form action="{{ route('admin.logout') }}" method="POST">
@@ -311,18 +305,6 @@ tailwind.config = {
   menuOpen?.addEventListener('click', () => openMenu(true));
   overlay.addEventListener('click', () => openMenu(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
-
-  // Submenu Kelola Pengguna
-  const usersToggle = document.getElementById('users-toggle');
-  const usersMenu = document.getElementById('users-menu');
-  const usersChevron = document.getElementById('users-chevron');
-
-  usersToggle.addEventListener('click', () => {
-    const open = usersToggle.getAttribute('aria-expanded') !== 'true';
-    usersToggle.setAttribute('aria-expanded', String(open));
-    usersMenu.classList.toggle('hidden', !open);
-    usersChevron.classList.toggle('rotate-180', !open);
-  });
 </script>
 </body>
 </html>

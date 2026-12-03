@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\MitraProfile;
 use App\Models\Pelanggan;
+use App\Models\Kategori;
 use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
@@ -18,8 +19,10 @@ class AdminController extends Controller
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
-        return view('admin.dashboard', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra'));
+        $MitraNonAktif = MitraProfile::where('status', 'pending')->get();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
+        $totalKategori = Kategori::count();
+        return view('admin.dashboard', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'MitraNonAktif', 'totalKategori'));
     }
 
     public function ApprovalMitra()
@@ -27,11 +30,24 @@ class AdminController extends Controller
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
-        $totalMitraDisetujui = MitraProfile::where('status', 'approved')->count();
         $totalMitraDitolak = MitraProfile::where('status', 'rejected')->count();
-        $mitraProfiles = MitraProfile::get();
-        return view('admin.approvalMitra', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalMitraDisetujui', 'totalMitraDitolak', 'mitraProfiles'));
+        $totalMitraDisetujui = MitraProfile::where('status', 'approved')->count();
+        $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
+        $totalMitra = $totalMitraDisetujui + $totalMitraDiblokir + $totalMitraNonAktif + $totalMitraDitolak;
+        $mitraProfiles = MitraProfile::where('status', 'pending')->orWhere('status', 'rejected')->get();
+        $totalKategori = Kategori::count();
+        return view('admin.approvalMitra', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitraDitolak', 'totalMitra', 'totalMitraDisetujui', 'totalMitraDiblokir', 'mitraProfiles', 'totalKategori'));
+    }
+
+    public function DetailApprovalMitra($id)
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
+        $totalKategori = Kategori::count();
+        $mitraProfile = MitraProfile::with('user')->findOrFail($id);
+        return view('admin.DetailApprovalMitra', compact('mitraProfile','totalMitra','totalKategori','totalMitraNonAktif','totalMitraAktif','totalPelanggan'));
     }
 
     public function approveMitra($id)
@@ -60,7 +76,8 @@ class AdminController extends Controller
         $totalMitra = MitraProfile::count();
         $totalMitraDisetujui = MitraProfile::where('status', 'approved')->count();
         $totalMitraDitolak = MitraProfile::where('status', 'rejected')->count();
-
+        $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
+        $totalKategori = Kategori::count();
         $q = $request->q;
 
         $mitraProfiles = MitraProfile::where('nama_mitra', 'like', "%$q%")
@@ -68,35 +85,26 @@ class AdminController extends Controller
                 ->orWhere('NIK', 'like', "%$q%")
                 ->get();
 
-         return view('admin.approvalMitra',compact('mitraProfiles','totalMitra','totalMitraAktif','totalMitraNonAktif','totalPelanggan','totalMitraDisetujui','totalMitraDitolak'));
+         return view('admin.approvalMitra',compact('mitraProfiles','totalKategori','totalMitra','totalMitraAktif','totalMitraNonAktif','totalPelanggan','totalMitraDisetujui','totalMitraDitolak','totalMitraDiblokir'));
 
-    }
-
-    public function DetailMitra($id)
-    {
-        $totalPelanggan = User::where('role', 'costumer')->count();
-        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
-        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
-        $mitraProfile = MitraProfile::with('user')->findOrFail($id);
-        return view('admin.DetailApprovalMitra', compact('mitraProfile','totalMitra','totalMitraNonAktif','totalMitraAktif','totalPelanggan'));
     }
 
     public function DataPelanggan()
     {
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
         $pelangganProfile = Pelanggan::with('user')->get();
-        return view('admin.DataPelanggan',compact('totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
+        $totalKategori = Kategori::count();
+        return view('admin.DataPelanggan',compact('totalPelanggan','totalKategori','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
     }
 
     public function searchDataPelanggan(Request $request)
     {
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
@@ -121,19 +129,20 @@ class AdminController extends Controller
         }
 
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
         $pelangganProfile = $query->get();
+        $totalKategori = Kategori::count();
 
-        return view('admin.DataPelanggan', compact('totalMitra','totalMitraNonAktif','totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','pelangganProfile'));
+        return view('admin.DataPelanggan', compact('totalMitra','totalMitraNonAktif','totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','pelangganProfile','totalKategori'));
     }
 
     public function detailDataPelanggan($id)
     {
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
-        $totalMitra = MitraProfile::count();
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
@@ -169,6 +178,125 @@ class AdminController extends Controller
         return redirect()->back()->with('succsess', 'Akun Pelanggan Berhasil Di Hapus');
     }
 
+    public function dataMitra(){
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
+        $mitraProfile = MitraProfile::with('user')->where('status', 'approved')->orWhere('status', 'blokir')->get();
+        $totalKategori = Kategori::count();
+
+        return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile'));
+    }
+
+    
+    public function DetailDataMitra($id)
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        $mitraProfile = MitraProfile::with('user')->findOrFail($id);
+        return view('admin.DetailDataMitra', compact('mitraProfile','totalMitra','totalKategori','totalMitraNonAktif','totalMitraAktif','totalPelanggan'));
+    }
+
+    public function blokirAkunMitra($id)
+    {
+        $MitraProfile = MitraProfile::findOrFail($id);
+        $MitraProfile->status = 'blokir';
+        $MitraProfile->save();
+
+        return redirect()->back()->with('success', 'Akun Mitra Telah Diblokir.');
+    }
+
+    public function pulihkanAkunMitra($id)
+    {
+        $MitraProfile = MitraProfile::findOrFail($id);
+        $MitraProfile->status = 'approved';
+        $MitraProfile->save();
+
+        return redirect()->back()->with('success', 'Akun Mitra Telah Dipulihkan.');
+    }
+
+    public function hapusAkunMitra($id)
+    {
+        $mitraProfile = MitraProfile::findOrFail($id);
+        $mitraProfile->delete();
+
+        return redirect()->back()->with('succsess', 'Akun Mitra Berhasil Di Hapus');
+    }
+
+    public function kategoriMitra()
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $kategori = Kategori::get();
+        $totalKategori = Kategori::count();
+        return view('admin.Kategori', compact('totalPelanggan', 'kategori', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori'));
+    }
+
+    public function tambahKategoriView()
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        return view('admin.tambahKategori', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori'));
+    }
+
+    public function tambahKategori(Request $request)
+    {
+        $request->validate([
+            'nama_kategori' => 'required|string|max:100',
+            'deskripsi' => 'nullable|string|max:250',
+        ]);
+
+        Kategori::create([
+            'nama_kategori' => $request->nama_kategori,
+            'deskripsi' => $request->deskripsi,
+        ]);
+
+        return redirect()->route('admin.kategoriMitra')->with('success', 'Kategori baru berhasil ditambahkan.');
+    }
+
+    public function editKategoriView($id)
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        $kategori = Kategori::findOrFail($id);
+        return view('admin.EditKategori', compact('kategori', 'totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori'));
+    }
+
+    public function updateKategori(Request $request, $id)
+    {
+        $request->validate([
+            'nama_kategori' => 'required|string|max:100',
+            'deskripsi' => 'nullable|string|max:250',
+        ]);
+
+        $kategori = Kategori::findOrFail($id);
+        $kategori->nama_kategori = $request->nama_kategori;
+        $kategori->deskripsi = $request->deskripsi;
+        $kategori->save();
+
+        return redirect()->route('admin.kategoriMitra')->with('success', 'Kategori berhasil diperbarui.');
+    }
+
+    public function hapusKategori($id)
+    {
+        $kategori = Kategori::findOrFail($id);
+        $kategori->delete();
+
+        return redirect()->back()->with('success', 'Kategori Berhasil Di Hapus');
+    }
 
     /**
      * Show the form for creating a new resource.

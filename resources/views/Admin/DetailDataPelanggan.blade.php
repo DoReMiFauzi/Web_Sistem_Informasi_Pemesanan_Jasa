@@ -32,8 +32,6 @@ tailwind.config = {
 <input type="checkbox" id="menu-toggle" class="peer sr-only">
 <label for="menu-toggle" aria-hidden="true" class="fixed inset-0 z-30 hidden bg-black/50 peer-checked:block lg:hidden"></label>
 
-<div id="overlay" class="fixed inset-0 z-30 hidden bg-black/50 lg:hidden"></div>
-
 <!-- ============ SIDEBAR ============ -->
 <aside class="fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col overflow-y-auto bg-navy-900 text-slate-400 transition-transform duration-200 peer-checked:translate-x-0 lg:translate-x-0" aria-label="Navigasi admin">
   <div class="flex items-center gap-3 px-8 pb-6 pt-6">
@@ -94,12 +92,6 @@ tailwind.config = {
         </li>
       </ul>
     </details>
-
-    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
-    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-      Profil Admin
-    </a>
 
     <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
     <form action="{{ route('admin.logout') }}" method="POST">
@@ -242,18 +234,6 @@ tailwind.config = {
   menuOpen?.addEventListener('click', () => openMenu(true));
   overlay.addEventListener('click', () => openMenu(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
-
-  // Submenu Kelola Pengguna
-  const usersToggle = document.getElementById('users-toggle');
-  const usersMenu = document.getElementById('users-menu');
-  const usersChevron = document.getElementById('users-chevron');
-
-  usersToggle.addEventListener('click', () => {
-    const open = usersToggle.getAttribute('aria-expanded') !== 'true';
-    usersToggle.setAttribute('aria-expanded', String(open));
-    usersMenu.classList.toggle('hidden', !open);
-    usersChevron.classList.toggle('rotate-180', !open);
-  });
 </script>
 
 </body>

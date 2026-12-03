@@ -80,26 +80,20 @@ tailwind.config = {
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+        <a href="{{ route('admin.dataMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
-          <span class="leading-tight">Data<br>Mitra</span>
+          <span class="leading-tight">Data Mitra</span>
           <span class="ml-auto text-xs text-slate-500">{{ $totalMitra }}</span>
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
+        <a href="{{ route('admin.kategoriMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
           Kategori Layanan
-          <span class="ml-auto text-xs text-slate-500">6</span>
+          <span class="ml-auto text-xs text-slate-500">{{ $totalKategori }}</span>
         </a>
       </li>
     </ul>
-
-    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
-    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-      Profil Admin
-    </a>
 
     <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
     <form action="{{ route('admin.logout') }}" method="POST">
@@ -125,8 +119,8 @@ tailwind.config = {
     <p class="mt-1.5 max-w-2xl text-[13px] leading-snug text-ink-600">Daftar pengajuan verifikasi calon mitra penyedia jasa yang memerlukan peninjauan dan persetujuan admin</p>
     </header>
 
-    <!-- Ringkasan total -->
-<section aria-label="Ringkasan mitra" class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+<!-- Ringkasan total -->
+<section aria-label="Ringkasan mitra" class="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-5">
 
   <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm shadow-slate-200/80">
     <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
@@ -137,7 +131,7 @@ tailwind.config = {
 
   <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm shadow-slate-200/80">
     <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
-      <span class="h-2 w-2 rounded-full bg-amber-400"></span>Menunggu Review
+      <span class="h-2 w-2 rounded-full bg-amber-400"></span>Pending
     </p>
     <p class="mt-2 font-display text-3xl font-bold text-amber-600">{{ $totalMitraNonAktif }}</p>
   </div>
@@ -155,8 +149,15 @@ tailwind.config = {
     </p>
     <p class="mt-2 font-display text-3xl font-bold text-red-600">{{ $totalMitraDitolak }}</p>
   </div>
-</section>
 
+  <div class="rounded-2xl border border-slate-100 bg-white p-5 shadow-sm shadow-slate-200/80">
+    <p class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-500">
+      <span class="h-2 w-2 rounded-full bg-slate-700"></span>Diblokir
+    </p>
+    <p class="mt-2 font-display text-3xl font-bold text-slate-700">{{ $totalMitraDiblokir }}</p>
+  </div>
+
+</section>
     <!-- Pencarian -->
     <form action="{{ route('admin.searchDataMitra') }}" id="search-form" role="search" class="mt-5 flex items-center gap-2">
       <label for="search" class="sr-only">Cari mitra</label>
@@ -204,11 +205,15 @@ tailwind.config = {
                 <span title="Ditolak" class="inline-grid h-7 w-8 place-items-center rounded-lg border border-red-300 bg-red-100 text-red-600">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </span>
+                @elseif($item->status === 'blokir')
+                <span title="Diblokir" class="inline-grid h-7 w-8 place-items-center rounded-lg border border-slate-300 bg-slate-100 text-slate-600">
+                  <svg class="h-4 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
                 @endif
             </td>
             <td class="py-3 pl-3 pr-6 text-center">
                   @if($item->status === 'pending')
-                <a href="{{ route('admin.detailMitra', $item->id) }}" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700">
+                <a href="{{ route('admin.detailApprovalMitra', $item->id) }}" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
                 </a>
                 <form action="{{ route('admin.approveMitra', $item->id) }}" method="POST" class="inline-flex items-center gap-2" onsubmit="return confirm('Terima pendaftaran mitra ini?')">
@@ -223,11 +228,24 @@ tailwind.config = {
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
                 </button>
                 </form>
+                @elseif($item->status === 'approved')
+                <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-medium text-emerald-700">
+                  <svg class="h-4 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Akun ini telah <br> diverifikasi
+                </span>
+                @elseif($item->status === 'blokir')
+                <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-medium text-slate-700">
+                  <svg class="h-4 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Akun ini telah <br> diblokir
+                </span>
                 @else
-                <a href="{{ route('admin.detailMitra', $item->id) }}" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700">
+                <a href="{{ route('admin.detailApprovalMitra', $item->id) }}" class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-medium text-ink-600 hover:border-brand-500 hover:text-brand-700">
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                    Detail
                 </a>
+                <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-red-200 bg-red-50 px-4 py-2 text-xs font-medium text-red-700">
+                  <svg class="h-4 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  Akun telah ditolak 
+                </span>
                 @endif
             </td>
             </tr>

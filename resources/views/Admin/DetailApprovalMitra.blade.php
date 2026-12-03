@@ -37,6 +37,7 @@ tailwind.config = {
 
 <!-- ============ SIDEBAR ============ -->
 
+<!-- ============ SIDEBAR ============ -->
 <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col overflow-y-auto bg-navy-900 text-slate-400 transition-transform duration-200 lg:translate-x-0" aria-label="Navigasi admin">
   <div class="flex items-center gap-3 px-8 pb-6 pt-6">
     <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white shadow-lg shadow-brand-500/40">
@@ -53,12 +54,13 @@ tailwind.config = {
   <nav class="flex-1 px-3 pb-6 text-[13px]">
     <p class="mb-3 mt-5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300">Operasional Utama</p>
 
-    <a href="#" aria-current="page" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium bg-brand-500 text-white">
+    <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/><path d="M3.3 17h17.4"/></svg>
       Dashboard
     </a>
 
-    <a href="{{ route('admin.approvalMitra') }}" class="mt-1 flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
+    <!-- Aktif: Approval Mitra -->
+    <a href="{{ route('admin.approvalMitra') }}" aria-current="page" class="mt-1 flex items-center gap-3 rounded-xl bg-brand-500 px-3 py-2.5 font-medium text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.5 3-6 7-6M16 19l2 2 4-4"/></svg>
       Approval Mitra
       @if($totalMitraNonAktif > 0)
@@ -68,7 +70,7 @@ tailwind.config = {
 
     <!-- Kelola Pengguna + submenu -->
     <button type="button" id="users-toggle" aria-expanded="true" aria-controls="users-menu"
-            class="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-3 hover:bg-navy-800 font-semibold hover:text-white shadow-lg ">
+            class="mt-2 flex w-full items-center gap-3 rounded-xl px-3 py-3 font-semibold shadow-lg hover:bg-navy-800 hover:text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/><path d="M7 20c0-3 2.2-5 5-5s5 2 5 5M1 19c0-2 1.5-3.5 4-3.5M23 19c0-2-1.5-3.5-4-3.5"/></svg>
       Kelola Pengguna
       <svg id="users-chevron" class="ml-auto h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -76,33 +78,27 @@ tailwind.config = {
 
     <ul id="users-menu" class="relative ml-[17px] mt-2 space-y-1 border-l-2 border-brand-500 pl-[17px]">
       <li>
-        <a href="#" aria-current="page" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
-          <span class="h-1.5 w-1.5 rounded-full bg-slate-600""></span>
+        <a href="{{ route('admin.dataPelanggan') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
           Data Pelanggan
           <span class="ml-auto text-xs text-slate-500">{{ $totalPelanggan }}</span>
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+        <a href="{{ route('admin.dataMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
-          <span class="leading-tight">Data<br>Mitra</span>
+          <span class="leading-tight">Data Mitra</span>
           <span class="ml-auto text-xs text-slate-500">{{ $totalMitra }}</span>
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
+        <a href="{{ route('admin.kategoriMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
           Kategori Layanan
-          <span class="ml-auto text-xs text-slate-500">6</span>
+          <span class="ml-auto text-xs text-slate-500">{{ $totalKategori }}</span>
         </a>
       </li>
     </ul>
-
-    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
-    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-      Profil Admin
-    </a>
 
     <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
     <form action="{{ route('admin.logout') }}" method="POST">
@@ -229,25 +225,7 @@ tailwind.config = {
         <svg class="h-4 w-4 shrink-0 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
         Pastikan seluruh data identitas dan legalitas usaha telah diverifikasi sebelum mengambil keputusan.
       </p>
-      @if($mitraProfile->status === 'pending')
-      <div class="mt-4 flex flex-wrap items-center justify-end gap-3">
-        <form action="{{ route('admin.rejectMitra', $mitraProfile->id) }}" method="POST" onsubmit="return confirm('Tolak pendaftaran mitra ini?')">
-          @csrf
-          <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-red-600 shadow-sm shadow-slate-300/60 transition hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-            Tolak Pendaftaran
-          </button>
-        </form>
-
-        <form action="{{ route('admin.approveMitra', $mitraProfile->id) }}" method="POST" onsubmit="return confirm('Setujui pendaftaran mitra ini?')">
-          @csrf
-          <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-500/30 transition hover:bg-emerald-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
-            Setujui Mitra
-          </button>
-        </form>
       </div>
-      @endif
     </section>
   </main>
 </div>
@@ -265,18 +243,6 @@ tailwind.config = {
   menuOpen?.addEventListener('click', () => openMenu(true));
   overlay.addEventListener('click', () => openMenu(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
-
-  // Submenu Kelola Pengguna
-  const usersToggle = document.getElementById('users-toggle');
-  const usersMenu = document.getElementById('users-menu');
-  const usersChevron = document.getElementById('users-chevron');
-
-  usersToggle.addEventListener('click', () => {
-    const open = usersToggle.getAttribute('aria-expanded') !== 'true';
-    usersToggle.setAttribute('aria-expanded', String(open));
-    usersMenu.classList.toggle('hidden', !open);
-    usersChevron.classList.toggle('rotate-180', !open);
-  });
 </script>
 </body>
 </html>

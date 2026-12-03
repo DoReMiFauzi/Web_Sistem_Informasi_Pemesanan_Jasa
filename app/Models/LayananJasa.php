@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class LayananJasa extends Model
+{
+    protected $table = 'layanan_jasa';
+
+    protected $fillable = [
+        'nama_layanan',
+        'kategori_id',
+        'harga',
+        'deskripsi',
+        'satuan',
+        'foto_layanan',
+        'mitra_id',
+    ];
+
+    public function kategori()
+    {
+        return $this->belongsTo(Kategori::class, 'kategori_id');
+    }
+
+    public function mitra()
+    {
+        return $this->belongsTo(MitraProfile::class, 'mitra_id');
+    }
+}

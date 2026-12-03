@@ -54,7 +54,7 @@ tailwind.config = {
   <nav class="flex-1 px-3 pb-6 text-[13px]">
     <p class="mb-3 mt-5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-300">Operasional Utama</p>
 
-    <a href="#" aria-current="page" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium bg-brand-500 text-white">
+    <a href="{{ route('admin.dashboard') }}" aria-current="page" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium bg-brand-500 text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/><path d="M3.3 17h17.4"/></svg>
       Dashboard
     </a>
@@ -84,26 +84,20 @@ tailwind.config = {
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
+        <a href="{{ route('admin.dataMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
-          <span class="leading-tight">Data<br>Mitra</span>
+          <span class="leading-tight">Data Mitra</span>
           <span class="ml-auto text-xs text-slate-500">{{ $totalMitra }}</span>
         </a>
       </li>
       <li>
-        <a href="#" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
+        <a href="{{ route('admin.kategoriMitra') }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:text-white">
           <span class="h-1.5 w-1.5 rounded-full bg-slate-600"></span>
           Kategori Layanan
-          <span class="ml-auto text-xs text-slate-500">6</span>
+          <span class="ml-auto text-xs text-slate-500">{{ $totalKategori }}</span>
         </a>
       </li>
     </ul>
-
-    <p class="mb-3 mt-9 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Manajemen &amp; Kontrol</p>
-    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-2.5 font-medium hover:bg-navy-800 hover:text-white">
-      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7z"/></svg>
-      Profil Admin
-    </a>
 
     <p class="mb-3 mt-8 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Lainnya</p>
     <form action="{{ route('admin.logout') }}" method="POST">
@@ -142,61 +136,60 @@ tailwind.config = {
 
     <!-- Kartu statistik -->
     <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4" aria-label="Statistik utama">
+      <article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/></svg>
+              </span>
+              <div class="mt-auto pt-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Total Pelanggan</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight xl:text-[26px]">{{ $totalPelanggan }}</span><span class="text-xs text-ink-500">Terdaftar</span></p>
+              </div>
+          </article>
 
-<article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
-        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/></svg>
-        </span>
-        <div class="mt-auto pt-5">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Total Pelanggan</p>
-        <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight xl:text-[26px]">{{ $totalPelanggan }}</span><span class="text-xs text-ink-500">Terdaftar</span></p>
-        </div>
-    </article>
+      <article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-mitra-50 text-mitra-600">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
+              </span>
+              <div class="mt-auto pt-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Mitra Jasa Aktif</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight text-mitra-700 xl:text-[26px]">{{ $totalMitraAktif }}</span><span class="text-xs text-ink-500">Mitra Resmi</span></p>
+              </div>
+          </article>
 
-<article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-mitra-50 text-mitra-600">
-        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
-        </span>
-        <div class="mt-auto pt-5">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Mitra Jasa Aktif</p>
-        <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight text-mitra-700 xl:text-[26px]">{{ $totalMitraAktif }}</span><span class="text-xs text-ink-500">Mitra Resmi</span></p>
-        </div>
-    </article>
+      <article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
+              <div class="flex items-center gap-2">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                  <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              @if($totalMitraNonAktif > 0)
+              <span class="flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-1.5 text-[10px] font-semibold leading-tight text-red-700">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-600"></span>{{ $totalMitraNonAktif }} Butuh Tindakan
+              </span>
+                  @endif
+              </div>
+              <div class="mt-auto pt-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Permintaan Verifikasi</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight xl:text-[26px]">{{ $totalMitraNonAktif }}</span><span class="text-xs text-ink-500">Berkas</span></p>
+              @if($totalMitraNonAktif > 0)
+              <a href="{{ route('admin.approvalMitra') }}" class="mt-3 flex items-center justify-between gap-2 rounded-lg bg-brand-50/70 px-2.5 py-2 text-[11px] text-ink-500 hover:bg-brand-50">
+                  <span class="truncate">KTP, Jasa ...</span>
+                  <span class="flex shrink-0 items-center gap-1 font-bold text-brand-500">Proses
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </span>
+              </a>
+                  @endif
+              </div>
+          </article>
 
-<article class="flex flex-col justify-start gap-3 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
-        <div class="flex items-center gap-2">
-        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
-            <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
-        </span>
-        @if($totalMitraNonAktif > 0)
-        <span class="flex items-center gap-1.5 rounded-full bg-red-100 px-2.5 py-1.5 text-[10px] font-semibold leading-tight text-red-700">
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-red-600"></span>{{ $totalMitraNonAktif }} Butuh Tindakan
-        </span>
-            @endif
-        </div>
-        <div class="mt-auto pt-5">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Permintaan Verifikasi</p>
-        <p class="mt-1 flex flex-wrap items-baseline gap-x-2"><span class="font-display text-[22px] font-bold leading-tight xl:text-[26px]">{{ $totalMitraNonAktif }}</span><span class="text-xs text-ink-500">Berkas</span></p>
-        @if($totalMitraNonAktif > 0)
-        <a href="{{ route('admin.approvalMitra') }}" class="mt-3 flex items-center justify-between gap-2 rounded-lg bg-brand-50/70 px-2.5 py-2 text-[11px] text-ink-500 hover:bg-brand-50">
-            <span class="truncate">KTP, Jasa ...</span>
-            <span class="flex shrink-0 items-center gap-1 font-bold text-brand-500">Proses
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-        </a>
-            @endif
-        </div>
-    </article>
-
-    <article class="flex flex-col rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
-        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
-        </span>
-        <div class="mt-auto pt-5">
-        <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Total Nilai Transaksi</p>
-        <p class="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-mitra-700"><span class="text-sm font-bold">Rp</span><span class="whitespace-nowrap font-display text-[17px] font-bold leading-tight xl:text-xl 2xl:text-[22px]">0</span></p>
-        </div>
-    </article>
+          <article class="flex flex-col rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:p-5">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </span>
+              <div class="mt-auto pt-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-500">Total Nilai Transaksi</p>
+              <p class="mt-1 flex flex-wrap items-baseline gap-x-1.5 text-mitra-700"><span class="text-sm font-bold">Rp</span><span class="whitespace-nowrap font-display text-[17px] font-bold leading-tight xl:text-xl 2xl:text-[22px]">0</span></p>
+              </div>
+          </article>
     </section>
 
     <!-- Aktivitas terbaru -->
@@ -206,40 +199,22 @@ tailwind.config = {
         <a href="#" class="text-xs font-bold text-brand-700 hover:underline">Lihat Semua</a>
       </div>
 
-      <ul class="mt-5 space-y-4">
-        <li class="flex gap-3 rounded-xl border border-brand-100 bg-brand-50/60 p-3.5">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>
-          </span>
+      @forelse($MitraNonAktif as $mitra)
+        <div class="flex gap-3 ...">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
+            </span>
           <div class="min-w-0 flex-1">
             <div class="flex items-start justify-between gap-3">
-              <p class="text-[13px] font-bold">Pengajuan Jasa Baru • Maju Jaya AC</p>
-              <span class="shrink-0 text-[11px] font-bold text-brand-700">Baru saja</span>
+              <p class="text-[13px] font-bold">{{ $mitra->nama_mitra }}</p>
+              <span class="text-[11px] text-ink-500">{{ $mitra->created_at->diffForHumans() }}</span>
             </div>
-            <p class="mt-1 text-[13px] text-ink-600">Mengajukan layanan "Cuci AC Cassette &amp; Standing Floor" (Rp 175.000)</p>
-            <div class="mt-2 flex flex-wrap items-center gap-3">
-              <span class="rounded border border-amber-300 bg-amber-100 px-2 py-1 text-[11px] font-medium text-amber-800">Menunggu ACC Admin</span>
-              <a href="#" class="flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline">Tinjau di Data Mitra
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-              </a>
-            </div>
+            <p class="mt-1 text-[13px] text-ink-600">Mengajukan verifikasi toko {{ $mitra->nama_usaha }}</p>
           </div>
-        </li>
-
-        <li class="flex gap-3 border-b border-slate-200 p-3.5 pb-6">
-          <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
-          </span>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-start justify-between gap-3">
-              <p class="text-[13px] font-bold">Bintang AC Sejahtera</p>
-              <span class="shrink-0 text-[11px] text-ink-500">2 mnt lalu</span>
-            </div>
-            <p class="mt-1 text-[13px] text-ink-600">Mengajukan verifikasi toko baru di Surabaya Barat</p>
-            <span class="mt-2 inline-block rounded bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-800">Menunggu Verifikasi</span>
-          </div>
-        </li>
-      </ul>
+        </div>
+      @empty
+        <p class="py-6 text-center text-sm text-ink-500">Belum ada pengajuan baru.</p>
+      @endforelse
     </section>
   </main>
 </div>

@@ -47,11 +47,11 @@ tailwind.config = {
   <nav class="flex-1 px-4 pt-3 text-[15px]">
     <p class="mb-3 px-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-300">Navigasi Mitra</p>
 
-    <a href="#" aria-current="page" class="flex items-center gap-3 rounded-lg bg-mitra-500 px-3 py-2.5 font-semibold text-white">
+    <a href="{{ route('mitra.dashboard') }}" aria-current="page" class="flex items-center gap-3 rounded-lg bg-mitra-500 px-3 py-2.5 font-semibold text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
       Dashboard
     </a>
-    <a href="#" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-slate-300 hover:bg-side-hover hover:text-white">
+    <a href="{{ route('mitra.katalogJasaMitra') }}" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-slate-300 hover:bg-side-hover hover:text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20M10 13v2h4v-2"/></svg>
       Katalog Jasa Saya
     </a>
@@ -86,8 +86,6 @@ tailwind.config = {
       </button>
       <div>
         <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-[11px] text-ink-600">
-          Portal Mitra
-          <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
           <span aria-current="page" class="font-medium text-brand-700">Dashboard</span>
         </nav>
         <p class="font-display text-xl font-semibold leading-tight">{{ $namaUsaha }}</p>
@@ -118,7 +116,7 @@ tailwind.config = {
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-600">Total Pendapatan</p>
-            <p class="mt-1 w-6 font-display text-[32px] font-bold leading-tight">Rp 4.820.000.000</p>
+            <p class="mt-1 w-6 font-display text-[32px] font-bold leading-tight">Rp 100.000.000</p>
           </div>
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mitra-400/70 text-mitra-700">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>

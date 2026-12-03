@@ -60,6 +60,16 @@ class LoginController extends Controller
                         'email' => 'Akun mitra Anda ditolak, hubungin admin untuk informasi lebih lanjut',
                     ]);
                 }
+
+                if ($statusMitra === 'blokir') {
+                    Auth::logout();
+                    $request->session()->invalidate();
+                    $request->session()->regenerateToken();
+
+                    return back()->withErrors([
+                        'email' => 'Akun mitra Anda diblokir, hubungi admin untuk informasi lebih lanjut',
+                    ]);
+                }
             }
 
             // 4. KHUSUS Pelanggan: Cek apakah statusnya di set aktif oleh Admin
