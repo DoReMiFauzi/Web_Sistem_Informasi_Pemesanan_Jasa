@@ -144,7 +144,7 @@ tailwind.config = {
       <article class="flex items-center justify-between rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
         <div>
           <p class="text-xs font-bold uppercase tracking-[0.06em] text-ink-600">Total Layanan Terdaftar</p>
-          <p class="mt-1 font-display text-[32px] font-bold leading-tight">0</p>
+          <p class="mt-1 font-display text-[32px] font-bold leading-tight">{{ $totalLayanan }}</p>
         </div>
         <span class="grid h-14 w-14 place-items-center rounded-2xl border border-amber-100 bg-amber-50 text-amber-500">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-5-5.7"/></svg>
@@ -196,7 +196,7 @@ tailwind.config = {
                 <p class="mt-0.5 text-xs text-ink-500">{{ substr($item->deskripsi, 0, 40) }}...</p>
               </td>
               <td class="px-3">
-                <p class="text-[13px] font-bold">0 Jasa</p>
+                <p class="text-[13px] font-bold">{{ $item->layananJasa->count() }} Jasa</p>
               </td>
               <td class="py-3 pl-3 pr-6">
                 <div class="flex items-center justify-end gap-2">

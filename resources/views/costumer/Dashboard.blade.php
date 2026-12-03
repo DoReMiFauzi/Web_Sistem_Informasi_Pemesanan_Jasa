@@ -118,8 +118,7 @@ tailwind.config = {
           </span>
         </div>
         <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-500">Pesanan Aktif</p>
-        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-brand-500">2</span><span class="text-[11px] text-ink-500">layanan</span></p>
-        <p class="mt-3 text-[13px] text-ink-600">1 Dalam Pengerjaan, 1 Menunggu Teknisi</p>
+        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-brand-500">0</span><span class="text-[11px] text-ink-500">layanan</span></p>
       </article>
 
       <article class="rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/80">
@@ -129,7 +128,7 @@ tailwind.config = {
           </span>
         </div>
         <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-500">Pesanan Selesai</p>
-        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-mitra-700">14</span><span class="text-[11px] text-ink-500">selesai total</span></p>
+        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-mitra-700">0</span><span class="text-[11px] text-ink-500">selesai total</span></p>
       </article>
     </section>
 
@@ -139,7 +138,6 @@ tailwind.config = {
         <div>
           <div class="flex flex-wrap items-center gap-2.5">
             <h2 id="katalog" class="font-display text-[26px] font-bold leading-tight tracking-tight">Katalog Layanan Jasa</h2>
-            <span class="rounded-md bg-brand-100 px-2 py-0.5 text-[11px] font-semibold text-brand-700">8 Kategori Aktif</span>
           </div>
           <p class="mt-1 max-w-xl text-[14px] leading-snug text-ink-600">Pilih teknisi dan penyedia jasa terverifikasi dengan jaminan mutu &amp; garansi pengerjaan</p>
         </div>
@@ -152,101 +150,43 @@ tailwind.config = {
       <!-- Chip kategori -->
       <div id="chips" class="no-scrollbar -mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Kategori jasa">
         <button type="button" data-cat="semua" aria-pressed="true" class="chip shrink-0 rounded-full bg-brand-500 px-4 py-2.5 text-[13px] font-semibold text-white">Semua Jasa</button>
-        <button type="button" data-cat="kebersihan" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Kebersihan Rumah</button>
-        <button type="button" data-cat="ac" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Servis AC &amp; Elektronik</button>
-        <button type="button" data-cat="pertukangan" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Pertukangan &amp; Pipa</button>
-        <button type="button" data-cat="listrik" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Kelistrikan</button>
-        <button type="button" data-cat="taman" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Perawatan Taman</button>
-        <button type="button" data-cat="sofa" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">Cuci Sofa &amp; Kasur</button>
+        @foreach ($kategori as $k)
+        <button type="button" data-cat="{{ $k->id }}" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">{{ $k->nama_kategori }}</button>
+        @endforeach
       </div>
 
       <!-- Kartu layanan -->
       <div id="grid" class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
+        @forelse ($layananJasa as $jasa)
         <article data-cat="ac" class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/80">
-          <!-- Ganti dengan <img src="..." class="h-full w-full object-cover"> -->
-          <div class="relative h-44 bg-gradient-to-b from-slate-300 via-[#e8eefb] to-slate-500">
-            <span class="absolute bottom-2.5 left-2.5 rounded bg-white px-2 py-1 text-[11px] font-semibold text-brand-700">Servis AC</span>
-          </div>
+        <!-- Pembungkus Foto Utama -->
+            <div class="relative h-44 w-full bg-slate-200">
+              <img src="{{ asset('storage/' . $jasa->foto_layanan) }}" alt="{{ $jasa->nama_layanan }}" class="h-full w-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+              <span class="absolute bottom-2.5 left-2.5 rounded bg-white px-2 py-1 text-[11px] font-semibold text-brand-700">
+                {{ $jasa->kategori->nama_kategori }}
+              </span>
+            </div>
           <div class="flex flex-1 flex-col p-4">
-            <h3 class="font-display text-[17px] font-semibold leading-snug">Cuci AC Split Standar (0.5 - 2 PK)</h3>
-            <p class="mt-2 text-[13px] font-bold">Maju Jaya AC</p>
+            <h3 class="font-display text-[17px] font-semibold leading-snug">{{ $jasa->nama_layanan }}</h3>
+            <p class="mt-2 text-[13px] font-bold">{{ $jasa->mitra->nama_usaha }}</p>
             <p class="mt-1 flex items-center gap-1 text-[13px] text-ink-600">
-              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Bandung Kulon
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>{{ $jasa->mitra->alamat ?? 'Alamat belum tersedia' }}
             </p>
             <div class="mt-auto flex items-end justify-between gap-3 pt-6">
               <div class="min-w-0">
                 <p class="text-[11px] text-ink-600">Mulai dari</p>
-                <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">Rp 75.000</p>
-                <p class="text-[11px] text-ink-500">/ unit</p>
+                <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">{{ number_format($jasa->harga, 0, ',', '.') }}</p>
+                <p class="text-[11px] text-ink-500">{{ $jasa->satuan->nama_satuan }}</p>
               </div>
               <a href="#" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
             </div>
           </div>
         </article>
+        @empty
 
-        <article data-cat="kebersihan" class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/80">
-          <div class="relative h-44 bg-gradient-to-b from-slate-300 via-[#e8eefb] to-slate-500">
-            <span class="absolute bottom-2.5 left-2.5 rounded bg-white px-2 py-1 text-[11px] font-semibold text-brand-700">Kebersihan</span>
-          </div>
-          <div class="flex flex-1 flex-col p-4">
-            <h3 class="font-display text-[17px] font-semibold leading-snug">General Deep Cleaning Rumah &amp; Kos</h3>
-            <p class="mt-2 text-[13px] font-bold">Resik Bersih Bandung</p>
-            <p class="mt-1 flex items-center gap-1 text-[13px] text-ink-600">
-              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Coblong
-            </p>
-            <div class="mt-auto flex items-end justify-between gap-3 pt-6">
-              <div class="min-w-0">
-                <p class="text-[11px] text-ink-600">Mulai dari</p>
-                <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">Rp 120.000</p>
-                <p class="text-[11px] text-ink-500">/ 2 jam</p>
-              </div>
-              <a href="#" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
-            </div>
-          </div>
-        </article>
-
-        <article data-cat="pertukangan" class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/80">
-          <div class="relative h-44 bg-gradient-to-b from-slate-300 via-[#e8eefb] to-slate-500">
-            <span class="absolute bottom-2.5 left-2.5 rounded bg-white px-2 py-1 text-[11px] font-semibold text-brand-700">Pertukangan &amp; Pipa</span>
-          </div>
-          <div class="flex flex-1 flex-col p-4">
-            <h3 class="font-display text-[17px] font-semibold leading-snug">Pelancaran Pipa Mampet &amp; Kran Bocor</h3>
-            <p class="mt-2 text-[13px] font-bold">Pipa Kilat Pasundan</p>
-            <p class="mt-1 flex items-center gap-1 text-[13px] text-ink-600">
-              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Sukajadi
-            </p>
-            <div class="mt-auto flex items-end justify-between gap-3 pt-6">
-              <div class="min-w-0">
-                <p class="text-[11px] text-ink-600">Mulai dari</p>
-                <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">Rp 150.000</p>
-                <p class="text-[11px] text-ink-500">/ titik</p>
-              </div>
-              <a href="#" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
-            </div>
-          </div>
-        </article>
-
-        <article data-cat="sofa" class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm shadow-slate-200/80">
-          <div class="relative h-44 bg-gradient-to-b from-slate-300 via-[#e8eefb] to-slate-500">
-            <span class="absolute bottom-2.5 left-2.5 rounded bg-white px-2 py-1 text-[11px] font-semibold text-brand-700">Cuci Sofa</span>
-          </div>
-          <div class="flex flex-1 flex-col p-4">
-            <h3 class="font-display text-[17px] font-semibold leading-snug">Sedot Tungau &amp; Cuci Sofa 3 Seater</h3>
-            <p class="mt-2 text-[13px] font-bold">Kinclong Living Care</p>
-            <p class="mt-1 flex items-center gap-1 text-[13px] text-ink-600">
-              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Cicendo
-            </p>
-            <div class="mt-auto flex items-end justify-between gap-3 pt-6">
-              <div class="min-w-0">
-                <p class="text-[11px] text-ink-600">Mulai dari</p>
-                <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">Rp 180.000</p>
-                <p class="text-[11px] text-ink-500">/ sofa</p>
-              </div>
-              <a href="#" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
-            </div>
-          </div>
-        </article>
+        @endforelse
       </div>
 
       <p id="empty" class="mt-6 hidden rounded-2xl bg-white p-8 text-center text-sm text-ink-500">Tidak ada layanan yang cocok.</p>

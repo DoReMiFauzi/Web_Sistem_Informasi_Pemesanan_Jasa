@@ -4,6 +4,10 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\layananJasa;
+use App\Models\MitraProfile;
+use App\Models\Kategori;
+use App\Models\Satuan;
 use Illuminate\Support\Facades\Auth;
 
 class CostumerController extends Controller
@@ -14,7 +18,9 @@ class CostumerController extends Controller
     public function index()
     {
         $nama = Auth::user()->name;
-        return view('costumer.dashboard', compact('nama'));
+        $kategori = Kategori::get();
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->get();
+        return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori'));
     }
 
     /**

@@ -41,7 +41,10 @@ class MitraController extends Controller
         $totalLayananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->count();
         $layananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
             ->where(function ($query) use ($q) {
-                $query->where('nama_layanan', 'like', '%' . $q . '%');
+                $query->where('nama_layanan', 'like', '%' . $q . '%')
+                    ->orWhereHas('kategori', function ($query) use ($q) {
+                        $query->where('nama_kategori', 'like', '%' . $q . '%');
+                    });
             })->get();
 
         return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa'));
@@ -99,6 +102,7 @@ class MitraController extends Controller
         $layananJasa = LayananJasa::findOrFail($id);
 
         $request->validate([
+            'status' => 'required|in:approved,rejected,pending',
             'nama_layanan' => 'required|string|max:255',
             'kategori' => 'required|exists:kategori,id',
             'satuan' => 'required|exists:satuan,id',
@@ -116,6 +120,7 @@ class MitraController extends Controller
         $tarifClean = str_replace('.', '', $request->harga);
 
         $layananJasa->update([
+            'status' => 'pending',
             'nama_layanan' => $request->nama_layanan,
             'kategori_id' => $request->kategori,
             'satuan_id' => $request->satuan,
@@ -133,6 +138,14 @@ class MitraController extends Controller
         $layananJasa->delete();
 
         return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil dihapus.');
+    }
+
+    public function EditProfileMitraJasaView()
+    {
+        $nama = Auth::user()->name;
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
+        return view('mitra.EditProfileMitraJasa', compact('nama', 'namaUsaha', 'mitraProfile'));
     }
 
     /**

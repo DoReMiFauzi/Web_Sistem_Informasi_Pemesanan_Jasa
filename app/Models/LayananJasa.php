@@ -13,7 +13,6 @@ class LayananJasa extends Model
         'kategori_id',
         'harga',
         'deskripsi',
-        'satuan',
         'foto_layanan',
         'mitra_id',
         'satuan_id'

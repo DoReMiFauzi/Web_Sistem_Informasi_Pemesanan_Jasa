@@ -105,7 +105,6 @@ tailwind.config = {
     <form action="{{ route('mitra.tambahKatalogJasa') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
       <div class="grid gap-6 lg:grid-cols-[1.43fr_1fr]">
-
         <!-- Informasi dasar -->
         <section class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80" aria-label="Informasi dasar layanan">
         <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -160,7 +159,7 @@ tailwind.config = {
           </span>
           <div class="leading-tight">
             <h2 class="font-display text-base font-bold">Foto Dokumentasi Layanan</h2>
-            <p class="mt-1 text-[13px] text-ink-600">Format JPG/PNG, rasio 16:9 atau 4:3 maks 5 MB.</p>
+            <p class="mt-1 text-[13px] text-ink-600">Format JPG/PNG, rasio 16:9 atau 4:3 maks 2 MB.</p>
           </div>
         </div>
 
@@ -171,7 +170,7 @@ tailwind.config = {
               <span id="foto-kosong" class="absolute inset-0 grid place-items-center text-center text-xs text-ink-500">
                 <span>
                   <svg class="mx-auto mb-2 h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
-                  Klik untuk unggah foto<br><span class="text-ink-400">JPG / PNG, maks 5 MB</span>
+                  Klik untuk unggah foto<br><span class="text-ink-400">JPG / PNG, maks 2 MB</span>
                 </span>
               </span>
             </label>

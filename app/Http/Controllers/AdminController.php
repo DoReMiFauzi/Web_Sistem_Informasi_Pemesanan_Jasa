@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\MitraProfile;
 use App\Models\Pelanggan;
 use App\Models\Kategori;
+use App\Models\LayananJasa;
 use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
@@ -33,7 +34,7 @@ class AdminController extends Controller
         $totalMitraDitolak = MitraProfile::where('status', 'rejected')->count();
         $totalMitraDisetujui = MitraProfile::where('status', 'approved')->count();
         $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
-        $totalMitra = $totalMitraDisetujui + $totalMitraDiblokir + $totalMitraNonAktif + $totalMitraDitolak;
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $mitraProfiles = MitraProfile::where('status', 'pending')->orWhere('status', 'rejected')->get();
         $totalKategori = Kategori::count();
         return view('admin.approvalMitra', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitraDitolak', 'totalMitra', 'totalMitraDisetujui', 'totalMitraDiblokir', 'mitraProfiles', 'totalKategori'));
@@ -234,9 +235,10 @@ class AdminController extends Controller
         $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
         $totalMitra = MitraProfile::count();
-        $kategori = Kategori::get();
+        $kategori = Kategori::withCount('layananJasa')->get();
+        $totalLayanan = LayananJasa::count();
         $totalKategori = Kategori::count();
-        return view('admin.Kategori', compact('totalPelanggan', 'kategori', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori'));
+        return view('admin.Kategori', compact('totalPelanggan', 'kategori', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori', 'totalLayanan'));
     }
 
     public function tambahKategoriView()

@@ -124,7 +124,7 @@ tailwind.config = {
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20M10 13v2h4v-2"/></svg>
         </span>
       </article>
-
+      
       <a href="{{ route('mitra.tambahKatalogJasaView') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-mitra-500 px-6 py-3 text-[15px] font-semibold text-white shadow-md shadow-mitra-500/30 transition hover:bg-mitra-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mitra-500">
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
         Tambah Jasa Baru
@@ -138,10 +138,10 @@ tailwind.config = {
 <div class="flex flex-col gap-4 p-6 lg:flex-row lg:items-center lg:justify-between">
   <form action="{{ route('mitra.searchKatalogJasa') }}" method="GET" role="search" class="flex w-full flex-col gap-3 sm:flex-row sm:items-center lg:w-auto">
     <!-- Input Pencarian -->
-    <label for="search" class="sr-only">Cari nama layanan jasa</label>
+    <label for="search" class="sr-only">Cari nama layanan jasa,Kategori</label>
     <div class="relative sm:w-[320px]">
       <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari nama layanan jasa..."
+      <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari nama layanan jasa,kategori..."
              class="h-10 w-full rounded-lg border border-transparent bg-brand-50 pl-10 pr-3 text-sm placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
     </div>
 
@@ -150,21 +150,6 @@ tailwind.config = {
       <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
     </button>
   </form>
-
-    <!-- Filter Kategori -->
-    <label for="kategori" class="sr-only">Filter kategori</label>
-    <div class="relative sm:w-[190px]">
-      <select id="kategori" name="kategori" class="h-10 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-4 pr-9 text-sm focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-        <option value="">Semua Kategori</option>
-        @foreach ($kategori as $kat)
-            <option value="{{ $kat->id }}" {{ request('kategori') == $kat->id ? 'selected' : '' }}>
-                {{ $kat->nama_kategori }}
-            </option>
-        @endforeach
-      </select>
-      <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-    </div>
-
 </div>
 
       <div class="overflow-x-auto">

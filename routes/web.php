@@ -69,6 +69,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
             Route::put('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasa'])->name('mitra.editKatalogJasa');
             Route::post('/mitra/tambah-katalog-jasa/post', [MitraController::class, 'TambahKatalogJasa'])->name('mitra.tambahKatalogJasa');
             Route::delete('/mitra/katalog-jasa/hapus/{id}', [MitraController::class, 'HapusKatalogJasa'])->name('mitra.hapusKatalogJasa');
-    Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
+            Route::get('/mitra/profile-mitra', [MitraController::class, 'EditProfileMitraJasaView'])->name('mitra.editProfileMitraJasa');
+    
+            Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
 
 });
