@@ -213,8 +213,38 @@ tailwind.config = {
           </div>
         </div>
       @empty
-        <p class="py-6 text-center text-sm text-ink-500">Belum ada pengajuan baru.</p>
+        {{--  --}}
       @endforelse
+
+      @forelse($layananJasa as $layanan)
+        <div class="flex gap-3 ...">
+            <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <div class="min-w-0 flex-1">
+                <div class="flex items-start justify-between gap-3">
+                  <p class="text-[13px] font-bold">{{ $layanan->nama_layanan }}</p>
+                  <span class="text-[11px] text-ink-500">{{ $layanan->created_at->diffForHumans() }}</span>
+                </div>
+                <p class="mt-1 text-[13px] text-ink-600">Pengajuan Layanan baru dari {{ $layanan->mitra->nama_usaha }}.</p>
+                
+                <!-- Tombol untuk menuju ke halaman detail/approval layanan jasa -->
+                <div class="mt-2">
+                    <a href="{{ route('admin.approvalLayananJasa', $layanan->id) }}" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-brand-600">
+                        <span>Proses Pengajuan</span>
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+      @empty
+        {{--  --}}
+      @endforelse
+
+      {{-- Pesan fallback jika dua-duanya kosong --}}
+        @if($MitraNonAktif->isEmpty() && $layananJasa->isEmpty())
+          <p class="py-6 text-center text-sm text-ink-500">Belum ada aktivitas terbaru.</p>
+        @endif
     </section>
   </main>
 </div>

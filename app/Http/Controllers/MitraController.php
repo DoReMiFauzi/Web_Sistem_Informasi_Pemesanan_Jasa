@@ -74,10 +74,12 @@ class MitraController extends Controller
         $tarifClean = str_replace('.', '', $request->harga);
 
         LayananJasa::create([
+            'status' => 'pending',
             'nama_layanan' => $request->nama_layanan,
             'kategori_id' => $request->kategori,
             'harga' => $tarifClean,
             'deskripsi' => $request->deskripsi,
+            'status' => 'pending',
             'satuan_id' => $request->satuan,
             'foto_layanan' => $request->file('foto_layanan') ? $request->file('foto_layanan')->store('foto_layanan', 'public') : null,
             'mitra_id' => MitraProfile::where('user_id', Auth::id())->value('id'),
@@ -125,6 +127,7 @@ class MitraController extends Controller
             'harga' => $tarifClean,
             'deskripsi' => $request->deskripsi,
             'foto_layanan' => $request->file('foto_layanan') ? $request->file('foto_layanan')->store('foto_layanan', 'public') : $layananJasa->foto_layanan,
+            'status' => 'pending',
         ]);
 
         return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil diperbarui.');

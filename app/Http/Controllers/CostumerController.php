@@ -19,7 +19,7 @@ class CostumerController extends Controller
     {
         $nama = Auth::user()->name;
         $kategori = Kategori::get();
-        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->get();
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'approved')->get();
         return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori'));
     }
 

@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('kategori_id')->constrained('kategori')->onDelete('cascade');
             $table->foreignId('mitra_id')->constrained('mitra_profiles')->onDelete('cascade');
             $table->foreignId('satuan_id')->constrained('satuan')->onDelete('cascade');
+            $table->enum('status', ['approved', 'rejected', 'pending'])->default('pending');
             $table->string('nama_layanan');
             $table->decimal('harga', 10, 2);
             $table->text('deskripsi')->nullable();

@@ -45,6 +45,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::post('/admin/data-mitra/pulihkan/{id}', [AdminController::class, 'pulihkanAkunMitra'])->name('admin.pulihkanAkunMitra');
     Route::delete('/admin/data-mitra/hapus/{id}', [AdminController::class, 'hapusAkunMitra'])->name('admin.hapusAkunMitra');
     Route::get('/admin/data-mitra/detail-mitra/{id}', [AdminController::class, 'DetailDataMitra'])->name('admin.detailDataMitra');
+
+    // Page Data Layanan Jasa
+    Route::get('/admin/data-layanan-jasa', [AdminController::class, 'approvalLayananJasa'])->name('admin.approvalLayananJasa');
+    Route::post('/admin/data-layanan-jasa/approve/{id}', [AdminController::class, 'approveLayananJasa'])->name('admin.approveLayananJasa');
+    Route::post('/admin/data-layanan-jasa/reject/{id}', [AdminController::class, 'rejectLayananJasa'])->name('admin.rejectLayananJasa');
+
+    // Page Kategori Mitra
     Route::get('/admin/data-mitra/Kategori', [AdminController::class, 'kategoriMitra'])->name('admin.kategoriMitra');
     Route::get('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategoriView'])->name('admin.tambahKategori');
     Route::post('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategori'])->name('admin.tambahKategori');

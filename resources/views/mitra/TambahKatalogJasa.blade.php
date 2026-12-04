@@ -105,6 +105,15 @@ tailwind.config = {
     <form action="{{ route('mitra.tambahKatalogJasa') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
         @csrf
       <div class="grid gap-6 lg:grid-cols-[1.43fr_1fr]">
+        @if ($errors->any())
+            <div class="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
         <!-- Informasi dasar -->
         <section class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80" aria-label="Informasi dasar layanan">
         <div class="flex items-center gap-3 border-b border-slate-100 pb-4">

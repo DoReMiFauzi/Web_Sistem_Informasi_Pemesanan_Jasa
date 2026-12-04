@@ -1,4 +1,4 @@
 1. Buat Fitur Berlangganan (Bisa Tambah 3 Jasa/Mitra)
 2. Buat Tampilan Berlangganan
 3. membuat verified akun berlangganan (centang biru)
-4. status layanan jasa verifikasi admin (role admin)
+4. membuat filter,search,filter status data layanan jasa (admin)

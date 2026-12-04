@@ -23,7 +23,9 @@ class AdminController extends Controller
         $MitraNonAktif = MitraProfile::where('status', 'pending')->get();
         $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
         $totalKategori = Kategori::count();
-        return view('admin.dashboard', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'MitraNonAktif', 'totalKategori'));
+        $layananJasa = LayananJasa::where('status', 'pending')->get();
+
+        return view('admin.dashboard', compact('totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'MitraNonAktif', 'totalKategori', 'layananJasa'));
     }
 
     public function ApprovalMitra()
@@ -187,8 +189,9 @@ class AdminController extends Controller
         $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
         $mitraProfile = MitraProfile::with('user')->where('status', 'approved')->orWhere('status', 'blokir')->get();
         $totalKategori = Kategori::count();
+        $totalLayananPending = LayananJasa::where('status', 'pending')->count();
 
-        return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile'));
+        return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile','totalLayananPending'));
     }
 
     
@@ -227,6 +230,37 @@ class AdminController extends Controller
         $mitraProfile->delete();
 
         return redirect()->back()->with('succsess', 'Akun Mitra Berhasil Di Hapus');
+    }
+
+    public function approvalLayananjasa()
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'pending')->get();
+        $kategori = Kategori::all();
+        $totalLayananJasaPending = LayananJasa::where('status', 'pending')->count();
+        return view('admin.ApprovalLayananjasa', compact('totalPelanggan', 'layananJasa', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori', 'kategori', 'totalLayananJasaPending'));
+    }
+
+    public function approveLayananJasa($id)
+    {
+        $layananJasa = LayananJasa::findOrFail($id);
+        $layananJasa->status = 'approved';
+        $layananJasa->save();
+
+        return redirect()->back()->with('success', 'Layanan jasa berhasil disetujui.');
+    }
+
+    public function rejectLayananJasa($id)
+    {
+        $layananJasa = LayananJasa::findOrFail($id);
+        $layananJasa->status = 'rejected';
+        $layananJasa->save();
+
+        return redirect()->back()->with('success', 'Layanan jasa berhasil ditolak.');
     }
 
     public function kategoriMitra()

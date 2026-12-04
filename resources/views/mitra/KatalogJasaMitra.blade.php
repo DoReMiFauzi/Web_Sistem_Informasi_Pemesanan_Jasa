@@ -159,7 +159,8 @@ tailwind.config = {
               <th scope="col" class="py-4 pl-6 pr-3">Layanan Jasa</th>
               <th scope="col" class="px-3 py-4">Kategori</th>
               <th scope="col" class="px-3 py-4">Tarif Harga</th>
-              <th scope="col" class="py-4 pl-3 pr-6 text-center">Aksi</th>
+              <th scope="col" class="px-3 py-4 text-center">Status</th>
+              <th scope="col" class="py-4 pr-4 text-center">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -177,6 +178,15 @@ tailwind.config = {
               <td class="px-3">
                 <p class="text-base font-bold leading-snug text-ink-900">Rp {{ number_format($jasa->harga, 0, ',', '.') }}</p>
                 <p class="mt-0.5 text-[13px] text-ink-500">{{ $jasa->satuan->nama_satuan }}</p>
+              </td>
+              <td class="px-3">
+                @if ($jasa->status === 'approved')
+                    <span class="inline-block whitespace-nowrap rounded-md bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-700">Disetujui Admin</span>
+                @elseif ($jasa->status === 'rejected')
+                    <span class="inline-block whitespace-nowrap rounded-md bg-red-100 px-2.5 py-1 text-[11px] font-bold text-red-700">Ditolak Admin</span>
+                @else
+                    <span class="inline-block whitespace-nowrap rounded-md bg-yellow-100 px-2.5 py-1 text-[11px] text-center font-bold text-yellow-700">Menunggu <br>Konfirmasi Admin</span>
+                @endif
               </td>
               <td class="py-3 pl-3 pr-6">
                     <div class="flex items-center justify-center gap-1.5">

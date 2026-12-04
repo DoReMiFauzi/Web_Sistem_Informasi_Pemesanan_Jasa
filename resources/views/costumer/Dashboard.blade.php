@@ -202,44 +202,7 @@ tailwind.config = {
     sidebar.classList.toggle('-translate-x-full', !open);
     overlay.classList.toggle('hidden', !open);
   }
-  document.getElementById('menu-open').addEventListener('click', () => openMenu(true));
-  overlay.addEventListener('click', () => openMenu(false));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 
-  // Filter kategori + pencarian (contoh sisi klien)
-  const chips = document.querySelectorAll('.chip');
-  const cards = document.querySelectorAll('#grid article');
-  const search = document.getElementById('search');
-  const empty = document.getElementById('empty');
-  let activeCat = 'semua';
-
-  function applyFilter() {
-    const q = search.value.trim().toLowerCase();
-    let visible = 0;
-    cards.forEach(c => {
-      const show = (activeCat === 'semua' || c.dataset.cat === activeCat) &&
-                   (!q || c.textContent.toLowerCase().includes(q));
-      c.classList.toggle('hidden', !show);
-      if (show) visible++;
-    });
-    empty.classList.toggle('hidden', visible > 0);
-  }
-
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    activeCat = chip.dataset.cat;
-    chips.forEach(c => {
-      const on = c === chip;
-      c.setAttribute('aria-pressed', String(on));
-      c.classList.toggle('bg-brand-500', on);
-      c.classList.toggle('text-white', on);
-      c.classList.toggle('bg-white', !on);
-      c.classList.toggle('text-ink-900', !on);
-      c.classList.toggle('shadow-sm', !on);
-    });
-    applyFilter();
-  }));
-  search.addEventListener('input', applyFilter);
-  document.getElementById('search-form').addEventListener('submit', e => { e.preventDefault(); applyFilter(); });
 </script>
 </body>
 </html>

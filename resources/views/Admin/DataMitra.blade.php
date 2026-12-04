@@ -201,10 +201,12 @@ tailwind.config = {
     </a>
   </nav>
 
-  <a href="#" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+  <a href="{{ route('admin.approvalLayananJasa') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.4 1.8 3-.2 1 2.8 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-1 2.8-3-.2L12 22l-2.4-1.8-3 .2-1-2.8-2.5-1.7.9-2.9-.9-2.9 2.5-1.7 1-2.8 3 .2z"/><path d="m9 12 2 2 4-4"/></svg>
     Konfirmasi Layanan
-    <span class="grid h-5 min-w-5 place-items-center rounded-md bg-white/25 px-1 text-[11px] font-bold">1</span>
+    @if($totalLayananPending > 0)
+    <span class="grid h-5 min-w-5 place-items-center rounded-md bg-white/25 px-1 text-[11px] font-bold">{{ $totalLayananPending }}</span>
+    @endif
   </a>
 </section>
 
