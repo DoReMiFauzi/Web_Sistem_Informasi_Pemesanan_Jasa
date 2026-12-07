@@ -34,4 +34,9 @@ class MitraProfile extends Model
     {
         return $this->hasMany(LayananJasa::class, 'mitra_id');
     }
+
+    public function pesanan()
+    {
+        return $this->hasMany(Pesanan::class, 'mitra_id');
+    }
 }

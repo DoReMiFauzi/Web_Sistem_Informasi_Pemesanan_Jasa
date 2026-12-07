@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesanan Saya - SIP Jasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        brand: { 50: '#eff4ff', 100: '#dbe6fe', 500: '#2563eb', 600: '#1d5be0', 700: '#0b4bc9' },
+        mitra: { 50: '#e8f7ef', 600: '#0f7a4f', 700: '#0b6a43' },
+        ink: { 900: '#0f172a', 600: '#475569', 500: '#64748b', 400: '#94a3b8' }
+      }
+    }
+  }
+}
+</script>
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+</style>
+</head>
+<body class="min-h-screen bg-[#f6f8fd] font-sans text-ink-900 antialiased">
+
+<!-- Menu mobile tanpa JavaScript. Urutan input, label, aside harus tetap berurutan agar "peer" bekerja. -->
+<input type="checkbox" id="menu-toggle" class="peer sr-only">
+<label for="menu-toggle" aria-hidden="true" class="fixed inset-0 z-30 hidden bg-black/40 peer-checked:block lg:hidden"></label>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="fixed inset-y-0 left-0 z-40 flex w-[288px] -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-200 peer-checked:translate-x-0 lg:translate-x-0" aria-label="Navigasi pelanggan">
+  <div class="flex h-20 items-center gap-3 border-b border-slate-200 px-6">
+    <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500 text-white">
+        <img src="{{ asset('assets/icon-sipjasa-solid.svg') }}" alt="Logo SIP Jasa" class="h-10 w-10">
+    </span>
+    <span class="font-display text-lg font-semibold text-brand-600">SIP JASA</span>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-4 pt-6 text-[15px]">
+    <p class="mb-3 px-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">Menu Utama</p>
+
+    <a href="{{ route('costumer.dashboard') }}" class="flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+      <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="{{ route('costumer.pesananSaya') }}" aria-current="page" class="mt-1.5 flex items-center gap-3 rounded-lg bg-brand-500 px-3 py-2 font-medium text-white">
+      <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg>
+      Pesanan Saya
+      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">2</span>
+    </a>
+    <a href="#" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+      <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Profil &amp; Alamat
+    </a>
+  </nav>
+
+  <div class="border-t border-slate-200 p-4">
+    <div class="rounded-xl border border-brand-100 bg-brand-50 p-3">
+      <p class="flex items-center gap-1.5 text-xs font-bold text-brand-700">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Alamat Utama
+      </p>
+      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum tersedia' }}</p>
+      <p class="mt-1 text-[11px] text-ink-600">(Alamat Utama Pengguna)</p>
+    </div>
+    <form action="{{ route('costumer.logout') }}" method="POST" class="mt-4">
+      <button type="submit" class="flex items-center w-full gap-3 rounded-lg px-3 py-2 text-[15px] font-medium text-red-600 hover:bg-red-50">
+        <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        Keluar Akun
+      </button>
+    </form>
+  </div>
+</aside>
+
+<!-- ============ KONTEN ============ -->
+<div class="lg:pl-[288px]">
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-20 flex h-20 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-8">
+    <label for="menu-toggle" aria-label="Buka menu" class="grid h-9 w-9 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 lg:hidden">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </label>
+
+    <div class="hidden shrink-0 leading-tight sm:block">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-ink-600">
+        <a href="dashboard-pelanggan.html" class="hover:text-ink-900">Beranda</a>
+        <span class="text-slate-400">/</span>
+        <span aria-current="page" class="font-semibold text-brand-700">Pesanan Saya</span>
+      </nav>
+      <p class="mt-1 font-display text-base font-bold">Pesanan Saya</p>
+    </div>
+
+    <form action="#" method="GET" role="search" class="relative mx-auto w-full max-w-[494px]">
+      <label for="search" class="sr-only">Cari pesanan</label>
+      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+      <input id="search" name="q" type="search" placeholder="Cari no. pesanan, nama mitra jasa..."
+             class="h-10 w-full rounded-full border border-brand-100 bg-brand-50 pl-11 pr-4 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+    </form>
+
+    <div class="flex shrink-0 items-center gap-3 sm:border-l sm:border-slate-200 sm:pl-5">
+      <span class="hidden text-xs font-bold sm:block">{{ $pelanggan->nama_pelanggan }}</span>
+      <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-700 text-white" aria-hidden="true"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></span>
+    </div>
+  </header>
+
+  <main class="px-4 pb-12 pt-8 sm:px-8">
+
+    <!-- Judul -->
+    <div class="border-b border-slate-200 pb-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <h1 class="font-display text-4xl font-bold leading-tight tracking-tight">Pesanan Saya</h1>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-3 py-1 text-xs font-bold text-white">
+          <span class="h-1.5 w-1.5 rounded-full bg-white"></span>2 Pesanan Aktif
+        </span>
+      </div>
+      <p class="mt-2 text-[15px] text-ink-600">Pantau progres pengerjaan teknisi secara real-time dan kelola riwayat transaksi Anda</p>
+    </div>
+
+    <!-- Tab status -->
+    <nav aria-label="Status pesanan" class="mt-6 flex items-end overflow-x-auto border-b border-slate-200">
+        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Semua</a>
+        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Menunggu Konfirmasi</a>
+        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Diterima</a>
+        <a href="#" aria-current="page" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-brand-500 px-4 pb-3 text-lg font-semibold text-brand-600">Sedang Dikerjakan <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">1</span></a>
+        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Selesai <span class="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] text-ink-600">14</span></a>
+        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Dibatalkan</a>
+        </nav>
+
+    <div class="mt-6 space-y-6">
+
+    @forelse( $pesananSaya as $pesanan)
+      <!-- Pesanan 1: sedang dikerjakan -->
+      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70" aria-label="Pesanan Cuci AC Split Standar 1 PK">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-6 py-5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-brand-700"><span class="h-2 w-2 rounded-full bg-brand-500"></span>{{ $pesanan->status }}</span>
+          <p class="flex items-center gap-2 text-[13px] text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ $pesanan->created_at }}</p>
+        </div>
+
+        <div class="p-6">
+          <div class="flex flex-col gap-6 lg:flex-row">
+            <div class="flex flex-1 gap-4">
+              <img src="{{ asset('storage/'. $pesanan->layananJasa->foto_layanan) }}" alt="" class="h-[124px] w-24 shrink-0 rounded-xl object-cover">
+              <div class="min-w-0 flex-1">
+                <p class="flex flex-wrap items-center gap-2 text-[13px] text-ink-600">
+                  <span class="rounded bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{{ $pesanan->kategori->nama_kategori }}</span>
+                </p>
+                <h2 class="mt-1.5 font-display text-[22px] font-bold leading-snug">{{ $pesanan->layananJasa->nama_layanan }}</h2>
+                <p class="mt-1 text-sm font-bold">{{ $pesanan->layananJasa->mitra->nama_usaha }}</p>
+                <p class="mt-3 flex items-center gap-2.5 rounded-lg border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-600"><span class="shrink-0"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><strong class="text-ink-900">Catatan:</strong> {{ $pesanan->catatan }}</span></p>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 text-left lg:w-[300px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-1 lg:text-right">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-600">Total Pembayaran</p>
+              <p class="mt-1 font-display text-[30px] font-bold leading-tight text-mitra-700">Rp {{ number_format($pesanan->harga, 0, ',', '.') }}</p>
+              <p class="mt-1 flex items-center gap-1.5 text-xs text-ink-600 lg:justify-end"><span class="text-mitra-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span>Tunai di Tempat (COD)</p>
+              <p class="mt-3 flex items-center gap-1.5 text-[13px] text-ink-600 lg:justify-end"><span class="shrink-0 text-ink-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>{{ $pesanan->alamat }}</p>
+            </div>
+          </div>
+
+          <!-- Progres pengerjaan -->
+          <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-50 p-5" aria-labelledby="progres-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="progres-1" class="font-display text-[17px] font-bold">Progres Pengerjaan</h3>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Update Terkini: Teknisi Dalam Perjalanan</p>
+            </div>
+
+            <div class="mt-6 overflow-x-auto">
+              <div class="relative min-w-[560px]">
+                <span class="absolute left-0 right-0 top-[44px] h-1 rounded-full bg-slate-200" aria-hidden="true"></span>
+                <span class="absolute left-0 top-[44px] h-1 w-[66%] rounded-full bg-emerald-800" aria-hidden="true"></span>
+
+                <ol class="relative grid grid-cols-4 text-center">
+                  <li>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
+                    <p class="mt-1 text-[11px] text-brand-700">12:30 WIB</p>
+                  </li>
+                  <li>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
+                    <p class="mt-1 text-[11px] text-brand-700">12:35 WIB</p>
+                  </li>
+                  <li aria-current="step">
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
+                    <p class="mt-3 text-[13px] font-bold text-brand-700">Sedang Dikerjakan</p>
+                    <p class="mt-1 text-[11px] text-brand-700">Teknisi Menuju Lokasi</p>
+                  </li>
+                  <li>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Pekerjaan Selesai</p>
+                    <p class="mt-1 text-[11px] text-ink-400">Estimasi 15:30 WIB</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
+            <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700"><span class="text-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>Hubungi Teknisi</a>
+            <button type="button" class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-bold text-red-600 transition hover:bg-red-50"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>Batalkan Pesanan</button>
+          </div>
+        </div>
+      </article>
+      @empty
+      <p class="text-center text-ink-600">Belum ada pesanan aktif</p>
+      @endforelse
+
+      <!-- Pesanan 2: selesai -->
+      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70" aria-label="Pesanan General Deep Cleaning Rumah dan Kamar Mandi">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-6 py-5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Selesai</span>
+          <p class="flex items-center gap-2 text-[13px] text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10 Nov 2026 &bull; 10:00 WIB</p>
+        </div>
+
+        <div class="p-6">
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+            <div class="flex flex-1 gap-4">
+              <!-- Ganti dengan: <img src="assets/pesanan.jpg" alt="" class="h-[96px] w-24 shrink-0 rounded-xl object-cover"> -->
+            <div class="grid h-[96px] w-24 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-slate-200 to-slate-400 text-slate-500" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
+              <div class="min-w-0 flex-1">
+                <p class="flex flex-wrap items-center gap-2 text-[13px] text-ink-600">
+                  <span class="rounded bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">Kebersihan</span>
+                  <span aria-hidden="true">&bull;</span> Durasi 2 Jam
+                </p>
+                <h2 class="mt-1.5 font-display text-[22px] font-bold leading-snug">General Deep Cleaning Rumah &amp; Kamar Mandi</h2>
+                <p class="mt-1 text-sm font-bold">CleanHouse Bandung</p>
+                <p class="mt-1.5 flex items-center gap-1.5 text-[13px] text-ink-600"><span class="shrink-0 text-ink-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Jl. Sukajadi No. 120, Bandung</p>
+              </div>
+            </div>
+
+            <div class="border-t border-slate-200 pt-5 text-left lg:w-[220px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 lg:text-right">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-600">Total Biaya</p>
+              <p class="mt-1 font-display text-[28px] font-bold leading-tight text-mitra-700">Rp 120.000</p>
+              <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-mitra-700 lg:justify-end"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Lunas via COD</p>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
+            <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700"><span class="text-amber-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Beri Ulasan</a>
+            <a href="#" class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-[13px] font-bold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>Pesan Lagi</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

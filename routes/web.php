@@ -63,6 +63,9 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     
     Route::middleware(['auth', 'role:costumer'])->group(function () {
         Route::get('/costumer/dashboard', [CostumerController::class, 'index'])->name('costumer.dashboard');
+        Route::get('/costumer/pesanan/{id}', [CostumerController::class, 'pesanan'])->name('costumer.pesanan');
+        Route::post('/costumer/pesanan/store', [CostumerController::class, 'pesananStore'])->name('costumer.pesananStore');
+        Route::get('/costumer/pesanan-saya', [CostumerController::class, 'pesananSaya'])->name('costumer.pesananSaya');
         Route::post('/costumer/logout', [CostumerController::class, 'logout'])->name('costumer.logout');
         
         });

@@ -200,7 +200,7 @@ tailwind.config = {
       </div>
 
       @forelse($MitraNonAktif as $mitra)
-        <div class="flex gap-3 ...">
+        <div class="flex gap-3 my-6">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-amber-100 text-amber-700">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
             </span>
@@ -217,7 +217,7 @@ tailwind.config = {
       @endforelse
 
       @forelse($layananJasa as $layanan)
-        <div class="flex gap-3 ...">
+        <div class="flex gap-3 my-8 ...">
             <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V5l8-3 8 3z"/><path d="m9 12 2 2 4-4"/></svg>
             </span>

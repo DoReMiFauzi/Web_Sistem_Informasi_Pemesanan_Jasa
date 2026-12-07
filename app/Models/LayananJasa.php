@@ -33,4 +33,9 @@ class LayananJasa extends Model
     {
         return $this->belongsTo(Satuan::class, 'satuan_id');
     }
+
+    public function pesanan()
+    {
+        return $this->hasMany(Pesanan::class, 'layanan_jasa_id');
+    }
 }

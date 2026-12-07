@@ -17,4 +17,9 @@ class Kategori extends Model
     {
         return $this->hasMany(LayananJasa::class, 'kategori_id');
     }
+
+    public function pesanan()
+    {
+        return $this->hasMany(Pesanan::class, 'kategori_id');
+    }
 }

@@ -45,11 +45,11 @@ tailwind.config = {
   <nav class="flex-1 overflow-y-auto px-4 pt-6 text-[15px]">
     <p class="mb-3 px-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-500">Menu Utama</p>
 
-    <a href="#" aria-current="page" class="flex items-center gap-3 rounded-lg bg-brand-500 px-3 py-2 font-medium text-white">
+    <a href="{{ route('costumer.dashboard') }}" aria-current="page" class="flex items-center gap-3 rounded-lg bg-brand-500 px-3 py-2 font-medium text-white">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       Dashboard
     </a>
-    <a href="#" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+    <a href="{{ route('costumer.pesananSaya') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg>
       Pesanan Saya
       <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">2</span>
@@ -66,7 +66,7 @@ tailwind.config = {
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Alamat Utama
       </p>
-      <p class="mt-1 text-[13px] leading-snug text-ink-900">Jl. Sukajadi No. 120, Sukajadi, Kota Bandung</p>
+      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum ditambahkan' }}</p>
       <p class="mt-1 text-[11px] text-ink-600">(Alamat Utama Pengguna)</p>
     </div>
     <form action="{{ route('costumer.logout') }}" method="POST" class="mt-4">
@@ -118,7 +118,7 @@ tailwind.config = {
           </span>
         </div>
         <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-500">Pesanan Aktif</p>
-        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-brand-500">0</span><span class="text-[11px] text-ink-500">layanan</span></p>
+        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-brand-500">{{ $pesananAktif->count() }}</span><span class="text-[11px] text-ink-500">layanan</span></p>
       </article>
 
       <article class="rounded-2xl bg-white p-5 shadow-sm shadow-slate-200/80">
@@ -180,7 +180,7 @@ tailwind.config = {
                 <p class="font-display text-[17px] font-bold leading-tight text-mitra-700">{{ number_format($jasa->harga, 0, ',', '.') }}</p>
                 <p class="text-[11px] text-ink-500">{{ $jasa->satuan->nama_satuan }}</p>
               </div>
-              <a href="#" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
+              <a href="{{ route('costumer.pesanan', $jasa->id) }}" class="shrink-0 rounded-lg bg-brand-500 px-4 py-2.5 text-center text-xs font-semibold leading-snug text-white hover:bg-brand-600">Pesan<br>Jasa</a>
             </div>
           </div>
         </article>
