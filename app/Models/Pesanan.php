@@ -21,6 +21,10 @@ class Pesanan extends Model
         'catatan',
     ];
 
+    protected $casts = [
+        'tanggal_pengerjaan' => 'datetime', // atau 'date'
+    ];
+
     public function pelanggan()
     {
         return $this->belongsTo(Pelanggan::class, 'pelanggan_id');

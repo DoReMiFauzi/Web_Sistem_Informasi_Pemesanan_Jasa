@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('alamat');
             $table->decimal('harga', 10, 2);
             $table->enum('status', ['pending', 'proses', 'selesai', 'dibatalkan'])->default('pending');
-            $table->dateTime('tanggal_pengerjaan');
+            $table->date('tanggal_pengerjaan');
             $table->time('jam_kedatangan');
             $table->string('catatan');
             $table->timestamps();

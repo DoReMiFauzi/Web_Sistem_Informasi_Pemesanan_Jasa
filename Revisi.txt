@@ -2,3 +2,8 @@
 2. Buat Tampilan Berlangganan
 3. membuat verified akun berlangganan (centang biru)
 4. membuat filter,search,filter status data layanan jasa (admin)
+5. membuat detail pesanan saya (costumer)
+6. membuat tampilan profile (mitra)
+7. membuat tampilan profile (costumer)
+8. membuat tampilan status pesanan saya (pelanggan)
+9. menambah status pesanan diterima (db)

@@ -55,7 +55,7 @@ tailwind.config = {
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20M10 13v2h4v-2"/></svg>
       Katalog Jasa Saya
     </a>
-    <a href="#" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-slate-300 hover:bg-side-hover hover:text-white">
+    <a href="{{ route('mitra.pesananMasuk') }}" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-slate-300 hover:bg-side-hover hover:text-white">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
       Pesanan Masuk
       <span class="ml-auto mr-1 grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">4</span>
@@ -116,7 +116,7 @@ tailwind.config = {
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-600">Total Pendapatan</p>
-            <p class="mt-1 w-6 font-display text-[32px] font-bold leading-tight">Rp 100.000.000</p>
+            <p class="mt-1 w-6 font-display text-[32px] font-bold leading-tight">Rp {{ number_format($pesananSelesai->sum('harga'), 0, ',', '.') }}</p>
           </div>
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-mitra-400/70 text-mitra-700">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
@@ -129,13 +129,15 @@ tailwind.config = {
         <div class="relative flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-600">Pesanan Masuk Baru</p>
-            <p class="mt-1 font-display text-[32px] font-bold leading-tight text-brand-600">4 Pesanan</p>
+            <p class="mt-1 font-display text-[32px] font-bold leading-tight text-brand-600">{{ $pesananMasuk }} Pesanan</p>
           </div>
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v6m0 0-3-3m3 3 3-3M8 17h8"/></svg>
           </span>
         </div>
+        @if($pesananMasuk > 0)
         <p class="relative mt-4 flex items-center gap-1.5 text-[13px] font-medium text-red-700"><span class="h-2 w-2 rounded-full bg-red-600"></span>Memerlukan konfirmasi segera</p>
+        @endif
       </article>
 
       <article class="relative overflow-hidden rounded-2xl bg-white p-6 shadow-sm shadow-slate-200/80">
@@ -143,16 +145,12 @@ tailwind.config = {
         <div class="relative flex items-start justify-between gap-3">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-600">Pekerjaan Hari Ini</p>
-            <p class="mt-1 font-display text-[32px] font-bold leading-tight">3 Jadwal</p>
+            <p class="mt-1 font-display text-[32px] font-bold leading-tight">{{ $pesananHariIni }} Jadwal</p>
           </div>
           <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-100 text-brand-700">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
           </span>
         </div>
-        <p class="relative mt-4 flex items-center gap-1.5 text-[13px] text-ink-600">
-          <svg class="h-5 w-5 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          1 dalam pengerjaan, 2 menunggu
-        </p>
       </article>
     </section>
 

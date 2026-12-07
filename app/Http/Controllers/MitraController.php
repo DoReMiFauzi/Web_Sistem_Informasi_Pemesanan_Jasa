@@ -8,6 +8,7 @@ use App\Models\MitraProfile;
 use App\Models\Kategori;
 use App\Models\LayananJasa;
 use App\Models\Satuan;
+use App\Models\Pesanan;
 use Illuminate\Support\Facades\Auth;
 
 class MitraController extends Controller
@@ -18,8 +19,17 @@ class MitraController extends Controller
     public function index()
     {
         $nama = Auth::user()->name;
+        $pesananMasuk = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->get();
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
-        return view('mitra.dashboard', compact('nama', 'namaUsaha'));
+        $pesananHariIni = Pesanan::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->whereDate('tanggal_pengerjaan', now()->toDateString())
+            ->count();
+        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai'));
     }
 
     public function katalogJasa()
@@ -139,6 +149,24 @@ class MitraController extends Controller
         $layananJasa->delete();
 
         return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil dihapus.');
+    }
+
+    public function pesananMasuk()
+    {
+        $nama = Auth::user()->name;
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $pesanan = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->get();
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count();   
+        $pesananDiproses = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'proses')
+            ->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'selesai')
+            ->get();
+        return view('mitra.pesananMasuk', compact('nama', 'namaUsaha', 'pesananBaru', 'pesanan', 'pesananDiproses', 'pesananSelesai'));
     }
 
     public function EditProfileMitraJasaView()
