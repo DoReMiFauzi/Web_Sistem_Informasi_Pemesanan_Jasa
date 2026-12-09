@@ -54,9 +54,11 @@ tailwind.config = {
     <a href="{{ route('costumer.pesananSaya') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg>
       Pesanan Saya
-      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">2</span>
+      @if($pesananAktif->count() > 0)
+      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">{{ $pesananAktif->count() }}</span>
+      @endif
     </a>
-    <a href="#" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+    <a href="{{ route('costumer.profile') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
       Profil &amp; Alamat
     </a>
@@ -68,11 +70,11 @@ tailwind.config = {
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Alamat Utama
       </p>
-      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum tersedia' }}</p>
+      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum ditambahkan' }}</p>
       <p class="mt-1 text-[11px] text-ink-600">(Alamat Utama Pengguna)</p>
     </div>
-    <form action="#" method="POST" class="mt-4">
-      <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[15px] font-medium text-red-600 hover:bg-red-50">
+    <form action="{{ route('costumer.logout') }}" method="POST" class="mt-4">
+      <button type="submit" class="flex items-center w-full gap-3 rounded-lg px-3 py-2 text-[15px] font-medium text-red-600 hover:bg-red-50">
         <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
         Keluar Akun
       </button>
@@ -138,15 +140,30 @@ tailwind.config = {
       </fieldset>
 
       <!-- Alamat -->
-      <fieldset class="mt-6">
-        <legend class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink-600"><span class="text-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Alamat Pemesan / Lokasi Pengerjaan</legend>
-        <div class="mt-3 flex flex-wrap items-start justify-between gap-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
-          <div>
-            <p class="flex items-center gap-2 text-sm font-semibold">Rumah Utama <span class="rounded bg-indigo-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">Tersimpan</span></p>
-            <p class="mt-1.5 text-[13px] text-ink-600">{{ $pelanggan->alamat ?? 'Alamat belum tersedia' }}</p>
-            <input type="hidden" name="alamat" value="{{ $pelanggan->alamat ?? 'Alamat belum tersedia' }}">
+<fieldset class="mt-6">
+        <legend class="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.08em] text-ink-600">
+          <span class="text-brand-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          Alamat Pemesan / Lokasi Pengerjaan
+        </legend>
+
+        <div class="mt-3 rounded-xl border border-brand-100 bg-brand-50 p-4">
+          <div class="mb-2 flex items-center justify-between gap-2">
+            <label for="alamat" class="flex items-center gap-2 text-sm font-semibold text-ink-900">
+              Rumah Utama/Alamat Lain
+              <span class="rounded bg-indigo-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-700">Tersimpan</span>
+            </label>  
           </div>
-          <a href="#" class="text-[13px] font-semibold text-brand-700 hover:underline">Ubah Alamat</a>
+
+          <textarea
+            id="alamat"
+            name="alamat"
+            rows="2"
+            required
+            placeholder="Masukkan alamat lengkap lokasi pengerjaan..."
+            class="w-full rounded-xl border border-brand-200 bg-white px-3.5 py-2.5 text-[13px] text-ink-900 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+          >{{ old('alamat', $pelanggan->alamat ?? '') }}</textarea>
         </div>
       </fieldset>
 

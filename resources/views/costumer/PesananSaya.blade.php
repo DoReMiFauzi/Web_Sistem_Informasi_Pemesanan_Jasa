@@ -54,9 +54,11 @@ tailwind.config = {
     <a href="{{ route('costumer.pesananSaya') }}" aria-current="page" class="mt-1.5 flex items-center gap-3 rounded-lg bg-brand-500 px-3 py-2 font-medium text-white">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg>
       Pesanan Saya
-      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">2</span>
+      @if($pesananAktif->count() > 0)
+      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">{{ $pesananAktif->count() }}</span>
+      @endif
     </a>
-    <a href="#" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+    <a href="{{ route('costumer.profile') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
       Profil &amp; Alamat
     </a>
@@ -68,7 +70,7 @@ tailwind.config = {
         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
         Alamat Utama
       </p>
-      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum tersedia' }}</p>
+      <p class="mt-1 text-[13px] leading-snug text-ink-900">{{ $pelanggan->alamat ?? 'Alamat belum ditambahkan' }}</p>
       <p class="mt-1 text-[11px] text-ink-600">(Alamat Utama Pengguna)</p>
     </div>
     <form action="{{ route('costumer.logout') }}" method="POST" class="mt-4">
@@ -91,8 +93,6 @@ tailwind.config = {
 
     <div class="hidden shrink-0 leading-tight sm:block">
       <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[11px] text-ink-600">
-        <a href="dashboard-pelanggan.html" class="hover:text-ink-900">Beranda</a>
-        <span class="text-slate-400">/</span>
         <span aria-current="page" class="font-semibold text-brand-700">Pesanan Saya</span>
       </nav>
       <p class="mt-1 font-display text-base font-bold">Pesanan Saya</p>
@@ -117,9 +117,6 @@ tailwind.config = {
     <div class="border-b border-slate-200 pb-4">
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="font-display text-4xl font-bold leading-tight tracking-tight">Pesanan Saya</h1>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-3 py-1 text-xs font-bold text-white">
-          <span class="h-1.5 w-1.5 rounded-full bg-white"></span>2 Pesanan Aktif
-        </span>
       </div>
       <p class="mt-2 text-[15px] text-ink-600">Pantau progres pengerjaan teknisi secara real-time dan kelola riwayat transaksi Anda</p>
     </div>
@@ -140,8 +137,18 @@ tailwind.config = {
       <!-- Pesanan 1: sedang dikerjakan -->
       <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70" aria-label="Pesanan Cuci AC Split Standar 1 PK">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-6 py-5">
-          <span class="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-brand-700"><span class="h-2 w-2 rounded-full bg-brand-500"></span>{{ $pesanan->status }}</span>
-          <p class="flex items-center gap-2 text-[13px] text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ $pesanan->created_at }}</p>
+          @if($pesanan->status === 'pending')
+          <span class="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700"><span class="h-2 w-2 rounded-full bg-amber-500"></span>Pending</span>
+          @elseif($pesanan->status === 'diterima')
+          <span class="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700"><span class="h-2 w-2 rounded-full bg-indigo-500"></span>Diterima</span>
+          @elseif($pesanan->status === 'proses')
+          <span class="inline-flex items-center gap-2 rounded-full bg-brand-100 px-3 py-1 text-xs font-bold text-brand-700"><span class="h-2 w-2 rounded-full bg-brand-500"></span>Diproses</span>
+          @elseif($pesanan->status === 'dibatalkan')
+          <span class="inline-flex items-center gap-2 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700"><span class="h-2 w-2 rounded-full bg-red-500"></span>Ditolak/Dibatalkan</span>
+          @else
+          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Selesai</span>
+          @endif
+          <p class="flex items-center gap-2 text-[13px] text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ $pesanan->tanggal_pengerjaan?->translatedFormat('d F Y') }}, {{ $pesanan->jam_kedatangan }}</p>
         </div>
 
         <div class="p-6">
@@ -167,92 +174,264 @@ tailwind.config = {
           </div>
 
           <!-- Progres pengerjaan -->
+          @if($pesanan->status === 'pending')
           <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-50 p-5" aria-labelledby="progres-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 id="progres-1" class="font-display text-[17px] font-bold">Progres Pengerjaan</h3>
-              <p class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Update Terkini: Teknisi Dalam Perjalanan</p>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Update Terkini: Menunggu Konfirmasi Mitra Jasa</p>
             </div>
 
             <div class="mt-6 overflow-x-auto">
               <div class="relative min-w-[560px]">
                 <span class="absolute left-0 right-0 top-[44px] h-1 rounded-full bg-slate-200" aria-hidden="true"></span>
-                <span class="absolute left-0 top-[44px] h-1 w-[66%] rounded-full bg-emerald-800" aria-hidden="true"></span>
+                <span class="absolute left-0 top-[44px] h-1 w-[0%] rounded-full bg-emerald-800" aria-hidden="true"></span>
 
                 <ol class="relative grid grid-cols-4 text-center">
+                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
                   <li>
-                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                    </span>
                     <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
-                    <p class="mt-1 text-[11px] text-brand-700">12:30 WIB</p>
                   </li>
+
+                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
                   <li>
-                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
-                    <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
-                    <p class="mt-1 text-[11px] text-brand-700">12:35 WIB</p>
+                    {{-- status hijau --}}
+                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
+                      <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5 9-10" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Pesanan Diterima</p>
                   </li>
+
+                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
                   <li aria-current="step">
-                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>
-                    <p class="mt-3 text-[13px] font-bold text-brand-700">Sedang Dikerjakan</p>
-                    <p class="mt-1 text-[11px] text-brand-700">Teknisi Menuju Lokasi</p>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</>
                   </li>
+
+                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
                   <li>
-                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8.5 12 2.5 2.5 4.5-5" />
+                      </svg>
+                    </span>
                     <p class="mt-3 text-[13px] font-bold text-ink-400">Pekerjaan Selesai</p>
-                    <p class="mt-1 text-[11px] text-ink-400">Estimasi 15:30 WIB</p>
                   </li>
                 </ol>
               </div>
             </div>
           </section>
+          @elseif($pesanan->status === 'diterima')
+          <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-50 p-5" aria-labelledby="progres-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="progres-1" class="font-display text-[17px] font-bold">Progres Pengerjaan</h3>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Update Terkini: Teknisi Menerima Pesanan</p>
+            </div>
 
+            <div class="mt-6 overflow-x-auto">
+              <div class="relative min-w-[560px]">
+                <span class="absolute left-0 right-0 top-[44px] h-1 rounded-full bg-slate-200" aria-hidden="true"></span>
+                <span class="absolute left-0 top-[44px] h-1 w-[35%] rounded-full bg-emerald-800" aria-hidden="true"></span>
+
+                <ol class="relative grid grid-cols-4 text-center">
+                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
+                  <li>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
+                  </li>
+
+                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
+                  <li>
+                    {{-- status hijau --}}
+                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
+                      <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5 9-10" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
+                  </li>
+
+                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
+                  <li aria-current="step">
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</>
+                  </li>
+
+                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
+                  <li>
+                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8.5 12 2.5 2.5 4.5-5" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Pekerjaan Selesai</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section> 
+          @elseif($pesanan->status === 'proses')
+          <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-50 p-5" aria-labelledby="progres-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="progres-1" class="font-display text-[17px] font-bold">Progres Pengerjaan</h3>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>Update Terkini: Teknisi Sedang Memproses</p>
+            </div>
+
+            <div class="mt-6 overflow-x-auto">
+              <div class="relative min-w-[560px]">
+                <span class="absolute left-0 right-0 top-[44px] h-1 rounded-full bg-slate-200" aria-hidden="true"></span>
+                <span class="absolute left-0 top-[44px] h-1 w-[60%] rounded-full bg-emerald-800" aria-hidden="true"></span>
+
+                <ol class="relative grid grid-cols-4 text-center">
+                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
+                  <li>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
+                  </li>
+
+                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
+                  <li>
+                    {{-- status hijau --}}
+                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
+                  </li>
+
+                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
+                  <li aria-current="step">
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold">Sedang Dikerjakan</>
+                  </li>
+
+                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
+                  <li>
+                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m8.5 12 2.5 2.5 4.5-5" />
+                      </svg>
+                    </span>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Pekerjaan Selesai</p>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </section>
+          @elseif($pesanan->status === 'dibatalkan')
+          <section class="mt-6 rounded-2xl border border-rose-100 bg-rose-50/50 p-5" aria-labelledby="progres-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="progres-1" class="font-display text-[17px] font-bold text-rose-950">Progres Pengerjaan</h3>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-rose-700">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                Update Terkini: Pesanan Ditolak/Dibatalkan
+              </p>
+            </div>
+
+            <!-- Tampilan 1 Ikon Besar di Tengah saat Dibatalkan -->
+            <div class="mt-6 flex flex-col items-center justify-center rounded-xl border border-rose-200/70 bg-white px-4 py-7 text-center">
+              <span class="grid h-16 w-16 place-items-center rounded-full bg-rose-100 text-rose-600 ring-8 ring-rose-50">
+                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+              </span>
+
+              <p class="mt-4 font-display text-[16px] font-bold text-rose-700">Pesanan Ditolak/Dibatalkan</p>
+              <p class="mt-1 max-w-md text-[12px] text-slate-500">
+                Proses pengerjaan dihentikan karena pesanan telah ditolak/dibatalkan.
+              </p>
+            </div>
+          </section>
+          @endif
           <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-5">
-            <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700"><span class="text-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>Hubungi Teknisi</a>
-            <button type="button" class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-bold text-red-600 transition hover:bg-red-50"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>Batalkan Pesanan</button>
+            @if($pesanan->status === 'pending' ||$pesanan->status === 'diterima' ||$pesanan->status === 'proses')
+            <button
+              type="button"
+              onclick="hubungiTeknisiWa(@js($rawPhone = $pesanan->mitra->no_telp), @js($namaUsaha = $pesanan->mitra->nama_usaha), @js($namaLayanan = $pesanan->layananJasa->nama_layanan))"
+              class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700">
+              <span class="text-brand-600">
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              </span>
+              Hubungi Teknisi
+          </button>
+            @endif
+            @if($pesanan->status === 'pending')
+            <form action="{{ route('costumer.batalkanPesanan', $pesanan->id) }}" method="post">
+              @csrf
+              <button type="submit" class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-bold text-red-600 transition hover:bg-red-50"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>Batalkan Pesanan</button>
+            </form>
+            @elseif($pesanan->status === 'selesai')
+            <button class="inline-flex items-center gap-2 rounded-lg border border-blue-700 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              Pesan Lagi
+            </button>
+            @endif
           </div>
         </div>
       </article>
       @empty
       <p class="text-center text-ink-600">Belum ada pesanan aktif</p>
       @endforelse
-
-      <!-- Pesanan 2: selesai -->
-      <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-200/70" aria-label="Pesanan General Deep Cleaning Rumah dan Kamar Mandi">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-6 py-5">
-          <span class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Selesai</span>
-          <p class="flex items-center gap-2 text-[13px] text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>10 Nov 2026 &bull; 10:00 WIB</p>
-        </div>
-
-        <div class="p-6">
-          <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
-            <div class="flex flex-1 gap-4">
-              <!-- Ganti dengan: <img src="assets/pesanan.jpg" alt="" class="h-[96px] w-24 shrink-0 rounded-xl object-cover"> -->
-            <div class="grid h-[96px] w-24 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-slate-200 to-slate-400 text-slate-500" aria-hidden="true"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></div>
-              <div class="min-w-0 flex-1">
-                <p class="flex flex-wrap items-center gap-2 text-[13px] text-ink-600">
-                  <span class="rounded bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">Kebersihan</span>
-                  <span aria-hidden="true">&bull;</span> Durasi 2 Jam
-                </p>
-                <h2 class="mt-1.5 font-display text-[22px] font-bold leading-snug">General Deep Cleaning Rumah &amp; Kamar Mandi</h2>
-                <p class="mt-1 text-sm font-bold">CleanHouse Bandung</p>
-                <p class="mt-1.5 flex items-center gap-1.5 text-[13px] text-ink-600"><span class="shrink-0 text-ink-500"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Jl. Sukajadi No. 120, Bandung</p>
-              </div>
-            </div>
-
-            <div class="border-t border-slate-200 pt-5 text-left lg:w-[220px] lg:shrink-0 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0 lg:text-right">
-              <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-600">Total Biaya</p>
-              <p class="mt-1 font-display text-[28px] font-bold leading-tight text-mitra-700">Rp 120.000</p>
-              <p class="mt-1 flex items-center gap-1.5 text-xs font-semibold text-mitra-700 lg:justify-end"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Lunas via COD</p>
-            </div>
-          </div>
-
-          <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 pt-5">
-            <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-[13px] font-bold text-ink-900 shadow-sm transition hover:border-brand-500 hover:text-brand-700"><span class="text-amber-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Beri Ulasan</a>
-            <a href="#" class="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2.5 text-[13px] font-bold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/></svg>Pesan Lagi</a>
-          </div>
-        </div>
-      </article>
     </div>
   </main>
 </div>
 
+<script>
+function hubungiTeknisiWa(rawPhone, namaUsaha, namaLayanan) {
+        if (!rawPhone) {
+            alert('Nomor WhatsApp pemilik mitra belum tersedia.');
+            return;
+        }
+
+        // Ambil angka saja, lalu ubah awalan 0 menjadi 62
+        let digits = String(rawPhone).replace(/\D/g, '');
+        if (digits.startsWith('0')) {
+            digits = '62' + digits.slice(1);
+        }
+
+        if (!digits) {
+            alert('Format nomor WhatsApp tidak valid.');
+            return;
+        }
+
+        const pesan = `Halo ${namaUsaha}, saya ingin menanyakan terkait pesanan layanan ${namaLayanan}.`;
+        const waUrl = `https://wa.me/${digits}?text=${encodeURIComponent(pesan)}`;
+
+        // Buka tab baru untuk WhatsApp Web/Aplikasi
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+</script>
 </body>
 </html>

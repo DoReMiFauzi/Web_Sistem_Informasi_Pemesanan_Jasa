@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('kategori_id')->constrained('kategori')->onDelete('cascade');
             $table->string('alamat');
             $table->decimal('harga', 10, 2);
-            $table->enum('status', ['pending', 'proses', 'selesai', 'dibatalkan'])->default('pending');
+            $table->enum('status', ['pending','diterima', 'proses', 'selesai', 'dibatalkan'])->default('pending');
             $table->date('tanggal_pengerjaan');
             $table->time('jam_kedatangan');
             $table->string('catatan');

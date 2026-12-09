@@ -63,28 +63,40 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     
     Route::middleware(['auth', 'role:costumer'])->group(function () {
         Route::get('/costumer/dashboard', [CostumerController::class, 'index'])->name('costumer.dashboard');
+        
         Route::get('/costumer/pesanan/{id}', [CostumerController::class, 'pesanan'])->name('costumer.pesanan');
         Route::post('/costumer/pesanan/store', [CostumerController::class, 'pesananStore'])->name('costumer.pesananStore');
+        
         Route::get('/costumer/pesanan-saya', [CostumerController::class, 'pesananSaya'])->name('costumer.pesananSaya');
+        Route::post('/costumer/pesanan/{id}/dibatalkan', [CostumerController::class, 'batalkanPesanan'])->name('costumer.batalkanPesanan');
+        
+        Route::get('/costumer/profile', [CostumerController::class, 'profile'])->name('costumer.profile');
+        Route::get('/costumer/editProfile/{id}', [CostumerController::class, 'editProfile'])->name('costumer.editProfile');
+        Route::put('/costumer/updateProfile/{id}', [CostumerController::class, 'updateProfile'])->name('costumer.updateProfile');
+       
         Route::post('/costumer/logout', [CostumerController::class, 'logout'])->name('costumer.logout');
         
         });
         
-        Route::middleware(['auth', 'role:mitra', 'mitra.approved'])->group(function () {
-            Route::get('/mitra/dashboard', [MitraController::class, 'index'])->name('mitra.dashboard');
+    Route::middleware(['auth', 'role:mitra', 'mitra.approved'])->group(function () {
+        Route::get('/mitra/dashboard', [MitraController::class, 'index'])->name('mitra.dashboard');
 
-            Route::get('/mitra/katalog-jasa', [MitraController::class, 'katalogJasa'])->name('mitra.katalogJasaMitra');
-            Route::get('/mitra/katalog-jasa/search', [MitraController::class, 'SearchKatalogJasa'])->name('mitra.searchKatalogJasa');
-            Route::get('/mitra/tambah-katalog-jasa', [MitraController::class, 'TambahKatalogJasaView'])->name('mitra.tambahKatalogJasaView');
-            Route::get('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasaView'])->name('mitra.editKatalogJasaView');
-            Route::put('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasa'])->name('mitra.editKatalogJasa');
-            Route::post('/mitra/tambah-katalog-jasa/post', [MitraController::class, 'TambahKatalogJasa'])->name('mitra.tambahKatalogJasa');
-            Route::delete('/mitra/katalog-jasa/hapus/{id}', [MitraController::class, 'HapusKatalogJasa'])->name('mitra.hapusKatalogJasa');
+        Route::get('/mitra/katalog-jasa', [MitraController::class, 'katalogJasa'])->name('mitra.katalogJasaMitra');
+        Route::get('/mitra/katalog-jasa/search', [MitraController::class, 'SearchKatalogJasa'])->name('mitra.searchKatalogJasa');
+        Route::get('/mitra/tambah-katalog-jasa', [MitraController::class, 'TambahKatalogJasaView'])->name('mitra.tambahKatalogJasaView');
+        Route::get('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasaView'])->name('mitra.editKatalogJasaView');
+        Route::put('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasa'])->name('mitra.editKatalogJasa');
+        Route::post('/mitra/tambah-katalog-jasa/post', [MitraController::class, 'TambahKatalogJasa'])->name('mitra.tambahKatalogJasa');
+        Route::delete('/mitra/katalog-jasa/hapus/{id}', [MitraController::class, 'HapusKatalogJasa'])->name('mitra.hapusKatalogJasa');
 
-            Route::get('/mitra/pesanan-masuk', [MitraController::class, 'pesananMasuk'])->name('mitra.pesananMasuk');
-
-            Route::get('/mitra/profile-mitra', [MitraController::class, 'EditProfileMitraJasaView'])->name('mitra.editProfileMitraJasa');
+        Route::get('/mitra/pesanan-masuk', [MitraController::class, 'pesananMasuk'])->name('mitra.pesananMasuk');
+        Route::post('mitra/pesanan-masuk/{id}/tolak', [MitraController::class, 'tolakPesanan'])->name('mitra.tolakPesanan');
+        Route::delete('mitra/pesanan-masuk/{id}/hapus', [MitraController::class, 'hapusPesanan'])->name('mitra.hapusPesanan');
+        Route::post('mitra/pesanan-masuk/{id}/terima', [MitraController::class, 'terimaPesanan'])->name('mitra.terimaPesanan');
+        Route::post('mitra/pesanan-masuk/{id}/proses', [MitraController::class, 'kerjakanPesanan'])->name('mitra.kerjakanPesanan');
+        Route::post('/mitra/pesanan-masuk/{id}/selesaikan', [MitraController::class, 'selesaikanPesanan'])->name('mitra.selesaikanPesanan');
+        Route::get('/mitra/profile-mitra', [MitraController::class, 'EditProfileMitraJasaView'])->name('mitra.editProfileMitraJasa');
     
-            Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
+        Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
 
 });

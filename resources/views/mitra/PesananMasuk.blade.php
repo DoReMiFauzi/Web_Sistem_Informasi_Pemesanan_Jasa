@@ -177,7 +177,7 @@ tailwind.config = {
         @elseif ($item->status === 'proses')
           <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-[11px] font-bold text-brand-800"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>Pesanan Sedang Dikerjakan</span>
         @elseif ($item->status === 'dibatalkan')
-            <span class="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-[11px] font-bold text-red-800"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Pesanan Ditolak</span>
+            <span class="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-3 py-1 text-[11px] font-bold text-red-800"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>Pesanan Dibatalkan/Ditolak</span>
         @else
             <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-800"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>Pesanan Selesai</span>
         @endif
@@ -203,31 +203,32 @@ tailwind.config = {
             <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">Total Tarif Jasa</p>
             <p class="font-display text-xl font-bold leading-tight text-emerald-700">Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
             <div class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
-              <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold hover:border-brand-500 hover:text-brand-700"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Detail</a>
-              <form action="#" method="POST" onsubmit="return confirm('Tolak pesanan ini?')">
+              <form action="{{ route('mitra.tolakPesanan', $item->id) }}" method="POST" onsubmit="return confirm('Tolak pesanan ini?')">
+                @csrf
                 <button type="submit" class="rounded-lg border border-red-200 bg-red-50/60 px-3.5 py-2 text-xs font-bold text-red-600 hover:bg-red-50">Tolak</button>
               </form>
-              <form action="#" method="POST">
+              <form action="{{ route('mitra.terimaPesanan', $item->id) }}" method="POST">
+                @csrf
                 <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Terima Pesanan</button>
               </form>
             </div>
+          </div>
+          @elseif($item->status === 'diterima')
+          <div class="shrink-0 lg:text-right">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">Total Tarif Jasa</p>
+            <p class="font-display text-xl font-bold leading-tight">Rp 275.000</p>
+            <form action="{{ route('mitra.kerjakanPesanan', $item->id) }}" method="POST" class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end"> 
+              @csrf
+              <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Mulai Kerjakan</button>
+            </form>
           </div>
           @elseif($item->status === 'proses')
           <div class="shrink-0 lg:text-right">
             <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">Total Tarif Jasa</p>
             <p class="font-display text-xl font-bold leading-tight">Rp 275.000</p>
-            <form action="#" method="POST" class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
-              <label for="progres-3" class="sr-only">Ubah progres pengerjaan</label>
-              <div class="relative">
-                <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-amber-500" aria-hidden="true">&#9889;</span>
-                <select id="progres-3" name="progres" class="h-9 appearance-none rounded-lg border border-slate-200 bg-white pl-8 pr-9 text-xs font-semibold focus:border-mitra-500 focus:outline-none focus:ring-2 focus:ring-mitra-500/20">
-                  <option>Teknisi Menuju Lokasi</option>
-                  <option selected>Sedang Dikerjakan</option>
-                  <option>Pengecekan Akhir</option>
-                </select>
-                <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-              </div>
-              <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Selesaikan Pengerjaan</button>
+            <form action="{{ route('mitra.selesaikanPesanan', $item->id) }}" method="POST" class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end"> 
+              @csrf
+              <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-green-700"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Selesaikan Pekerjaan</button>
             </form>
           </div>
           @elseif($item->status === 'dibatalkan')
@@ -235,8 +236,27 @@ tailwind.config = {
                 <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">Total Tarif Jasa</p>
                 <p class="font-display text-xl font-bold leading-tight text-red-700">Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
                 <div class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
-                <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold hover:border-brand-500 hover:text-brand-700"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Detail</a>
-                    <div class="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pesanan Ditolak</div>
+                  <form action="{{ route('mitra.hapusPesanan', $item->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus data pesanan ini?')">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-2 text-xs font-bold text-red-600 shadow-sm transition hover:bg-red-50">
+                      <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 6h18"/>
+                        <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                        <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                        <line x1="10" y1="11" x2="10" y2="17"/>
+                        <line x1="14" y1="11" x2="14" y2="17"/>
+                      </svg>
+                      Hapus
+                    </button>
+                  </form>
+
+                  <div class="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm">
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m5 12 5 5 9-10"/>
+                    </svg>
+                    Pesanan Dibatalkan/Ditolak
+                  </div>
                 </div>
             </div>
           @else
@@ -244,7 +264,6 @@ tailwind.config = {
                 <p class="text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-500">Total Tarif Jasa</p>
                 <p class="font-display text-xl font-bold leading-tight text-emerald-700">Rp {{ number_format($item->harga, 0, ',', '.') }}</p>
                 <div class="mt-3 flex flex-wrap items-center gap-2 lg:justify-end">
-                <a href="#" class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-bold hover:border-brand-500 hover:text-brand-700"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Detail</a>
                     <div class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pesanan Selesai</div>
                 </div>
             </div>

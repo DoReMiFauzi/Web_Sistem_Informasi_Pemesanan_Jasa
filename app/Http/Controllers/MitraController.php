@@ -25,11 +25,14 @@ class MitraController extends Controller
         $pesananSelesai = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
             ->where('status', 'pending')
             ->get();
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $pesananHariIni = Pesanan::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
             ->whereDate('tanggal_pengerjaan', now()->toDateString())
             ->count();
-        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai'));
+        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai','pesananBaru'));
     }
 
     public function katalogJasa()
@@ -38,8 +41,11 @@ class MitraController extends Controller
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $layananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->get();
         $kategori = Kategori::get();
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
         $totalLayananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->count();
-        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa'));
+        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa','pesananBaru'));
     }
 
     public function SearchKatalogJasa(Request $request)
@@ -47,6 +53,9 @@ class MitraController extends Controller
         $nama = Auth::user()->name;
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $kategori = Kategori::get();
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
         $q = $request->input('q');
         $totalLayananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))->count();
         $layananJasa = LayananJasa::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
@@ -57,7 +66,7 @@ class MitraController extends Controller
                     });
             })->get();
 
-        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa'));
+        return view('mitra.KatalogJasaMitra', compact('nama', 'namaUsaha', 'layananJasa', 'kategori', 'totalLayananJasa','pesananBaru'));
     }
 
     public function TambahKatalogJasaView()
@@ -66,7 +75,10 @@ class MitraController extends Controller
         $kategori = Kategori::all();
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $satuan = Satuan::all();
-        return view('mitra.TambahKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan'));
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
+        return view('mitra.TambahKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan','pesananBaru'));
     }
 
     public function TambahKatalogJasa(Request $request)
@@ -106,7 +118,10 @@ class MitraController extends Controller
         $satuan = Satuan::all();
         $layananJasa = LayananJasa::findOrFail($id);
         $kategori = Kategori::all();
-        return view('mitra.EditKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan', 'layananJasa'));
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
+        return view('mitra.EditKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan', 'layananJasa','pesananBaru'));
     }
 
     public function EditKatalogJasa(Request $request, $id)
@@ -169,60 +184,52 @@ class MitraController extends Controller
         return view('mitra.pesananMasuk', compact('nama', 'namaUsaha', 'pesananBaru', 'pesanan', 'pesananDiproses', 'pesananSelesai'));
     }
 
+    public function tolakPesanan($id){
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->status = 'dibatalkan';
+        $pesanan->save();
+
+        return redirect()->back()->with('success', 'Pesanan Telah Dibatalkan');
+    }
+
+    public function hapusPesanan($id)
+    {
+    $pesanan = Pesanan::findOrFail($id);
+    $pesanan->delete();
+
+    return redirect()->back()->with('success', 'Data pesanan berhasil dihapus.');
+    }
+
+    public function terimaPesanan($id){
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->status = 'diterima';
+        $pesanan->save();
+
+        return redirect()->back()->with('success', 'Pesanan Telah Diterima');
+    }
+
+    public function kerjakanPesanan($id){
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->status = 'proses';
+        $pesanan->save();
+
+        return redirect()->back()->with('success', 'Pesanan Telah Diproses');
+    }
+
+    public function selesaikanPesanan($id){
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->status = 'selesai';
+        $pesanan->save();
+
+        return redirect()->back()->with('success', 'Pesanan Telah Selesai');
+    }
+
     public function EditProfileMitraJasaView()
     {
         $nama = Auth::user()->name;
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
         return view('mitra.EditProfileMitraJasa', compact('nama', 'namaUsaha', 'mitraProfile'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
     }
 
         // Fungsi Logout

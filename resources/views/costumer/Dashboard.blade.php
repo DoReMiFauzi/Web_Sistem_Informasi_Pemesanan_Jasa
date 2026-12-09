@@ -52,9 +52,11 @@ tailwind.config = {
     <a href="{{ route('costumer.pesananSaya') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v2h6V3M8 10h8M8 14h8M8 18h5"/></svg>
       Pesanan Saya
-      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">2</span>
+      @if($pesananAktif->count() > 0)
+      <span class="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">{{ $pesananAktif->count() }}</span>
+      @endif
     </a>
-    <a href="#" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
+    <a href="{{ route('costumer.profile') }}" class="mt-1.5 flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-ink-600 hover:bg-slate-50 hover:text-ink-900">
       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
       Profil &amp; Alamat
     </a>
@@ -128,7 +130,7 @@ tailwind.config = {
           </span>
         </div>
         <p class="mt-5 text-xs font-semibold uppercase tracking-[0.08em] text-ink-500">Pesanan Selesai</p>
-        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-mitra-700">0</span><span class="text-[11px] text-ink-500">selesai total</span></p>
+        <p class="mt-2 flex items-baseline gap-2"><span class="font-display text-4xl font-bold leading-none text-mitra-700">{{ $pesananSelesai }}</span><span class="text-[11px] text-ink-500">selesai total</span></p>
       </article>
     </section>
 
@@ -141,10 +143,6 @@ tailwind.config = {
           </div>
           <p class="mt-1 max-w-xl text-[14px] leading-snug text-ink-600">Pilih teknisi dan penyedia jasa terverifikasi dengan jaminan mutu &amp; garansi pengerjaan</p>
         </div>
-        <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-lg bg-white px-4 py-2.5 text-xs font-bold shadow-sm shadow-slate-200/80 sm:self-auto">
-          <svg class="h-4 w-4 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Wilayah: Bandung
-        </span>
       </div>
 
       <!-- Chip kategori -->

@@ -11,6 +11,7 @@ use App\Models\Pelanggan;
 use App\Models\Satuan;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class CostumerController extends Controller
 {
@@ -23,93 +24,97 @@ class CostumerController extends Controller
         $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
         $kategori = Kategori::get();
         $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'approved')->get();
-        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses'])->get();
-        return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori', 'pelanggan', 'pesananAktif'));
-    }
-
-    public function pesanan($id)
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+        $pesananSelesai = Pesanan::where('pelanggan_id', $pelanggan->id)->where('status', 'selesai')->count();
+        return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori', 'pelanggan', 'pesananAktif','pesananSelesai'));
+        }
+        
+        public function pesanan($id)
     {
         $nama = Auth::user()->name;
         $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
         $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('id', $id)->first();
-        return view('costumer.pesanan', compact('nama', 'layananJasa', 'pelanggan'));
-    }
-
-    public function pesananStore(Request $request)
-    {
-        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
-        $layananJasa = LayananJasa::findOrFail($request->input('layanan_id'));
-
-        $pesanan = new Pesanan();
-        $pesanan->pelanggan_id = $pelanggan->id;
-        $pesanan->layanan_jasa_id = $layananJasa->id;
-        $pesanan->mitra_id = $layananJasa->mitra_id;
-        $pesanan->kategori_id = $layananJasa->kategori_id;
-        $pesanan->alamat = $request->input('alamat');
-        $pesanan->harga = $layananJasa->harga;
-        $pesanan->status = 'pending';
-        $pesanan->tanggal_pengerjaan = $request->input('tanggal_pengerjaan');
-        $pesanan->jam_kedatangan = $request->input('jam_kedatangan');
-        $pesanan->catatan = $request->input('catatan');
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+        return view('costumer.pesanan', compact('nama', 'layananJasa', 'pelanggan','pesananAktif'));
+        }
+        
+        public function pesananStore(Request $request)
+        {
+            $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+            $layananJasa = LayananJasa::findOrFail($request->input('layanan_id'));
+            
+            $pesanan = new Pesanan();
+            $pesanan->pelanggan_id = $pelanggan->id;
+            $pesanan->layanan_jasa_id = $layananJasa->id;
+            $pesanan->mitra_id = $layananJasa->mitra_id;
+            $pesanan->kategori_id = $layananJasa->kategori_id;
+            $pesanan->alamat = $request->input('alamat');
+            $pesanan->harga = $layananJasa->harga;
+            $pesanan->status = 'pending';
+            $pesanan->tanggal_pengerjaan = $request->input('tanggal_pengerjaan');
+            $pesanan->jam_kedatangan = $request->input('jam_kedatangan');
+            $pesanan->catatan = $request->input('catatan');
         $pesanan->save();
-
+        
         return redirect()->route('costumer.dashboard')->with('success', 'Pesanan berhasil dibuat!');
     }
-
+    
     public function pesananSaya()
     {
+        
         $nama = Auth::user()->name;
         $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
         $pesananSaya = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->get();
-        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan'));
+
+        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+    public function batalkanPesanan($id){
+        $pesanan = Pesanan::findOrFail($id);
+        $pesanan->status = 'dibatalkan';
+        $pesanan->save();
+
+        return redirect()->back()->with('success', 'Pesanan Telah Dibatalkan');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function profile()
     {
-        //
+        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+        return view('costumer.Profile', compact('pesananAktif','pelanggan'));
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function editProfile()
     {
-        //
+        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+        return view('costumer.EditProfile', compact('pesananAktif','pelanggan')); 
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function updateProfile(Request $request, $id)
     {
-        //
-    }
+        $request->validate([
+            'nama_pelanggan' => 'required|string|max:100',
+            'email' => 'required|string|max:100',
+            'no_telp' => 'required|string|max:13',
+            'alamat' => 'required|string|max:500',
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        DB::transaction(function () use ($request, $id) {
+                $pelanggan = Pelanggan::with('user')->findOrFail($id);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+                $pelanggan->nama_pelanggan = $request->nama_pelanggan;
+                $pelanggan->no_telp = $request->no_telp;
+                $pelanggan->alamat = $request->alamat;
+                $pelanggan->save();
+
+                if ($pelanggan->user) {
+                    $pelanggan->user->email = $request->email;
+                    $pelanggan->user->save();
+                }
+            });
+        return redirect()->route('costumer.profile')->with('success', 'Profile Telah Diubah');
     }
 
     // Fungsi Logout
