@@ -10,6 +10,7 @@ use App\Models\LayananJasa;
 use App\Models\Satuan;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MitraController extends Controller
 {
@@ -224,12 +225,64 @@ class MitraController extends Controller
         return redirect()->back()->with('success', 'Pesanan Telah Selesai');
     }
 
+    public function profileMitraJasaView()
+    {
+        $nama = Auth::user()->name;
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
+
+        return view('mitra.ProfileMitraJasa', compact('nama', 'namaUsaha', 'mitraProfile', 'pesananBaru'));
+    }
+
     public function EditProfileMitraJasaView()
     {
         $nama = Auth::user()->name;
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
-        return view('mitra.EditProfileMitraJasa', compact('nama', 'namaUsaha', 'mitraProfile'));
+        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count(); 
+
+        return view('mitra.EditProfileMitraJasa', compact('nama', 'namaUsaha', 'mitraProfile', 'pesananBaru'));
+    }
+
+    public function updateProfileMitraJasa(Request $request, $id)
+    {
+        $request->validate([
+            'nama_usaha' => 'required|string|max:100',
+            'nama_mitra' => 'required|string|max:100',
+            'email' => 'required|string|max:255',
+            'no_telp' => 'required|string|max:13',
+            'jam_operasional_buka' => 'required|date_format:H:i',
+            'jam_operasional_tutup' => 'required|date_format:H:i|after:jam_operasional_buka',
+            'alamat' => 'required|string|max:500',
+            'deskripsi' => 'required|string|max:500'
+        ]);
+
+        DB::transaction(function () use ($request, $id) {
+            $mitraProfile = MitraProfile::with('user')->findOrFail($id);
+
+            $mitraProfile->nama_usaha = $request->nama_usaha;
+            $mitraProfile->nama_mitra = $request->nama_mitra;
+            $mitraProfile->no_telp = $request->no_telp;
+            $mitraProfile->jam_operasional_buka = $request->jam_operasional_buka;
+            $mitraProfile->jam_operasional_tutup = $request->jam_operasional_tutup;
+            $mitraProfile->alamat = $request->alamat;
+            $mitraProfile->deskripsi = $request->deskripsi;
+            
+            $mitraProfile->save();
+
+            if ($mitraProfile->user) {
+                $mitraProfile->user->email = $request->email;
+                $mitraProfile->user->save();
+            }
+        });
+
+        return redirect()->route('mitra.profileMitraJasa')->with('success', 'Profile Anda Berhasil Diedit');
+
     }
 
         // Fungsi Logout

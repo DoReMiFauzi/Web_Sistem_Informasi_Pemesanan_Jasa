@@ -101,6 +101,7 @@ class AdminController extends Controller
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
         $pelangganProfile = Pelanggan::with('user')->get();
         $totalKategori = Kategori::count();
+
         return view('admin.DataPelanggan',compact('totalPelanggan','totalKategori','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
     }
 
@@ -111,6 +112,8 @@ class AdminController extends Controller
         $totalPelanggan = User::where('role', 'costumer')->count();
         $totalPelangganAktif = Pelanggan::where('status', 'aktif')->count();
         $totalPelangganNonaktif = Pelanggan::where('status', 'nonaktif')->count();
+        $totalKategori = Kategori::count();
+
         
         $q = $request->q;
         
@@ -120,7 +123,7 @@ class AdminController extends Controller
                 ->get();
 
 
-        return view('admin.DataPelanggan', compact('totalPelanggan','totalPelangganAktif','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
+        return view('admin.DataPelanggan', compact('totalPelanggan','totalPelangganAktif', 'totalKategori','totalPelangganNonaktif','totalMitraNonAktif','totalMitra','pelangganProfile'));
     }
 
     public function filterData(Request $request)
@@ -239,10 +242,69 @@ class AdminController extends Controller
         $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
         $totalMitra = MitraProfile::count();
         $totalKategori = Kategori::count();
-        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'pending')->get();
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->latest()->get();
         $kategori = Kategori::all();
         $totalLayananJasaPending = LayananJasa::where('status', 'pending')->count();
         return view('admin.ApprovalLayananjasa', compact('totalPelanggan', 'layananJasa', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori', 'kategori', 'totalLayananJasaPending'));
+    }
+
+    public function searchApprovalLayananjasa(Request $request)
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        $kategori = Kategori::all();
+        $totalLayananJasaPending = LayananJasa::where('status', 'pending')->count();
+
+        $q = $request->input('q');
+        $kategoriId = $request->input('kategori');
+        $status = $request->input('status');
+
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])
+            ->when($q, function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('nama_layanan', 'like', "%{$q}%")
+                        ->orWhereHas('mitra', function ($mitraQuery) use ($q) {
+                            $mitraQuery->where('nama_usaha', 'like', "%{$q}%")
+                                ->orWhere('nama_mitra', 'like', "%{$q}%");
+                        });
+                });
+            })
+            ->when($kategoriId, function ($query) use ($kategoriId) {
+                $query->where('kategori_id', $kategoriId);
+            })
+            ->when($status, function ($query) use ($status) {
+                $query->where('status', $status);
+            })
+            ->latest()
+            ->get();
+
+    return view('admin.ApprovalLayananjasa', compact(
+        'totalPelanggan',
+        'layananJasa',
+        'totalMitraAktif',
+        'totalMitraNonAktif',
+        'totalMitra',
+        'totalKategori',
+        'kategori',
+        'totalLayananJasaPending'
+    ));
+    }
+
+    public function DetailApprovalLayananJasa($id)
+    {
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalKategori = Kategori::count();
+        $kategori = Kategori::all();
+        $totalLayananJasaPending = LayananJasa::where('status', 'pending')->count();
+
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'pending')->findOrFail($id);
+        return view('admin.DetailApprovalLayananJasa', compact('layananJasa', 'totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif','totalMitra','totalKategori','kategori','totalLayananJasaPending'));
     }
 
     public function approveLayananJasa($id)
@@ -251,7 +313,7 @@ class AdminController extends Controller
         $layananJasa->status = 'approved';
         $layananJasa->save();
 
-        return redirect()->back()->with('success', 'Layanan jasa berhasil disetujui.');
+        return redirect()->route('admin.approvalLayananJasa')->with('success', 'Layanan jasa berhasil disetujui.');
     }
 
     public function rejectLayananJasa($id)
@@ -260,7 +322,7 @@ class AdminController extends Controller
         $layananJasa->status = 'rejected';
         $layananJasa->save();
 
-        return redirect()->back()->with('success', 'Layanan jasa berhasil ditolak.');
+        return redirect()->route('admin.approvalLayananJasa')->with('success', 'Layanan jasa berhasil ditolak.');
     }
 
     public function kategoriMitra()

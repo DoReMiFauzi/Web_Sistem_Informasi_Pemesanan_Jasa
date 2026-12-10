@@ -163,39 +163,69 @@ tailwind.config = {
 
     <!-- Tab status + pencarian + filter -->
     <section class="flex flex-col gap-4 rounded-2xl bg-white p-4 shadow-sm shadow-slate-200/80 xl:flex-row xl:items-center" aria-label="Filter pengajuan">
-      <nav class="flex shrink-0 gap-1 self-start overflow-x-auto rounded-xl border border-brand-100 bg-brand-50 p-1.5 text-sm font-medium text-ink-600" aria-label="Status pengajuan">
-        <a href="#" aria-current="true" class="flex items-center gap-2.5 whitespace-nowrap rounded-lg bg-white px-5 py-2.5 font-semibold text-brand-700 shadow-sm">
-          Menunggu Konfirmasi <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">{{ $totalLayananJasaPending }}</span>
-        </a>
-        <a href="#" class="flex items-center gap-2.5 whitespace-nowrap rounded-lg px-5 py-2.5 hover:text-ink-900">
-          Disetujui <span class="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] text-ink-600">142</span>
-        </a>
-        <a href="#" class="flex items-center gap-2.5 whitespace-nowrap rounded-lg px-5 py-2.5 hover:text-ink-900">
-          Ditolak <span class="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] text-ink-600">8</span>
-        </a>
-      </nav>
 
-      <form action="#" method="GET" role="search" class="flex w-full flex-col gap-3 sm:flex-row xl:flex-1">
+    <form action="{{ route('admin.searchApprovalLayananJasa') }}" method="GET" role="search" class="flex w-full flex-col gap-3 sm:flex-row xl:flex-1">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center flex-1">
         <label for="search" class="sr-only">Cari pengajuan</label>
         <div class="relative flex-1">
-          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-          <input id="search" name="q" type="search" placeholder="Cari layanan, nama mitra, atau ID..."
-                 class="h-11 w-full rounded-lg border border-transparent bg-brand-50 pl-11 pr-4 text-sm placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari layanan, nama mitra, atau ID..."
+                class="h-11 w-full rounded-lg border border-transparent bg-brand-50 pl-11 pr-4 text-sm placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
         </div>
 
-        <label for="kategori" class="sr-only">Filter kategori</label>
-        <div class="relative sm:w-[190px]">
-          <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg></span>
-          <select id="kategori" name="kategori" class="h-11 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-11 pr-10 text-sm font-medium focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-            <option value="">Semua Kategori</option>
-            @foreach($kategori as $kategori)
-              <option value="{{ $kategori->id }}">{{ $kategori->nama_kategori }}</option>
-            @endforeach
-          </select>
-          <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
-        </div>
-        <button type="submit" class="sr-only">Terapkan</button>
-      </form>
+        <button type="submit"
+                class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+          <span>Cari</span>
+        </button>
+      </div>
+
+      {{-- Filter Kategori --}}
+      <label for="kategori" class="sr-only">Filter kategori</label>
+      <div class="relative sm:w-[190px]">
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+        </span>
+        <select id="kategori" name="kategori" class="h-11 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-11 pr-10 text-sm font-medium focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          <option value="">Semua Kategori</option>
+          @foreach($kategori as $kat)
+            <option value="{{ $kat->id }}" {{ (string) request('kategori') === (string) $kat->id ? 'selected' : '' }}>
+              {{ $kat->nama_kategori }}
+            </option>
+          @endforeach
+        </select>
+        <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-600">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      {{-- Filter Status --}}
+      <label for="status" class="sr-only">Filter Status</label>
+      <div class="relative sm:w-[190px]">
+        <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+        </span>
+        <select id="status" name="status" class="h-11 w-full appearance-none rounded-lg border border-transparent bg-brand-50 pl-11 pr-10 text-sm font-medium focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          <option value="" {{ request('status') === null || request('status') === '' ? 'selected' : '' }}>Semua Status</option>
+          <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
+          <option value="approved" {{ request('status') === 'approved' ? 'selected' : '' }}>Diterima</option>
+          <option value="rejected" {{ request('status') === 'rejected' ? 'selected' : '' }}>Ditolak</option>
+        </select>
+        <span class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-600">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </div>
+
+      <button type="submit" class="sr-only">Terapkan</button>
+    </form>
     </section>
 
     <!-- Tabel -->
@@ -240,17 +270,50 @@ tailwind.config = {
                 <p class="mt-0.5 text-xs text-ink-500">{{ $item->satuan->nama_satuan }}</p>
               </td>
               <td class="py-3 pl-3 pr-6">
-                <div class="flex items-center justify-end gap-2">
-                  <a href="#" aria-label="Detail Cuci AC Inverter Multi-Split" title="Detail" class="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-ink-600 hover:border-brand-500 hover:text-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></a>
-                  <form action="{{ route('admin.approveLayananJasa', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menyetujui layanan ini?');">
-                    @csrf
-                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Setujui</button>
-                  </form>
-                  
-                  <form action="{{ route('admin.rejectLayananJasa', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menolak layanan ini?');">
-                    @csrf
-                    <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Tolak</button>
-                  </form>
+                <div class="flex items-center justify-center gap-2">
+                  <a href="{{ route('admin.detailApprovalLayananJasa', $item->id) }}" aria-label="Detail" title="Detail"
+                    class="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 bg-white text-ink-600 hover:border-brand-500 hover:text-brand-700">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </a>
+
+                  @if($item->status === 'pending')
+                    <form action="{{ route('admin.approveLayananJasa', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menyetujui layanan ini?');">
+                      @csrf
+                      <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="m5 12 5 5 9-10"/>
+                        </svg>
+                        Setujui
+                      </button>
+                    </form>
+
+                    <form action="{{ route('admin.rejectLayananJasa', $item->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menolak layanan ini?');">
+                      @csrf
+                      <button type="submit" class="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-white px-3.5 py-2 text-xs font-semibold text-red-600 hover:bg-red-50">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M18 6 6 18M6 6l12 12"/>
+                        </svg>
+                        Tolak
+                      </button>
+                    </form>
+                  @elseif($item->status === 'approved')
+                    <span class="inline-flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-1.5 text-xs text-center font-semibold text-emerald-700">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 5 5 9-10"/>
+                      </svg>
+                      Layanan ini <br> telah disetujui
+                    </span>
+                  @elseif($item->status === 'rejected')
+                    <span class="inline-flex items-center gap-4 rounded-lg bg-red-50 px-3 py-1.5 text-xs text-center font-semibold text-red-700">
+                      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                      </svg>
+                      Layanan ini <br> telah ditolak
+                    </span>
+                  @endif
                 </div>
               </td>
             </tr>
