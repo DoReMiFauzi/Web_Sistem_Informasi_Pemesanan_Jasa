@@ -53,7 +53,7 @@ class CostumerController extends Controller
             $pesanan->status = 'pending';
             $pesanan->tanggal_pengerjaan = $request->input('tanggal_pengerjaan');
             $pesanan->jam_kedatangan = $request->input('jam_kedatangan');
-            $pesanan->catatan = $request->input('catatan');
+            $pesanan->catatan = $request->input('catatan') ?? 'Tidak Ada Catatan Tambahan';
         $pesanan->save();
         
         return redirect()->route('costumer.dashboard')->with('success', 'Pesanan berhasil dibuat!');
@@ -65,7 +65,7 @@ class CostumerController extends Controller
         $nama = Auth::user()->name;
         $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
         $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
-        $pesananSaya = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->get();
+        $pesananSaya = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->latest('updated_at')->get();
 
         return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif'));
     }
@@ -108,8 +108,9 @@ class CostumerController extends Controller
                 $pelanggan->no_telp = $request->no_telp;
                 $pelanggan->alamat = $request->alamat;
                 $pelanggan->save();
-
+                
                 if ($pelanggan->user) {
+                    $pelanggan->user->name = $request->nama_pelanggan;
                     $pelanggan->user->email = $request->email;
                     $pelanggan->user->save();
                 }

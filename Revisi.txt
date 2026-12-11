@@ -1,12 +1,10 @@
 1. Buat Fitur Berlangganan (Bisa Tambah 3 Jasa/Mitra)
 2. Buat Tampilan Berlangganan
 3. membuat verified akun berlangganan (centang biru)
-4. membuat filter,search,filter status data layanan jasa (admin)
 9. membuat fitur pilihan kategori layanan jasa (customer)
 11. membuat fitur status pesanan saya, bisa pindah pindah (customer)
 13. perbaiki fitur manajemen pesanan masuk, bisa pindah pindah (mitra)
 14. fitur pindah status manajween mitra (admin)
-15. perbaiki tampilan dashboard mitra harus sesuai aslinya (mitra)
 15. perbaiki fitur pilihan katalog jasa,bisa pindah (customer)
 16. perbaiki fitur search layanan jasa (customer)
     Sesuaikan Tampilan Detail Layanan Jasan (admin)

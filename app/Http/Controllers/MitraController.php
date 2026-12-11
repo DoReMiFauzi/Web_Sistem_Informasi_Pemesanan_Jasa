@@ -11,6 +11,7 @@ use App\Models\Satuan;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 
 class MitraController extends Controller
 {
@@ -19,21 +20,21 @@ class MitraController extends Controller
      */
     public function index()
     {
-        $nama = Auth::user()->name;
+        $nama = MitraProfile::where('user_id', Auth::id())->value('nama_mitra');
         $pesananMasuk = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
             ->where('status', 'pending')
             ->count();
         $pesananSelesai = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
-            ->where('status', 'pending')
+            ->where('status', 'selesai')
             ->get();
-        $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
-            ->where('status', 'pending')
-            ->count(); 
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
-        $pesananHariIni = Pesanan::where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+        $pesananHariIni = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->whereIn('status', ['pending', 'diterima', 'proses'])
             ->whereDate('tanggal_pengerjaan', now()->toDateString())
-            ->count();
-        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai','pesananBaru'));
+            ->latest('updated_at')->get();
+
+        $hariIni = Carbon::today()->format('d F Y');
+        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai', 'hariIni'));
     }
 
     public function katalogJasa()
@@ -172,6 +173,7 @@ class MitraController extends Controller
         $nama = Auth::user()->name;
         $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
         $pesanan = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->latest('updated_at')
             ->get();
         $pesananBaru = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
             ->where('status', 'pending')
@@ -274,8 +276,9 @@ class MitraController extends Controller
             $mitraProfile->deskripsi = $request->deskripsi;
             
             $mitraProfile->save();
-
+            
             if ($mitraProfile->user) {
+                $mitraProfile->user->name = $request->nama_mitra;
                 $mitraProfile->user->email = $request->email;
                 $mitraProfile->user->save();
             }

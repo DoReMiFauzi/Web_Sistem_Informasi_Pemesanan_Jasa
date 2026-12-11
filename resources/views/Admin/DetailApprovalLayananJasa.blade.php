@@ -259,25 +259,39 @@
           <div class="rounded-2xl border border-slate-200/70 bg-white p-6 shadow-sm shadow-slate-200/50">
             <h3 class="text-sm font-bold text-slate-800">Aksi Verifikasi</h3>
 
-            <div class="mt-4 space-y-3">
-              <!-- Form Konfirmasi Layanan -->
-              <form action="{{ route('admin.approveLayananJasa', $layananJasa->id ) }}" method="POST" onsubmit="return confirm('Yakin ingin menyetujui pengajuan layanan ini?')">
-                @csrf
-                <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-xs font-bold text-white shadow-sm shadow-blue-600/20 transition hover:bg-green-700">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                  Konfirmasi Layanan
-                </button>
-              </form>
+            @if ($layananJasa->status === 'pending')
+              <div class="mt-4 space-y-3">
+                <!-- Form Konfirmasi Layanan -->
+                <form action="{{ route('admin.approveLayananJasa', $layananJasa->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menyetujui pengajuan layanan ini?')">
+                  @csrf
+                  <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-xs font-bold text-white shadow-sm shadow-blue-600/20 transition hover:bg-green-700">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                    Konfirmasi Layanan
+                  </button>
+                </form>
 
-              <!-- Form Tolak Pengajuan -->
-              <form action="{{ route('admin.rejectLayananJasa', $layananJasa->id ) }}" method="POST" onsubmit="return confirm('Yakin ingin menolak pengajuan layanan ini?')">
-                @csrf
-                <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-4 py-3 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
-                  Tolak Pengajuan
-                </button>
-              </form>
-            </div>
+                <!-- Form Tolak Pengajuan -->
+                <form action="{{ route('admin.rejectLayananJasa', $layananJasa->id) }}" method="POST" onsubmit="return confirm('Yakin ingin menolak pengajuan layanan ini?')">
+                  @csrf
+                  <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 bg-rose-50/70 px-4 py-3 text-xs font-bold text-rose-600 transition hover:bg-rose-100">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                    Tolak Pengajuan
+                  </button>
+                </form>
+              </div>
+            @else
+              <div class="mt-4 flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-6 text-center">
+                <span class="grid h-12 w-12 place-items-center rounded-full bg-slate-200/80 text-slate-600">
+                  <!-- Ikon Gembok -->
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <p class="mt-3 text-xs font-semibold text-slate-700">anda telah memverifikasi pesanan ini</p>
+                <p class="mt-1 text-[11px] capitalize text-slate-500">Status saat ini: {{ $layananJasa->status }}</p>
+              </div>
+            @endif
           </div>
 
         </div>

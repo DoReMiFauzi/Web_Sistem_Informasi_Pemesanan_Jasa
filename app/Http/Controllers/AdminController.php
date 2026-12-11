@@ -303,7 +303,7 @@ class AdminController extends Controller
         $kategori = Kategori::all();
         $totalLayananJasaPending = LayananJasa::where('status', 'pending')->count();
 
-        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->where('status', 'pending')->findOrFail($id);
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])->findOrFail($id);
         return view('admin.DetailApprovalLayananJasa', compact('layananJasa', 'totalPelanggan', 'totalMitraAktif', 'totalMitraNonAktif','totalMitra','totalKategori','kategori','totalLayananJasaPending'));
     }
 
