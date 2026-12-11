@@ -46,7 +46,7 @@ class LoginController extends Controller
                     $request->session()->regenerateToken();
 
                     return back()->withErrors([
-                        'email' => 'Akun mitra Anda masih dalam proses verifikasi oleh Admin.',
+                        'email' => 'Akun mitra anda masih dalam proses verifikasi oleh Admin.',
                     ]);
                 }
 
@@ -57,7 +57,7 @@ class LoginController extends Controller
                     $request->session()->regenerateToken();
 
                     return back()->withErrors([
-                        'email' => 'Akun mitra Anda ditolak, hubungin admin untuk informasi lebih lanjut',
+                        'email' => 'Akun mitra anda ditolak, hubungin Admin untuk informasi lebih lanjut',
                     ]);
                 }
 
@@ -67,7 +67,7 @@ class LoginController extends Controller
                     $request->session()->regenerateToken();
 
                     return back()->withErrors([
-                        'email' => 'Akun mitra Anda diblokir, hubungi admin untuk informasi lebih lanjut',
+                        'email' => 'Akun mitra anda diblokir, hubungi Admin untuk informasi lebih lanjut',
                     ]);
                 }
             }
@@ -84,7 +84,7 @@ class LoginController extends Controller
                     $request->session()->regenerateToken();
 
                     return back()->withErrors([
-                        'email' => 'Akun anda diblokir admin, silakan aju banding hubungi admin.',
+                        'email' => 'Akun anda diblokir Admin, silakan aju banding hubungi Admin.',
                     ]);
                 }
             }

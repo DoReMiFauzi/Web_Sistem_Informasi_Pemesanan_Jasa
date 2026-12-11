@@ -197,6 +197,19 @@ class AdminController extends Controller
         return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile','totalLayananPending'));
     }
 
+    public function updateLanggananMitra(Request $request, $id)
+    {
+    $request->validate([
+        'status_langganan' => 'required|in:gratis,pro,bisnis',
+    ]);
+
+    $mitra = MitraProfile::findOrFail($id);
+    $mitra->status_langganan = $request->status_langganan;
+    $mitra->save();
+
+    return redirect()->back()->with('success', 'Status langganan mitra berhasil diperbarui.');
+    }
+
     
     public function DetailDataMitra($id)
     {

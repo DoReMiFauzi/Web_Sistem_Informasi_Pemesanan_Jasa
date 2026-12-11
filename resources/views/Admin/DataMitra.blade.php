@@ -230,7 +230,8 @@ tailwind.config = {
               <th scope="col" class="px-3 py-5">Nama Mitra /<br>Toko</th>
               <th scope="col" class="px-3 py-5">Email / Kontak</th>
               <th scope="col" class="px-3 py-5 text-center">Status</th>
-              <th scope="col" class="py-5 pl-3 text-center text-center">Aksi</th>
+              <th scope="col" class="px-3 py-5 text-center">Status Langganan</th>
+              <th scope="col" class="py-5 pl-3 text-center">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -251,8 +252,29 @@ tailwind.config = {
               @else
               <td class="px-3 text-center"><span class="inline-flex items-center gap-1 rounded-full bg-red-100 px-4 py-2 text-xs font-semibold leading-tight text-red-600"><svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>Diblokir</span></td>
               @endif
+
+              <!-- Kolom Dropdown Status Langganan -->
+              <td class="px-3 py-3">
+                <form action="{{ route('admin.updateLanggananMitra', $item->id) }}" method="POST" class="flex items-center justify-center gap-1.5">
+                  @csrf
+                  @method('PATCH')
+                  <select name="status_langganan" aria-label="Status Langganan" class="h-9 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-semibold text-ink-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+                    <option value="gratis" {{ ($item->status_langganan ?? 'gratis') === 'gratis' ? 'selected' : '' }}>Gratis</option>
+                    <option value="pro" {{ ($item->status_langganan ?? 'gratis') === 'pro' ? 'selected' : '' }}>Pro</option>
+                    <option value="bisnis" {{ ($item->status_langganan ?? 'gratis') === 'bisnis' ? 'selected' : '' }}>Bisnis</option>
+                  </select>
+                  <button type="submit" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-600 px-3 text-xs font-semibold text-white hover:bg-brand-700">
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                      <polyline points="17 21 17 13 7 13 7 21"/>
+                      <polyline points="7 3 7 8 15 8"/>
+                    </svg>
+                  </button>
+                </form>
+              </td>
+
               @if ($item->status === 'approved')
-              <td class="py-3 pl-3 pr-6">
+              <td class="py-3 px-3">
                   <div class="flex items-center justify-end gap-2">
                       <a href="{{ route('admin.detailDataMitra', $item->id)  }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-ink-900 hover:border-brand-500 hover:text-brand-700"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Detail</a>
                       <form action="{{ route('admin.blokirAkunMitra', $item->id) }}" method="POST" onsubmit="return confirm('Apakah Anda Yakin Ingin Memblokir Akun Tersebut')">
@@ -280,7 +302,7 @@ tailwind.config = {
             </tr>
             @empty
               <tr>
-                <td colspan="4" class="px-6 py-10 text-center text-sm text-ink-500">Tidak ada data yang cocok.</td>
+                <td colspan="5" class="px-6 py-10 text-center text-sm text-ink-500">Tidak ada data yang cocok.</td>
               </tr>
             @endforelse
           </tbody>

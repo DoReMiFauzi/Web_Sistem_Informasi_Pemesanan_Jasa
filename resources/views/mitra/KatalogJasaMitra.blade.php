@@ -68,6 +68,10 @@ tailwind.config = {
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3c0 1.7 1.3 3 3 3s3-1.3 3-3M9 20v-5h6v5"/></svg>
       Profil Toko
     </a>
+    <a href="{{ route('mitra.paketLangganan') }}" class="mt-2 flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium text-slate-300 hover:bg-side-hover hover:text-white">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    Paket Langganan
+    </a>
   </nav>
 
   <form action="{{ route('mitra.logout') }}" method="POST" class="p-4 pb-6">
@@ -114,6 +118,20 @@ tailwind.config = {
       <p class="mt-1 text-[13px] text-ink-600">Kelola daftar layanan jasa, tarif harga, estimasi durasi, dan status ketersediaan layanan</p>
     </div>
 
+    @php
+        $mitra = Auth::user()->mitraProfile ?? null;
+        $statusLangganan = $mitra->status_langganan ?? 'gratis';
+
+        $batasJasa = match ($statusLangganan) {
+            'gratis' => 1,
+            'pro'    => 3,
+            'bisnis' => null, // unlimited
+            default  => 1,
+        };
+
+        $kuotaHabis = !is_null($batasJasa) && ($totalLayananJasa >= $batasJasa);
+    @endphp
+
     <!-- Ringkasan + tombol tambah -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <article class="flex w-full max-w-[385px] items-center justify-between rounded-2xl border border-slate-100 bg-white p-6 shadow-sm shadow-slate-200/80">
@@ -126,11 +144,25 @@ tailwind.config = {
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20M10 13v2h4v-2"/></svg>
         </span>
       </article>
-      
-      <a href="{{ route('mitra.tambahKatalogJasaView') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-mitra-500 px-6 py-3 text-[15px] font-semibold text-white shadow-md shadow-mitra-500/30 transition hover:bg-mitra-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mitra-500">
-        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-        Tambah Jasa Baru
-      </a>
+
+      @if ($kuotaHabis)
+        <button
+          type="button" onclick="alert('Batas tambah jasa telah habis, upgarade akun anda agar bisa menambah jasa')"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-slate-300 px-6 py-3 text-[13px] font-semibold text-slate-600 opacity-80">
+          <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Batas tambah jasa anda telah habis
+        </button>
+      @else
+        <a
+          href="{{ route('mitra.tambahKatalogJasaView') }}"
+          class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-mitra-500 px-6 py-3 text-[15px] font-semibold text-white shadow-md shadow-mitra-500/30 transition hover:bg-mitra-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mitra-500">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Jasa Baru
+        </a>
+      @endif
     </div>
 
     <!-- Daftar layanan -->

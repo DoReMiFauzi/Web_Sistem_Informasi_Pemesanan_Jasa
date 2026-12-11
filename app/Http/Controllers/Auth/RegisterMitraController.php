@@ -27,9 +27,6 @@ class RegisterMitraController extends Controller
             'alamat' => ['nullable', 'string', 'max:255'],
             'NIK' => ['required', 'string', 'max:255', 'unique:mitra_profiles,NIK'],
             'foto_ktp' => ['required', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'deskripsi' => ['nullable', 'string'],
-            'jam_operasional_buka' => ['nullable', 'string'],
-            'jam_operasional_tutup' => ['nullable', 'string'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'no_telp' => ['required', 'string', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8'],
@@ -47,6 +44,7 @@ class RegisterMitraController extends Controller
         $mitraProfile = MitraProfile::create([
             'user_id' => $user->id,
             'nama_mitra' => $request->nama_mitra,
+            'status_langganan' => 'gratis',
             'status' => 'pending', // Set status awal sebagai pending
             'nama_usaha' => $request->nama_usaha,
             'no_telp' => $request->no_telp,

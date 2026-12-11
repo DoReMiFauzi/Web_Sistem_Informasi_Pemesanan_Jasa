@@ -14,6 +14,7 @@ class MitraProfile extends Model
     protected $fillable = [
         'user_id',
         'nama_mitra',
+        'status_langganan',
         'status',
         'nama_usaha',
         'no_telp',

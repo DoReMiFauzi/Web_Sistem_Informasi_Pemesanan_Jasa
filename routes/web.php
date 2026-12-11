@@ -25,6 +25,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
     // Page Approval Mitra
     Route::get('/admin/approval-mitra', [AdminController::class, 'ApprovalMitra'])->name('admin.approvalMitra');
+    Route::patch('/admin/data-mitra/{id}/langganan', [AdminController::class, 'updateLanggananMitra'])->name('admin.updateLanggananMitra');
     Route::get('/admin/approval-mitra/detail/{id}', [AdminController::class, 'DetailApprovalMitra'])->name('admin.detailApprovalMitra');
     Route::post('/admin/approve-mitra/{id}', [AdminController::class, 'approveMitra'])->name('admin.approveMitra');
     Route::get('/admin/approval-mitra/search', [AdminController::class, 'SearchMitra'])->name('admin.searchDataMitra');
@@ -100,10 +101,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::post('/mitra/pesanan-masuk/{id}/selesaikan', [MitraController::class, 'selesaikanPesanan'])->name('mitra.selesaikanPesanan');
 
         Route::get('/mitra/profile-mitra', [MitraController::class, 'profileMitraJasaView'])->name('mitra.profileMitraJasa');
-
         Route::get('/mitra/profile-mitra-edit/{id}', [MitraController::class, 'EditProfileMitraJasaView'])->name('mitra.editProfileMitraJasa');
         Route::put('/mitra/profile-mitra-update/{id}', [MitraController::class, 'updateProfileMitraJasa'])->name('mitra.updateProfileMitraJasa');
-    
+        
+        Route::get('/mitra/paketLangganan', [MitraController::class, 'paketLangganan'])->name('mitra.paketLangganan');
+
         Route::post('/mitra/logout', [MitraController::class, 'logout'])->name('mitra.logout');
 
 });

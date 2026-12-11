@@ -168,7 +168,14 @@ tailwind.config = {
             </div>
           <div class="flex flex-1 flex-col p-4">
             <h3 class="font-display text-[17px] font-semibold leading-snug">{{ $jasa->nama_layanan }}</h3>
-            <p class="mt-2 text-[13px] font-bold">{{ $jasa->mitra->nama_usaha }}</p>
+            <span class="flex mt-2 text-[13px] font-bold gap-1">{{ $jasa->mitra->nama_usaha }}
+              @if ($jasa->mitra->status_langganan === 'pro' ||$jasa->mitra->status_langganan === 'pro' )
+              <svg class="h-4 w-4 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="currentColor" title="Mitra Berlangganan">
+                <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.79-3.99-4-3.99-.495 0-.965.084-1.4.238C14.55 2.475 13.18 1.6 11.6 1.6c-1.58 0-2.95.875-3.6 2.148-.435-.154-.905-.238-1.4-.238-2.21 0-3.99 1.79-3.99 4 0 .495.084.965.238 1.4C1.575 9.55.7 10.92.7 12.5c0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.79 3.99 4 3.99.495 0 .965-.084 1.4-.238 1.05 1.273 2.42 2.148 4 2.148 1.58 0 2.95-.875 3.6-2.148.435.154.905.238 1.4.238 2.21 0 3.99-1.79 3.99-4 0-.495-.084-.965-.238-1.4 1.273-1.05 2.148-2.42 2.148-4z"/>
+                <path d="m9.8 17.3-4.2-4.2 1.4-1.4 2.8 2.8 7.4-7.4 1.4 1.4-8.8 8.8z" fill="#ffffff"/>
+              </svg>
+              @endif
+            </span> 
             <p class="mt-1 flex items-center gap-1 text-[13px] text-ink-600">
               <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>{{ $jasa->mitra->alamat ?? 'Alamat belum tersedia' }}
             </p>

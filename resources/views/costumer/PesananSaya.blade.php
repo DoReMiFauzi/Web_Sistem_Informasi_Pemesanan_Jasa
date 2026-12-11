@@ -160,7 +160,17 @@ tailwind.config = {
                   <span class="rounded bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand-700">{{ $pesanan->kategori->nama_kategori }}</span>
                 </p>
                 <h2 class="mt-1.5 font-display text-[22px] font-bold leading-snug">{{ $pesanan->layananJasa->nama_layanan }}</h2>
-                <p class="mt-1 text-sm font-bold">{{ $pesanan->layananJasa->mitra->nama_usaha }}</p>
+                <p class="mt-1 text-sm font-bold">
+                  <span class="flex gap-1">
+                  {{ $pesanan->layananJasa->mitra->nama_usaha }}
+                    @if ($pesanan->layananJasa->mitra->status_langganan === 'pro' || $pesanan->$layananJasa->mitra->status_langganan === 'pro' )
+                    <svg class="h-4 w-4 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="currentColor" title="Mitra Berlangganan">
+                      <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.79-3.99-4-3.99-.495 0-.965.084-1.4.238C14.55 2.475 13.18 1.6 11.6 1.6c-1.58 0-2.95.875-3.6 2.148-.435-.154-.905-.238-1.4-.238-2.21 0-3.99 1.79-3.99 4 0 .495.084.965.238 1.4C1.575 9.55.7 10.92.7 12.5c0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.79 3.99 4 3.99.495 0 .965-.084 1.4-.238 1.05 1.273 2.42 2.148 4 2.148 1.58 0 2.95-.875 3.6-2.148.435.154.905.238 1.4.238 2.21 0 3.99-1.79 3.99-4 0-.495-.084-.965-.238-1.4 1.273-1.05 2.148-2.42 2.148-4z"/>
+                      <path d="m9.8 17.3-4.2-4.2 1.4-1.4 2.8 2.8 7.4-7.4 1.4 1.4-8.8 8.8z" fill="#ffffff"/>
+                    </svg>
+                    @endif
+                  </p>
+                </span>
                 <p class="mt-3 flex items-center gap-2.5 rounded-lg border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-600"><span class="shrink-0"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><strong class="text-ink-900">Catatan:</strong> {{ $pesanan->catatan }}</span></p>
               </div>
             </div>

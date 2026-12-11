@@ -32,9 +32,10 @@ class MitraController extends Controller
             ->whereIn('status', ['pending', 'diterima', 'proses'])
             ->whereDate('tanggal_pengerjaan', now()->toDateString())
             ->latest('updated_at')->get();
-
+        $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
+        
         $hariIni = Carbon::today()->format('d F Y');
-        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai', 'hariIni'));
+        return view('mitra.dashboard', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai','mitraProfile', 'hariIni'));
     }
 
     public function katalogJasa()
@@ -85,28 +86,31 @@ class MitraController extends Controller
 
     public function TambahKatalogJasa(Request $request)
     {
-        
+        $statusLangganan = MitraProfile::where('user_id', Auth::id())->value('status_langganan') ?? 'gratis';
+
         $request->validate([
             'nama_layanan' => 'required|string|max:255',
-            'kategori' => 'required|exists:kategori,id',
-            'harga' => 'required|numeric|min:0',
-            'deskripsi' => 'nullable|string',
-            'satuan' => 'required|exists:satuan,id',
+            'kategori'     => 'required|exists:kategori,id',
+            'harga'        => 'required|numeric|min:0',
+            'deskripsi'    => 'nullable|string',
+            'satuan'       => 'required|exists:satuan,id',
             'foto_layanan' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-            ]);
-            
+        ]);
+
         $tarifClean = str_replace('.', '', $request->harga);
+        $statusJasa = $statusLangganan === 'bisnis' ? 'approved' : 'pending';
 
         LayananJasa::create([
-            'status' => 'pending',
+            'status'       => $statusJasa,
             'nama_layanan' => $request->nama_layanan,
-            'kategori_id' => $request->kategori,
-            'harga' => $tarifClean,
-            'deskripsi' => $request->deskripsi,
-            'status' => 'pending',
-            'satuan_id' => $request->satuan,
-            'foto_layanan' => $request->file('foto_layanan') ? $request->file('foto_layanan')->store('foto_layanan', 'public') : null,
-            'mitra_id' => MitraProfile::where('user_id', Auth::id())->value('id'),
+            'kategori_id'  => $request->kategori,
+            'harga'        => $tarifClean,
+            'deskripsi'    => $request->deskripsi,
+            'satuan_id'    => $request->satuan,
+            'foto_layanan' => $request->file('foto_layanan')
+                ? $request->file('foto_layanan')->store('foto_layanan', 'public')
+                : null,
+            'mitra_id'     => MitraProfile::where('user_id', Auth::id())->value('id'),
         ]);
 
         return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil ditambahkan.');
@@ -286,6 +290,25 @@ class MitraController extends Controller
 
         return redirect()->route('mitra.profileMitraJasa')->with('success', 'Profile Anda Berhasil Diedit');
 
+    }
+
+    public function paketLangganan()
+    {
+        $nama = MitraProfile::where('user_id', Auth::id())->value('nama_mitra');
+        $pesananMasuk = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'pending')
+            ->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->where('status', 'selesai')
+            ->get();
+        $namaUsaha = MitraProfile::where('user_id', Auth::id())->value('nama_usaha');
+        $pesananHariIni = Pesanan::with(['layananJasa', 'pelanggan', 'kategori'])->where('mitra_id', MitraProfile::where('user_id', Auth::id())->value('id'))
+            ->whereIn('status', ['pending', 'diterima', 'proses'])
+            ->whereDate('tanggal_pengerjaan', now()->toDateString())
+            ->latest('updated_at')->get();
+        $mitraProfile = MitraProfile::where('user_id', Auth::id())->first();
+
+        return view('mitra.PaketLangganan', compact('nama', 'namaUsaha', 'pesananMasuk', 'pesananHariIni', 'pesananSelesai','mitraProfile'));
     }
 
         // Fungsi Logout
