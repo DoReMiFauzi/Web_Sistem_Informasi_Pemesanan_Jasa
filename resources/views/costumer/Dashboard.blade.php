@@ -25,7 +25,7 @@ tailwind.config = {
 }
 </script>
 <style>
-  .no-scrollbar::-webkit-scrollbar { display: none; }
+  ::-webkit-scrollbar { display: none; }
   .no-scrollbar { scrollbar-width: none; }
 </style>
 </head>
@@ -145,15 +145,32 @@ tailwind.config = {
         </div>
       </div>
 
-      <!-- Chip kategori -->
-      <div id="chips" class="no-scrollbar -mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0" role="group" aria-label="Kategori jasa">
-        <button type="button" data-cat="semua" aria-pressed="true" class="chip shrink-0 rounded-full bg-brand-500 px-4 py-2.5 text-[13px] font-semibold text-white">Semua Jasa</button>
-        @foreach ($kategori as $k)
-        <button type="button" data-cat="{{ $k->id }}" aria-pressed="false" class="chip shrink-0 rounded-full bg-white px-4 py-2.5 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 hover:bg-brand-50">{{ $k->nama_kategori }}</button>
-        @endforeach
+      <!-- Dropdown Filter Kategori -->
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <label for="filter-kategori" class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-600">
+            Kategori:
+          </label>
+          <div class="relative w-full min-w-[200px] sm:w-[230px]">
+            <select
+              id="filter-kategori"
+              name="kategori"
+              aria-label="Filter kategori jasa"
+              class="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-4 pr-9 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
+            >
+              <option value="">Semua Jasa</option>
+              @foreach ($kategori as $k)
+                <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
+              @endforeach
+            </select>
+            <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </div>
+        </div>
       </div>
 
-      <!-- Kartu layanan -->
+<!-- Kartu layanan -->
       <div id="grid" class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
 
         @forelse ($layananJasa as $jasa)
@@ -169,7 +186,7 @@ tailwind.config = {
           <div class="flex flex-1 flex-col p-4">
             <h3 class="font-display text-[17px] font-semibold leading-snug">{{ $jasa->nama_layanan }}</h3>
             <span class="flex mt-2 text-[13px] font-bold gap-1">{{ $jasa->mitra->nama_usaha }}
-              @if ($jasa->mitra->status_langganan === 'pro' ||$jasa->mitra->status_langganan === 'pro' )
+              @if ($jasa->mitra->status_langganan === 'pro' || $jasa->mitra->status_langganan === 'bisnis')
               <svg class="h-4 w-4 shrink-0 text-blue-500" viewBox="0 0 24 24" fill="currentColor" title="Mitra Berlangganan">
                 <path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.79-3.99-4-3.99-.495 0-.965.084-1.4.238C14.55 2.475 13.18 1.6 11.6 1.6c-1.58 0-2.95.875-3.6 2.148-.435-.154-.905-.238-1.4-.238-2.21 0-3.99 1.79-3.99 4 0 .495.084.965.238 1.4C1.575 9.55.7 10.92.7 12.5c0 1.58.875 2.95 2.148 3.6-.154.435-.238.905-.238 1.4 0 2.21 1.79 3.99 4 3.99.495 0 .965-.084 1.4-.238 1.05 1.273 2.42 2.148 4 2.148 1.58 0 2.95-.875 3.6-2.148.435.154.905.238 1.4.238 2.21 0 3.99-1.79 3.99-4 0-.495-.084-.965-.238-1.4 1.273-1.05 2.148-2.42 2.148-4z"/>
                 <path d="m9.8 17.3-4.2-4.2 1.4-1.4 2.8 2.8 7.4-7.4 1.4 1.4-8.8 8.8z" fill="#ffffff"/>
@@ -190,7 +207,17 @@ tailwind.config = {
           </div>
         </article>
         @empty
-
+        <div class="col-span-full flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white px-6 py-12 text-center shadow-sm shadow-slate-200/80">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-brand-50 text-brand-600">
+            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5"/>
+            </svg>
+          </span>
+          <h3 class="mt-3.5 font-display text-base font-bold text-ink-900">Belum Ada Layanan Jasa</h3>
+          <p class="mt-1 max-w-sm text-xs leading-relaxed text-ink-500">
+            Saat ini belum ada layanan jasa yang tersedia. Coba periksa kembali nanti atau ubah kata kunci pencarian.
+          </p>
+        </div>
         @endforelse
       </div>
 

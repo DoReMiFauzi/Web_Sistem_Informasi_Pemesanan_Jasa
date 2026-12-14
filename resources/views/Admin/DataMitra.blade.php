@@ -175,11 +175,12 @@ tailwind.config = {
 <!-- Pencarian + filter + aksi -->
 <section class="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-4 shadow-sm shadow-slate-200/80 lg:flex-row lg:items-center" aria-label="Pencarian dan filter">
 
-  <form method="GET" role="search" class="flex w-full items-center gap-2 lg:flex-1">
+  <form action="{{ route('admin.searchDataMitra') }}" method="GET" role="search" class="flex w-full items-center gap-2 lg:flex-1">
+    @csrf
     <label for="search" class="sr-only">Cari mitra</label>
     <div class="relative flex-1">
       <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" name="q" type="search" placeholder="Cari nama mitra, nama toko, nomor WhatsApp..."
+      <input id="search" name="q" value="{{ request('q') }}" type="search" placeholder="Cari nama mitra, nama toko, nomor WhatsApp..."
              class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
     </div>
 
@@ -190,13 +191,16 @@ tailwind.config = {
   </form>
 
   <nav class="flex gap-1 self-start overflow-x-auto rounded-full border border-slate-100 bg-slate-50 p-1 text-xs font-semibold text-ink-600" aria-label="Filter status">
-    <a href="?" aria-current="true" class="flex items-center gap-2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-ink-900 shadow-sm">
+    <a href="{{ route('admin.dataMitra') }}" aria-current="true" 
+         class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == null ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
       Semua <span class="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] text-brand-700">{{ $totalMitra }}</span>
     </a>
-    <a href="?status=approved" class="flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 hover:text-ink-900">
+    <a href="{{ route('admin.filterDataMitra', ['status' => 'approved']) }}" 
+       class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == 'approved' ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
       <span class="h-2 w-2 rounded-full bg-emerald-500"></span>Aktif <span class="text-ink-500">{{ $totalMitraAktif }}</span>
     </a>
-    <a href="?status=rejected" class="flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 hover:text-ink-900">
+    <a href="{{ route('admin.filterDataMitra', ['status' => 'blokir']) }}"
+      class="flex items-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 {{ request('status') == 'blokir' ? 'bg-white text-ink-900 shadow-sm' : 'hover:text-ink-900' }}">
       <span class="h-2 w-2 rounded-full bg-red-500"></span>Diblokir <span class="text-ink-500">{{ $totalMitraDiblokir }}</span>
     </a>
   </nav>
@@ -302,7 +306,7 @@ tailwind.config = {
             </tr>
             @empty
               <tr>
-                <td colspan="5" class="px-6 py-10 text-center text-sm text-ink-500">Tidak ada data yang cocok.</td>
+                <td colspan="6" class="px-6 py-10 text-center text-sm text-ink-500">Tidak ada data yang cocok.</td>
               </tr>
             @endforelse
           </tbody>

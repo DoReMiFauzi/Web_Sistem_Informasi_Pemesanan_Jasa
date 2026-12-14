@@ -197,6 +197,45 @@ class AdminController extends Controller
         return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile','totalLayananPending'));
     }
 
+    public function searchDataMitra(Request $request){
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
+        $totalKategori = Kategori::count();
+        $totalLayananPending = LayananJasa::where('status', 'pending')->count();
+
+        $q = $request->q;
+        
+        $mitraProfile = MitraProfile::with('user')->where('nama_mitra', 'like', "%$q%")
+                ->orWhereHas('user', fn($u) => $u->where('email', 'like', "%$q%") )
+                ->orWhere('no_telp', 'like', "%$q%")
+                ->orWhere('nama_usaha', 'like', "%$q%")
+                ->get();
+        
+        return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile','totalLayananPending'));
+    }
+
+    public function filterDataMitra(Request $request){
+        $query = MitraProfile::with('user');
+
+        if ($request->has('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $totalMitra = MitraProfile::where('status', 'approved')->orWhere('status', 'blokir')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraDiblokir = MitraProfile::where('status', 'blokir')->count();
+        $mitraProfile = $query->get();
+        $totalKategori = Kategori::count();
+        $totalLayananPending = LayananJasa::where('status', 'pending')->count();
+
+        return view('admin.DataMitra',compact('totalMitra','totalMitraNonAktif','totalKategori','totalPelanggan','totalMitraAktif','totalMitraDiblokir','mitraProfile','totalLayananPending'));
+    }
+
     public function updateLanggananMitra(Request $request, $id)
     {
     $request->validate([

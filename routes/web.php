@@ -28,7 +28,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::patch('/admin/data-mitra/{id}/langganan', [AdminController::class, 'updateLanggananMitra'])->name('admin.updateLanggananMitra');
     Route::get('/admin/approval-mitra/detail/{id}', [AdminController::class, 'DetailApprovalMitra'])->name('admin.detailApprovalMitra');
     Route::post('/admin/approve-mitra/{id}', [AdminController::class, 'approveMitra'])->name('admin.approveMitra');
-    Route::get('/admin/approval-mitra/search', [AdminController::class, 'SearchMitra'])->name('admin.searchDataMitra');
+    Route::get('/admin/approval-mitra/search', [AdminController::class, 'SearchMitra'])->name('admin.searchMitra');
     Route::post('/admin/reject-mitra/{id}', [AdminController::class, 'rejectMitra'])->name('admin.rejectMitra');
     
     // Page Data Pelanggan
@@ -42,6 +42,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     
     // page Data Mitra
     Route::get('/admin/data-mitra', [AdminController::class, 'dataMitra'])->name('admin.dataMitra');
+    Route::get('/admin/data-mitra/search', [AdminController::class, 'searchDataMitra'])->name('admin.searchDataMitra');
+    Route::get('/admin/data-mitra/status', [AdminController::class, 'filterDataMitra'])->name('admin.filterDataMitra');
     Route::post('/admin/data-mitra/blokir/{id}', [AdminController::class, 'blokirAkunMitra'])->name('admin.blokirAkunMitra');
     Route::post('/admin/data-mitra/pulihkan/{id}', [AdminController::class, 'pulihkanAkunMitra'])->name('admin.pulihkanAkunMitra');
     Route::delete('/admin/data-mitra/hapus/{id}', [AdminController::class, 'hapusAkunMitra'])->name('admin.hapusAkunMitra');
@@ -92,8 +94,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         Route::put('/mitra/edit-katalog-jasa/{id}', [MitraController::class, 'EditKatalogJasa'])->name('mitra.editKatalogJasa');
         Route::post('/mitra/tambah-katalog-jasa/post', [MitraController::class, 'TambahKatalogJasa'])->name('mitra.tambahKatalogJasa');
         Route::delete('/mitra/katalog-jasa/hapus/{id}', [MitraController::class, 'HapusKatalogJasa'])->name('mitra.hapusKatalogJasa');
-
+        
         Route::get('/mitra/pesanan-masuk', [MitraController::class, 'pesananMasuk'])->name('mitra.pesananMasuk');
+        Route::get('/mitra/pesanan-masuk/search', [MitraController::class, 'searchPesananMasuk'])->name('mitra.searchPesananMasuk');
+        Route::get('/mitra/pesanan-masuk/filter', [MitraController::class, 'filterPesananMasuk'])->name('mitra.filterPesananMasuk');
         Route::post('mitra/pesanan-masuk/{id}/tolak', [MitraController::class, 'tolakPesanan'])->name('mitra.tolakPesanan');
         Route::delete('mitra/pesanan-masuk/{id}/hapus', [MitraController::class, 'hapusPesanan'])->name('mitra.hapusPesanan');
         Route::post('mitra/pesanan-masuk/{id}/terima', [MitraController::class, 'terimaPesanan'])->name('mitra.terimaPesanan');

@@ -1,22 +1,3 @@
 9. membuat fitur pilihan kategori layanan jasa (customer)
-11. membuat fitur status pesanan saya, bisa pindah pindah (customer)
-13. perbaiki fitur manajemen pesanan masuk, bisa pindah pindah (mitra)
-14. fitur pindah status manajween mitra (admin)
-15. perbaiki fitur pilihan katalog jasa,bisa pindah (customer)
 16. perbaiki fitur search layanan jasa (customer)
-    Sesuaikan Tampilan Detail Layanan Jasan (admin)
-
-    Benefit Langganan = 
-    Gratis = [
-        1 layanan Jasa
-    ]
-    pro = [
-        3 layanan Jasa
-        verified / centang biru
-    ]
-    pro = [
-        bebas layanan Jasa
-        verified / centang biru
-        layanan jasa otomatis acc admin
-        layanan jasa mudah di cari
-    ]
+11. membuat fitur status pesanan saya, bisa pindah pindah (customer)

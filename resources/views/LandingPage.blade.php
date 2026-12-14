@@ -221,13 +221,6 @@ tailwind.config = {
     </details>
     <details class="group rounded-2xl bg-white px-5 shadow-lg shadow-slate-200/70">
       <summary class="flex cursor-pointer items-center justify-between py-4 font-display text-[15px] font-bold">
-        Bagaimana cara klaim garansi servis 30 hari jika ada kendala?
-        <svg class="chev h-4 w-4 shrink-0 text-ink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <p class="pb-5 text-sm leading-relaxed text-ink-600">Buka riwayat pesanan, pilih pekerjaan yang bermasalah, lalu ajukan klaim garansi. Tim kami akan menjadwalkan kunjungan ulang tanpa biaya selama masih dalam masa 30 hari.</p>
-    </details>
-    <details class="group rounded-2xl bg-white px-5 shadow-lg shadow-slate-200/70">
-      <summary class="flex cursor-pointer items-center justify-between py-4 font-display text-[15px] font-bold">
         Apakah teknisi yang datang aman dan bersertifikat?
         <svg class="chev h-4 w-4 shrink-0 text-ink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </summary>
@@ -272,13 +265,13 @@ tailwind.config = {
         <h4 class="font-display text-sm font-bold text-white">Kontak &amp; Legal</h4>
         <ul class="mt-4 space-y-2.5 text-xs text-slate-400">
           <li>support@sipjasa.id</li>
-          <li>+62 (021) 8089-2345</li>
+          <li>+62 819-3633-9561</li>
         </ul>
         <div class="mt-4 flex gap-2">
           <a href="mailto:support@sipjasa.id" aria-label="Email" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-white/20">
             <svg class="h-3.5 w-3.5" style="height:14px;width:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
           </a>
-          <a href="tel:+62180892345" aria-label="Telepon" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+          <a href="tel:+6281936339561" aria-label="Telepon" class="grid h-8 w-8 place-items-center rounded-full bg-white/10 hover:bg-white/20">
             <svg style="height:14px;width:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
           </a>
         </div>
