@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+  ::-webkit-scrollbar{
+    display: none;
+  }
+</style>
 <script>
 tailwind.config = {
   theme: {
@@ -98,12 +103,29 @@ tailwind.config = {
       <p class="mt-1 font-display text-base font-bold">Pesanan Saya</p>
     </div>
 
-    <form action="#" method="GET" role="search" class="relative mx-auto w-full max-w-[494px]">
-      <label for="search" class="sr-only">Cari pesanan</label>
-      <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
-      <input id="search" name="q" type="search" placeholder="Cari no. pesanan, nama mitra jasa..."
-             class="h-10 w-full rounded-full border border-brand-100 bg-brand-50 pl-11 pr-4 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-    </form>
+    <form action="{{ route('costumer.searchPesananSaya') }}" method="GET" role="search" class="relative mx-auto flex w-full max-w-[540px] items-center gap-2">
+          @if (request()->filled('status'))
+            <input type="hidden" name="status" value="{{ request('status') }}">
+          @endif
+
+          <div class="relative flex-1">
+            <label for="search" class="sr-only">Cari pesanan</label>
+            <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-600">
+              <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+            </span>
+            <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari no. pesanan, nama mitra jasa..."
+                  class="h-10 w-full rounded-full border border-brand-100 bg-brand-50 pl-11 pr-4 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          </div>
+
+        <button type="submit" aria-label="Cari"
+                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-500 text-white transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+        </form>
 
     <div class="flex shrink-0 items-center gap-3 sm:border-l sm:border-slate-200 sm:pl-5">
       <span class="hidden text-xs font-bold sm:block">{{ $pelanggan->nama_pelanggan }}</span>
@@ -122,14 +144,33 @@ tailwind.config = {
     </div>
 
     <!-- Tab status -->
-    <nav aria-label="Status pesanan" class="mt-6 flex items-end overflow-x-auto border-b border-slate-200">
-        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Semua</a>
-        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Menunggu Konfirmasi</a>
-        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Diterima</a>
-        <a href="#" aria-current="page" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-brand-500 px-4 pb-3 text-lg font-semibold text-brand-600">Sedang Dikerjakan <span class="grid h-5 min-w-5 place-items-center rounded-full bg-brand-700 px-1.5 text-[11px] font-bold text-white">1</span></a>
-        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Selesai <span class="rounded-full bg-indigo-100 px-2 py-0.5 font-mono text-[11px] text-ink-600">14</span></a>
-        <a href="#" class="flex items-center gap-2 whitespace-nowrap border-b-[3px] border-transparent px-4 pb-3 text-[13px] font-semibold text-ink-900 hover:text-brand-700">Dibatalkan</a>
-        </nav>
+    <nav aria-label="Status pesanan" class="mt-6 flex items-end gap-1 overflow-x-auto shadow-[inset_0_-1px_0_0_#e2e8f0] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <a href="{{ route('costumer.filterPesananSaya') }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == null ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Semua
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == null ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananSemua }}</span>
+      </a>
+      <a href="{{ route('costumer.filterPesananSaya', ['status' => 'pending']) }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == 'pending' ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Menunggu Konfirmasi
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == 'pending' ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananPending }}</span>
+      </a>
+      <a href="{{ route('costumer.filterPesananSaya', ['status' => 'diterima']) }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == 'diterima' ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Diterima
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == 'diterima' ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananDiterima }}</span>
+      </a>
+      <!-- Tab aktif -->
+      <a href="{{ route('costumer.filterPesananSaya', ['status' => 'proses']) }}" aria-current="page" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == 'proses' ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Sedang Dikerjakan
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == 'proses' ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananProses }}</span>
+      </a>
+      <a href="{{ route('costumer.filterPesananSaya', ['status' => 'selesai']) }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == 'selesai' ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Selesai
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == 'selesai' ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananSelesai }}</span>
+      </a>
+      <a href="{{ route('costumer.filterPesananSaya', ['status' => 'dibatalkan']) }}" class="flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px]  {{ request('status') == 'dibatalkan' ? 'border-brand-500 px-4 py-3 text-sm font-bold text-brand-600' : 'border-transparent px-4 py-3 text-sm font-semibold text-ink-600 transition hover:border-slate-300 hover:text-ink-900' }} focus-visible:rounded-t-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-500">
+        Dibatalkan
+        <span class="inline-grid h-5 min-w-5 place-items-center rounded-full {{ request('status') == 'dibatalkan' ? 'bg-brand-500 px-1.5 text-[11px] font-bold tabular-nums text-white' : 'bg-slate-100 px-1.5 text-[11px] font-bold tabular-nums text-ink-600' }}">{{ $pesananDibatalkan }}</span>
+      </a>
+    </nav>
 
     <div class="mt-6 space-y-6">
 
@@ -169,8 +210,8 @@ tailwind.config = {
                       <path d="m9.8 17.3-4.2-4.2 1.4-1.4 2.8 2.8 7.4-7.4 1.4 1.4-8.8 8.8z" fill="#ffffff"/>
                     </svg>
                     @endif
-                  </p>
-                </span>
+                  </span>
+                </p>
                 <p class="mt-3 flex items-center gap-2.5 rounded-lg border border-brand-100 bg-brand-50 px-3.5 py-2.5 text-[13px] text-ink-600"><span class="shrink-0"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><strong class="text-ink-900">Catatan:</strong> {{ $pesanan->catatan }}</span></p>
               </div>
             </div>
@@ -197,7 +238,6 @@ tailwind.config = {
                 <span class="absolute left-0 top-[44px] h-1 w-[0%] rounded-full bg-emerald-800" aria-hidden="true"></span>
 
                 <ol class="relative grid grid-cols-4 text-center">
-                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
                   <li>
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -208,10 +248,7 @@ tailwind.config = {
                     <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
                   </li>
 
-                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
                   <li>
-                    {{-- status hijau --}}
-                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m5 12 5 5 9-10" />
@@ -220,19 +257,17 @@ tailwind.config = {
                     <p class="mt-3 text-[13px] font-bold text-ink-400">Pesanan Diterima</p>
                   </li>
 
-                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
                   <li aria-current="step">
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
                       </svg>
                     </span>
-                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</p>
                   </li>
 
-                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
                   <li>
-                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" />
                         <path d="m8.5 12 2.5 2.5 4.5-5" />
@@ -257,17 +292,12 @@ tailwind.config = {
                 <span class="absolute left-0 top-[44px] h-1 w-[35%] rounded-full bg-emerald-800" aria-hidden="true"></span>
 
                 <ol class="relative grid grid-cols-4 text-center">
-                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
                   <li>
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
-                    </span>
                     <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
                   </li>
 
-                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
                   <li>
-                    {{-- status hijau --}}
-                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
                       <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m5 12 5 5 9-10" />
@@ -276,19 +306,17 @@ tailwind.config = {
                     <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
                   </li>
 
-                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
                   <li aria-current="step">
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
                       </svg>
                     </span>
-                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</>
+                    <p class="mt-3 text-[13px] font-bold text-ink-400">Sedang Dikerjakan</p>
                   </li>
 
-                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
                   <li>
-                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" />
                         <path d="m8.5 12 2.5 2.5 4.5-5" />
@@ -299,7 +327,7 @@ tailwind.config = {
                 </ol>
               </div>
             </div>
-          </section> 
+          </section>
           @elseif($pesanan->status === 'proses')
           <section class="mt-6 rounded-2xl border border-brand-100 bg-brand-50 p-5" aria-labelledby="progres-1">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -313,35 +341,27 @@ tailwind.config = {
                 <span class="absolute left-0 top-[44px] h-1 w-[60%] rounded-full bg-emerald-800" aria-hidden="true"></span>
 
                 <ol class="relative grid grid-cols-4 text-center">
-                  <!-- 1. Menunggu Konfirmasi (Ikon Jam / Menunggu) -->
                   <li>
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
-                    </span>
                     <p class="mt-3 text-[13px] font-bold">Menunggu Konfirmasi</p>
                   </li>
 
-                  <!-- 2. Pesanan Diterima (Ikon Centang / Tersedia) -->
                   <li>
-                    {{-- status hijau --}}
-                    {{-- <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span> --}}
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-emerald-800 text-white"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>
-                    </span>
                     <p class="mt-3 text-[13px] font-bold">Pesanan Diterima</p>
                   </li>
 
-                  <!-- 3. Sedang Dikerjakan (Ikon Kunci Pas / Sedang Proses) -->
                   <li aria-current="step">
                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full border-2 border-brand-500 bg-white text-brand-700 ring-4 ring-brand-100">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z" />
                       </svg>
                     </span>
-                    <p class="mt-3 text-[13px] font-bold">Sedang Dikerjakan</>
+                    <p class="mt-3 text-[13px] font-bold">Sedang Dikerjakan</p>
                   </li>
 
-                  <!-- 4. Pekerjaan Selesai (Ikon Centang dalam Lingkaran / Selesai) -->
                   <li>
-                     <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" {{-- class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400" --}}>
+                    <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-slate-400">
                       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="9" />
                         <path d="m8.5 12 2.5 2.5 4.5-5" />
@@ -351,6 +371,33 @@ tailwind.config = {
                   </li>
                 </ol>
               </div>
+            </div>
+          </section>
+          @elseif($pesanan->status === 'selesai')
+          <section class="mt-6 rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-5" aria-labelledby="progres-selesai">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="progres-selesai" class="font-display text-[17px] font-bold text-emerald-950">Progres Pengerjaan</h3>
+              <p class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="m8.5 12 2.5 2.5 4.5-5"/>
+                </svg>
+                Update Terkini: Pekerjaan Selesai
+              </p>
+            </div>
+
+            <!-- Tampilan 1 Ikon Centang Hijau Besar di Tengah saat Selesai -->
+            <div class="mt-6 flex flex-col items-center justify-center rounded-xl border border-emerald-200/80 bg-white px-4 py-7 text-center">
+              <span class="grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
+                <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m5 12 5 5 9-10"/>
+                </svg>
+              </span>
+
+              <p class="mt-4 font-display text-[16px] font-bold text-emerald-700">Pekerjaan Selesai</p>
+              <p class="mt-1 max-w-md text-[12px] text-slate-500">
+                Layanan telah selesai dikerjakan oleh teknisi. Terima kasih telah menggunakan SIP Jasa.
+              </p>
             </div>
           </section>
           @elseif($pesanan->status === 'dibatalkan')
@@ -412,7 +459,15 @@ tailwind.config = {
         </div>
       </article>
       @empty
-      <p class="text-center text-ink-600">Belum ada pesanan aktif</p>
+      <div class="mt-4 rounded-xl border border-slate-200 bg-white px-6 py-10 text-center">
+        <p class="font-display text-sm font-bold text-ink-900">Belum ada pesanan</p>
+        <p class="mt-1 text-xs text-ink-500">Belum ada data pesanan untuk status ini.</p>
+        @if(request('status'))
+          <a href="{{ route('costumer.filterPesananSaya') }}" class="mt-4 inline-block rounded-lg border border-slate-200 px-3.5 py-1.5 text-xs font-semibold text-ink-900 hover:bg-slate-50">
+            Lihat Semua
+          </a>
+        @endif
+      </div>
       @endforelse
     </div>
   </main>

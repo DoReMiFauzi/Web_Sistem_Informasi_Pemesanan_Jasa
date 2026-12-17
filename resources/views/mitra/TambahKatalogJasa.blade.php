@@ -223,11 +223,11 @@ tailwind.config = {
 
         <div class="mt-5 grid gap-6 md:grid-cols-2">
           <div>
-            <label for="tarif_dasar" class="mb-2 block text-[13px] font-bold">Tarif Dasar <span class="text-red-600" aria-hidden="true">*</span></label>
+            <label for="tarif" class="mb-2 block text-[13px] font-bold">Tarif Dasar <span class="text-red-600" aria-hidden="true">*</span></label>
             <div class="relative">
               <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base text-ink-500" aria-hidden="true">Rp</span>
-              <input id="tarif" name="harga" type="text" inputmode="numeric" required  placeholder="0" aria-describedby="tarif-hint"
-                     class="h-12 pl-12 text-base font-bold w-full rounded-xl border border-slate-200 bg-white px-4 text-sm placeholder:text-ink-400 focus:border-mitra-500 focus:outline-none focus:ring-2 focus:ring-mitra-500/20">
+              <input id="tarif" name="harga" type="text" inputmode="numeric" required placeholder="0" aria-describedby="tarif-hint"
+                     class="h-12 w-full rounded-xl border border-slate-200 bg-white pl-12 pr-4 text-base font-bold placeholder:text-ink-400 focus:border-mitra-600 focus:outline-none focus:ring-2 focus:ring-mitra-600/20">
             </div>
             <p id="tarif-hint" class="mt-2 flex items-center gap-1.5 text-[11px] text-ink-500">
               <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>

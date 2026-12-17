@@ -58,6 +58,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
 
     // Page Kategori Mitra
     Route::get('/admin/data-mitra/Kategori', [AdminController::class, 'kategoriMitra'])->name('admin.kategoriMitra');
+    Route::get('/admin/data-mitra/Kategori/search', [AdminController::class, 'searchKategoriMitra'])->name('admin.searchKategoriMitra');
     Route::get('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategoriView'])->name('admin.tambahKategori');
     Route::post('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategori'])->name('admin.tambahKategori');
     Route::get('/admin/data-mitra/edit-Kategori/{id}', [AdminController::class, 'editKategoriView'])->name('admin.editKategori');
@@ -69,11 +70,14 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     
     Route::middleware(['auth', 'role:costumer'])->group(function () {
         Route::get('/costumer/dashboard', [CostumerController::class, 'index'])->name('costumer.dashboard');
+        Route::get('/costumer/dashboard/search', [CostumerController::class, 'searchLayananJasa'])->name('costumer.searchLayananJasa');
         
         Route::get('/costumer/pesanan/{id}', [CostumerController::class, 'pesanan'])->name('costumer.pesanan');
         Route::post('/costumer/pesanan/store', [CostumerController::class, 'pesananStore'])->name('costumer.pesananStore');
         
         Route::get('/costumer/pesanan-saya', [CostumerController::class, 'pesananSaya'])->name('costumer.pesananSaya');
+        Route::get('/costumer/pesanan-saya/search', [CostumerController::class, 'searchPesananSaya'])->name('costumer.searchPesananSaya');
+        Route::get('/costumer/pesanan-saya/filter', [CostumerController::class, 'filterPesananSaya'])->name('costumer.filterPesananSaya');
         Route::post('/costumer/pesanan/{id}/dibatalkan', [CostumerController::class, 'batalkanPesanan'])->name('costumer.batalkanPesanan');
         
         Route::get('/costumer/profile', [CostumerController::class, 'profile'])->name('costumer.profile');

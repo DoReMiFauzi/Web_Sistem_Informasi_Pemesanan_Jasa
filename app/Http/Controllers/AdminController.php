@@ -389,6 +389,25 @@ class AdminController extends Controller
         return view('admin.Kategori', compact('totalPelanggan', 'kategori', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori', 'totalLayanan'));
     }
 
+    public function searchKategoriMitra(Request $request)
+    {
+        $q = $request->input('q');
+
+        $kategori = Kategori::withCount('layananJasa')
+            ->when($request->filled('q'), function ($query) use ($q) {
+                $query->where('nama_kategori', 'like', "%{$q}%");
+            })
+            ->get();
+            
+        $totalPelanggan = User::where('role', 'costumer')->count();
+        $totalMitraAktif = MitraProfile::where('status', 'approved')->count();
+        $totalMitraNonAktif = MitraProfile::where('status', 'pending')->count();
+        $totalMitra = MitraProfile::count();
+        $totalLayanan = LayananJasa::count();
+        $totalKategori = Kategori::count();
+        return view('admin.Kategori', compact('totalPelanggan', 'kategori', 'totalMitraAktif', 'totalMitraNonAktif', 'totalMitra', 'totalKategori', 'totalLayanan'));
+    }
+
     public function tambahKategoriView()
     {
         $totalPelanggan = User::where('role', 'costumer')->count();

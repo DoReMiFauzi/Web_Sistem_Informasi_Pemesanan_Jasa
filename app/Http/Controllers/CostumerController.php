@@ -29,6 +29,37 @@ class CostumerController extends Controller
         return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori', 'pelanggan', 'pesananAktif','pesananSelesai'));
         }
         
+        public function searchLayananJasa(Request $request)
+    {
+        $nama = Auth::user()->name;
+        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $kategori = Kategori::get();
+
+        $q = $request->input('q');
+        $kategoriId = $request->input('kategori');
+
+        $layananJasa = LayananJasa::with(['mitra', 'kategori', 'satuan'])
+            ->where('status', 'approved')
+            ->when($request->filled('kategori'), function ($query) use ($kategoriId) {
+                $query->where('kategori_id', $kategoriId);
+            })
+            ->when($request->filled('q'), function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('nama_layanan', 'like', "%{$q}%")
+                        ->orWhereHas('mitra', function ($mitraQuery) use ($q) {
+                            $mitraQuery->where('nama_usaha', 'like', "%{$q}%")
+                                ->orWhere('nama_mitra', 'like', "%{$q}%");
+                        });
+                });
+            })
+            ->latest()
+            ->get();
+
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+        $pesananSelesai = Pesanan::where('pelanggan_id', $pelanggan->id)->where('status', 'selesai')->count();
+        return view('costumer.dashboard', compact('nama', 'layananJasa', 'kategori', 'pelanggan', 'pesananAktif','pesananSelesai'));
+        }
+
         public function pesanan($id)
     {
         $nama = Auth::user()->name;
@@ -60,14 +91,82 @@ class CostumerController extends Controller
     }
     
     public function pesananSaya()
-    {
-        
+    { 
         $nama = Auth::user()->name;
         $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
         $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
         $pesananSaya = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->latest('updated_at')->get();
 
-        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif'));
+        $pesananSemua = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->count();
+        $pesananPending = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'pending')->count();
+        $pesananDiterima = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'diterima')->count();
+        $pesananProses = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'proses')->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'selesai')->count();
+        $pesananDibatalkan = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'dibatalkan')->count();
+
+
+        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif', 'pesananPending', 'pesananDiterima', 'pesananProses', 'pesananSelesai', 'pesananDibatalkan', 'pesananSemua'));
+    }
+    
+    public function searchPesananSaya(Request $request)
+    { 
+        $nama = Auth::user()->name;
+        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+
+        $q = $request->input('q');
+
+        $pesananSaya = Pesanan::with(['layananJasa', 'mitra', 'kategori'])
+            ->where('pelanggan_id', $pelanggan->id)
+            ->when($request->filled('q'), function ($query) use ($q) {
+                $query->where(function ($sub) use ($q) {
+                    $sub->where('id', 'like', "%{$q}%")
+                        // Jika ada kolom kode/nomor pesanan khusus, misal kode_pesanan / no_pesanan, tambahkan di sini:
+                        // ->orWhere('kode_pesanan', 'like', "%{$q}%")
+                        ->orWhereHas('mitra', function ($mitraQuery) use ($q) {
+                            $mitraQuery->where('nama_usaha', 'like', "%{$q}%")
+                                ->orWhere('nama_mitra', 'like', "%{$q}%");
+                        })
+                        ->orWhereHas('layananJasa', function ($layananQuery) use ($q) {
+                            $layananQuery->where('nama_layanan', 'like', "%{$q}%");
+                        });
+                });
+            })
+            ->latest('updated_at')
+            ->get();
+
+        $pesananSemua = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->count();
+        $pesananPending = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'pending')->count();
+        $pesananDiterima = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'diterima')->count();
+        $pesananProses = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'proses')->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'selesai')->count();
+        $pesananDibatalkan = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'dibatalkan')->count();
+
+        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif','pesananPending', 'pesananDiterima', 'pesananProses', 'pesananSelesai', 'pesananDibatalkan', 'pesananSemua'));
+    }
+
+    public function filterPesananSaya(Request $request)
+    { 
+        $pelanggan = Pelanggan::where('user_id', Auth::id())->first();
+        $query = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->latest('updated_at');
+
+        if ($request->has('status')) {
+            $query->where('status', $request->status);
+        }
+
+        $pesananSemua = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->count();
+        $pesananPending = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'pending')->count();
+        $pesananDiterima = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'diterima')->count();
+        $pesananProses = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'proses')->count();
+        $pesananSelesai = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'selesai')->count();
+        $pesananDibatalkan = Pesanan::with(['layananJasa', 'mitra', 'kategori'])->where('pelanggan_id', $pelanggan->id)->where('status', 'dibatalkan')->count();
+
+        $nama = Auth::user()->name;
+        $pesananAktif = Pesanan::where('pelanggan_id', $pelanggan->id)->whereIn('status', ['pending', 'proses','diterima'])->get();
+
+        $pesananSaya = $query->get();
+
+        return view('costumer.pesananSaya', compact('nama', 'pesananSaya', 'pelanggan','pesananAktif', 'pesananPending', 'pesananDiterima', 'pesananProses', 'pesananSelesai', 'pesananDibatalkan', 'pesananSemua'));
     }
 
     public function batalkanPesanan($id){

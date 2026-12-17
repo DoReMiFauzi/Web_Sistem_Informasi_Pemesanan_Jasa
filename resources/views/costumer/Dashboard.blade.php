@@ -84,7 +84,7 @@ tailwind.config = {
 <div class="lg:pl-[288px]">
 
   <!-- Top bar -->
-  <header class="sticky top-0 z-20 flex h-20 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-8">
+<header class="sticky top-0 z-20 flex h-20 items-center gap-4 border-b border-slate-200 bg-white px-4 sm:px-8">
     <button type="button" id="menu-open" aria-label="Buka menu" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-slate-200 lg:hidden">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -94,11 +94,27 @@ tailwind.config = {
       <p class="mt-0.5 text-[13px] text-ink-600">Mau pesan jasa apa hari ini?</p>
     </div>
 
-    <form role="search" id="search-form" class="relative mx-auto w-full max-w-[520px]">
-      <label for="search" class="sr-only">Cari jasa</label>
-      <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="Cari jasa rumah tangga (Cuci AC, Kebersihan)..."
-             class="h-10 w-full rounded-full border border-slate-200 bg-brand-50 pl-11 pr-4 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+    <form action="{{ route('costumer.searchLayananJasa') }}" method="GET" role="search" id="search-form" class="mx-auto flex w-full max-w-[560px] items-center gap-2">
+      <div class="relative flex-1">
+        <label for="search" class="sr-only">Cari jasa</label>
+        <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input
+          id="search"
+          name="q"
+          type="search"
+          value="{{ request('q') }}"
+          placeholder="Cari jasa rumah tangga (Cuci AC, Kebersihan)..."
+          class="h-10 w-full rounded-full border border-slate-200 bg-brand-50 pl-11 pr-4 text-[13px] placeholder:text-ink-500 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+      </div>
+
+      <button
+        type="submit"
+        class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full bg-brand-500 px-4 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+      </button> 
     </form>
 
     <div class="flex shrink-0 items-center gap-3 sm:border-l sm:border-slate-200 sm:pl-5">
@@ -146,7 +162,11 @@ tailwind.config = {
       </div>
 
       <!-- Dropdown Filter Kategori -->
-      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+      <form action="{{ route('costumer.searchLayananJasa') }}" method="GET" class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        @if (request()->filled('q'))
+          <input type="hidden" name="q" value="{{ request('q') }}">
+        @endif
+
         <div class="flex items-center gap-2.5">
           <label for="filter-kategori" class="text-xs font-semibold uppercase tracking-[0.06em] text-ink-600">
             Kategori:
@@ -156,11 +176,16 @@ tailwind.config = {
               id="filter-kategori"
               name="kategori"
               aria-label="Filter kategori jasa"
+              onchange="this.form.submit()"
               class="h-10 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-4 pr-9 text-[13px] font-semibold text-ink-900 shadow-sm shadow-slate-200/80 transition focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
             >
-              <option value="">Semua Jasa</option>
+              <option value="" {{ request('kategori') === null || request('kategori') === '' ? 'selected' : '' }}>
+                Semua Jasa
+              </option>
               @foreach ($kategori as $k)
-                <option value="{{ $k->id }}">{{ $k->nama_kategori }}</option>
+                <option value="{{ $k->id }}" {{ (string) request('kategori') === (string) $k->id ? 'selected' : '' }}>
+                  {{ $k->nama_kategori }}
+                </option>
               @endforeach
             </select>
             <svg class="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -168,7 +193,7 @@ tailwind.config = {
             </svg>
           </div>
         </div>
-      </div>
+      </form>
 
 <!-- Kartu layanan -->
       <div id="grid" class="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
@@ -220,8 +245,6 @@ tailwind.config = {
         </div>
         @endforelse
       </div>
-
-      <p id="empty" class="mt-6 hidden rounded-2xl bg-white p-8 text-center text-sm text-ink-500">Tidak ada layanan yang cocok.</p>
     </section>
   </main>
 </div>

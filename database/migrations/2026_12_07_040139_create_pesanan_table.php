@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('mitra_id')->constrained('mitra_profiles')->onDelete('cascade');
             $table->foreignId('kategori_id')->constrained('kategori')->onDelete('cascade');
             $table->string('alamat');
-            $table->decimal('harga', 10, 2);
+            $table->decimal('harga', 15, 2);
             $table->enum('status', ['pending','diterima', 'proses', 'selesai', 'dibatalkan'])->default('pending');
             $table->date('tanggal_pengerjaan');
             $table->time('jam_kedatangan');

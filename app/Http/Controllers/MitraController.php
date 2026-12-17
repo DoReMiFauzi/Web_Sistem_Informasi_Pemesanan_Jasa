@@ -88,9 +88,15 @@ class MitraController extends Controller
         return view('mitra.TambahKatalogJasa', compact('nama', 'namaUsaha', 'kategori', 'satuan','pesananBaru', 'mitraProfile'));
     }
 
+
     public function TambahKatalogJasa(Request $request)
     {
-        $statusLangganan = MitraProfile::where('user_id', Auth::id())->value('status_langganan') ?? 'gratis';
+        $statusLangganan = MitraProfile::where('user_id', Auth::id())
+            ->value('status_langganan') ?? 'gratis';
+
+        // Bersihkan format harga sebelum validasi
+        $harga = str_replace('.', '', $request->harga);
+        $request->merge(['harga' => $harga]);
 
         $request->validate([
             'nama_layanan' => 'required|string|max:255',
@@ -101,14 +107,15 @@ class MitraController extends Controller
             'foto_layanan' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        $tarifClean = str_replace('.', '', $request->harga);
-        $statusJasa = $statusLangganan === 'bisnis' ? 'approved' : 'pending';
+        $statusJasa = $statusLangganan === 'bisnis'
+            ? 'approved'
+            : 'pending';
 
         LayananJasa::create([
             'status'       => $statusJasa,
             'nama_layanan' => $request->nama_layanan,
             'kategori_id'  => $request->kategori,
-            'harga'        => $tarifClean,
+            'harga'        => $harga,
             'deskripsi'    => $request->deskripsi,
             'satuan_id'    => $request->satuan,
             'foto_layanan' => $request->file('foto_layanan')
@@ -117,8 +124,11 @@ class MitraController extends Controller
             'mitra_id'     => MitraProfile::where('user_id', Auth::id())->value('id'),
         ]);
 
-        return redirect()->route('mitra.katalogJasaMitra')->with('success', 'Layanan jasa berhasil ditambahkan.');
+        return redirect()
+            ->route('mitra.katalogJasaMitra')
+            ->with('success', 'Layanan jasa berhasil ditambahkan.');
     }
+
 
     public function EditKatalogJasaView($id)
     {

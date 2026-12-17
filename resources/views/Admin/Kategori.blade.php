@@ -163,12 +163,12 @@ tailwind.config = {
         </div>
 
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <form action="#" method="GET" role="search" class="relative w-full sm:w-[288px]">
-            <label for="search" class="sr-only">Cari nama kategori</label>
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="search" name="q" type="search" placeholder="Cari nama kategori..."
-                   class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-xs placeholder:text-ink-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
-          </form>
+        <form action="{{ route('admin.searchKategoriMitra') }}" method="GET" role="search" class="relative w-full sm:w-[288px]">
+          <label for="search" class="sr-only">Cari nama kategori</label>
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" name="q" type="search" value="{{ request('q') }}" placeholder="Cari nama kategori..."
+                class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-xs placeholder:text-ink-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
+        </form>
 
           <a href="{{ route('admin.tambahKategori') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-5 py-3 text-xs font-bold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
