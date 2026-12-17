@@ -59,7 +59,7 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     // Page Kategori Mitra
     Route::get('/admin/data-mitra/Kategori', [AdminController::class, 'kategoriMitra'])->name('admin.kategoriMitra');
     Route::get('/admin/data-mitra/Kategori/search', [AdminController::class, 'searchKategoriMitra'])->name('admin.searchKategoriMitra');
-    Route::get('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategoriView'])->name('admin.tambahKategori');
+    Route::get('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategoriView'])->name('admin.tambahKategoriView');
     Route::post('/admin/data-mitra/tambah-Kategori', [AdminController::class, 'tambahKategori'])->name('admin.tambahKategori');
     Route::get('/admin/data-mitra/edit-Kategori/{id}', [AdminController::class, 'editKategoriView'])->name('admin.editKategori');
     Route::put('/admin/data-mitra/edit-Kategori/{id}', [AdminController::class, 'updateKategori'])->name('admin.updateKategori');

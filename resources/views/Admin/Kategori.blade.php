@@ -170,7 +170,7 @@ tailwind.config = {
                 class="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-xs placeholder:text-ink-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/20">
         </form>
 
-          <a href="{{ route('admin.tambahKategori') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-5 py-3 text-xs font-bold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
+          <a href="{{ route('admin.tambahKategoriView') }}" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-brand-500 px-5 py-3 text-xs font-bold text-white shadow-md shadow-brand-500/30 transition hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
             Tambah Kategori Baru
           </a>
